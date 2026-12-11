@@ -40613,12 +40613,14 @@ const command_cleanReports = async (reportPaths, protectedPaths = []) => {
     for (const path of removable)
         await (0,promises_.rm)(path, { force: true });
 };
-const command_runConfiguredCommand = async (root, command, suppressOutput = false) => new Promise((resolveResult, reject) => {
+const command_runConfiguredCommand = async (root, command, suppressOutput = false, redirectOutput = false) => new Promise((resolveResult, reject) => {
     const child = (0,external_node_child_process_namespaceObject.spawn)("bash", ["-e", "-o", "pipefail", "-c", command], {
         cwd: root,
         shell: false,
-        stdio: suppressOutput ? "ignore" : "inherit",
+        stdio: suppressOutput ? "ignore" : redirectOutput ? ["inherit", "pipe", "inherit"] : "inherit",
     });
+    if (redirectOutput && !suppressOutput)
+        child.stdout?.pipe(process.stderr, { end: false });
     child.once("error", (error) => reject(new paths_RuntimeError(`unable to execute configured test command: ${error.message}`)));
     child.once("close", (code) => resolveResult(code === 0 ? {} : { finding: commandFinding(code) }));
 });
@@ -41024,7 +41026,7 @@ const assertModulePath = async (root, modulePath) => {
     return candidate;
 };
 const settingsSource = async (root) => {
-    for (const name of ["settings.gradle.kts", "settings.gradle"]) {
+    for (const name of ["settings.gradle", "settings.gradle.kts"]) {
         try {
             return { source: await (0,promises_.readFile)((0,external_node_path_namespaceObject.join)(root, name), "utf8"), path: name };
         }
@@ -41335,7 +41337,7 @@ const check_compareSuiteCounts = (baseline, suites) => {
     const after = new Map(suites.map((suite) => [suite.name, suite.executed]));
     return [...new Set([...before.keys(), ...after.keys()])].sort().map((name) => ({ name, baseline: before.get(name) ?? null, current: after.get(name) ?? null }));
 };
-const runCheck = async ({ configPath, baseRef, changedPaths, suppressCommandOutput, }, context = {}) => {
+const runCheck = async ({ configPath, baseRef, changedPaths, suppressCommandOutput, redirectCommandOutput, }, context = {}) => {
     const loaded = context.loaded ?? (await load_loadRuntimeConfig(configPath));
     const notices = [];
     const filterFindings = loaded.config.maven
@@ -41354,7 +41356,7 @@ const runCheck = async ({ configPath, baseRef, changedPaths, suppressCommandOutp
     const baseline = await load_readBaselineIfPresent(loaded.root, loaded.baselinePath);
     await command_cleanReports(await reports_expandConfiguredReportPaths(loaded.root, loaded.config), [loaded.configPath, loaded.baselinePath, `${loaded.baselinePath}.candidate`]);
     const commandStartedAt = Date.now();
-    const command = await command_runConfiguredCommand(loaded.root, loaded.config.command, suppressCommandOutput);
+    const command = await command_runConfiguredCommand(loaded.root, loaded.config.command, suppressCommandOutput, redirectCommandOutput);
     if (command.finding)
         return {
             findings: [...findings, command.finding],
@@ -42053,6 +42055,7 @@ const projectSnapshot = async (root, candidatePath, redirected = new Set(), capt
             if (visited.has(canonical))
                 return;
             visited.add(canonical);
+            files.set(name, fingerprint(`directory:${entry.mode}`));
             for (const child of (await readdir(path)).sort())
                 await visit(join(path, child), `${name}/${child}`);
         }
@@ -42128,7 +42131,10 @@ const proposeBaseline = async ({ configPath, excludeGenerated = [] }) => {
         throw new RuntimeError("configuration or baseline changed during the test run");
     const afterReports = await expandConfiguredReportPaths(loaded.root, loaded.config);
     const after = await projectSnapshot(loaded.root, candidatePath, redirected, true, generated);
-    const excluded = [...new Set([...redirected, ...beforeReports.map((path) => `./${relative(loaded.root, path)}`), ...afterReports.map((path) => `./${relative(loaded.root, path)}`)])].sort();
+    const outputPaths = [...beforeReports, ...afterReports].map((path) => `./${relative(loaded.root, path).split(sep).join("/")}`);
+    const outputDirectories = [...generated.map((path) => `./${path}`), "./node_modules/.vite", "./__pycache__", "./.pytest_cache"];
+    const createdOutputParents = [...after.keys()].filter((name) => !before.has(name) && [...outputPaths, ...outputDirectories].some((output) => output.startsWith(`${name}/`)));
+    const excluded = [...new Set([...redirected, ...outputPaths, ...createdOutputParents])].sort();
     const projectHash = snapshotFingerprint(after, excluded);
     if (snapshotFingerprint(before, excluded) !== projectHash)
         throw new RuntimeError("project files changed during the test run; create a fresh proposal");
