@@ -41024,7 +41024,7 @@ const assertModulePath = async (root, modulePath) => {
     return candidate;
 };
 const settingsSource = async (root) => {
-    for (const name of ["settings.gradle.kts", "settings.gradle"]) {
+    for (const name of ["settings.gradle", "settings.gradle.kts"]) {
         try {
             return { source: await (0,promises_.readFile)((0,external_node_path_namespaceObject.join)(root, name), "utf8"), path: name };
         }

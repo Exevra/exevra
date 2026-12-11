@@ -95,7 +95,7 @@ const assertModulePath = async (
 const settingsSource = async (
   root: string,
 ): Promise<{ source: string; path: string } | undefined> => {
-  for (const name of ["settings.gradle.kts", "settings.gradle"]) {
+  for (const name of ["settings.gradle", "settings.gradle.kts"]) {
     try {
       return { source: await readFile(join(root, name), "utf8"), path: name };
     } catch (error) {

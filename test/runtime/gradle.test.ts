@@ -46,6 +46,16 @@ const gradleConfig = () =>
     policy: { default: { min_executed: 1, max_drop_percent: 0 } },
   });
 
+test("uses Groovy settings when both Gradle settings files exist", async (t) => {
+  const root = await temporaryProject();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeSettings(root, "include ':groovy'\n");
+  await writeFile(join(root, "settings.gradle.kts"), 'include(":kotlin")\n');
+  await writeDirectory(root, "groovy");
+  await writeDirectory(root, "kotlin");
+  assert.deepEqual((await discoverGradleModules(root)).map(({ projectPath }) => projectPath), [":", ":groovy"]);
+});
+
 test("discovers included Gradle projects and custom project directories", async () => {
   const root = await temporaryProject();
   try {
