@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -25,6 +25,7 @@ writeFileSync('report.xml', '<testsuite name="unit"><testcase name="one"/>' + (e
   await writeFile(join(root, "more"), "");
   await writeFile(join(root, ".gitignore"), "ignored-test.txt\n");
   await writeFile(join(root, "ignored-test.txt"), "original");
+  await mkdir(join(root, "tracked-directory"));
   await symlink("runner.mjs", join(root, "runner-link.mjs"));
   const candidate = await proposeBaseline({ configPath });
   assert.equal(candidate.changes.suites[0]?.current?.executed, 2);
@@ -53,9 +54,41 @@ writeFileSync('report.xml', '<testsuite name="unit"><testcase name="one"/>' + (e
   await writeFile(join(root, "ignored-test.txt"), "changed");
   await assert.rejects(acceptBaseline({ configPath, fingerprint: candidate.fingerprint }), /project files changed/);
   await writeFile(join(root, "ignored-test.txt"), "original");
+  await mkdir(join(root, "empty-directory"));
+  await assert.rejects(acceptBaseline({ configPath, fingerprint: candidate.fingerprint }), /project files changed/);
+  await rm(join(root, "empty-directory"), { recursive: true });
+  await rm(join(root, "tracked-directory"), { recursive: true });
+  await assert.rejects(acceptBaseline({ configPath, fingerprint: candidate.fingerprint }), /project files changed/);
+  await mkdir(join(root, "tracked-directory"));
   await acceptBaseline({ configPath, fingerprint: candidate.fingerprint });
   assert.equal(JSON.parse(await readFile(join(root, "baseline.json"), "utf8")).suites[0].executed, 2);
   assert.equal(await readFile(runCounter, "utf8"), "11");
+});
+
+test("candidate review detects directory permission changes", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "exevra-candidate-dir-mode-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const configPath = join(root, ".exevra.yml");
+  await writeFile(configPath, JSON.stringify({ version: 1, baseline: "baseline.json", command: "node runner.mjs", reports: ["report.xml"], policy: { default: { min_executed: 1, max_drop_percent: 0 } } }));
+  await writeFile(join(root, "runner.mjs"), `import { writeFileSync } from 'node:fs'; writeFileSync('report.xml', '<testsuite name="unit"><testcase name="one"/></testsuite>');`);
+  await mkdir(join(root, "tests"));
+  await chmod(join(root, "tests"), 0o755);
+  await record({ configPath });
+  const candidate = await proposeBaseline({ configPath });
+  await chmod(join(root, "tests"), 0o700);
+  await assert.rejects(acceptBaseline({ configPath, fingerprint: candidate.fingerprint }), /project files changed/);
+});
+
+test("candidate allows report directories created by the test command", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "exevra-candidate-report-dir-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const configPath = join(root, ".exevra.yml");
+  await writeFile(configPath, JSON.stringify({ version: 1, baseline: "baseline.json", command: "node runner.mjs", reports: ["artifacts/reports/junit.xml"], policy: { default: { min_executed: 1, max_drop_percent: 0 } } }));
+  await writeFile(join(root, "runner.mjs"), `import { mkdirSync, writeFileSync } from 'node:fs'; mkdirSync('artifacts/reports', { recursive: true }); writeFileSync('artifacts/reports/junit.xml', '<testsuite name="unit"><testcase name="one"/></testsuite>');`);
+  await record({ configPath });
+  await rm(join(root, "artifacts"), { recursive: true });
+  const candidate = await proposeBaseline({ configPath });
+  await acceptBaseline({ configPath, fingerprint: candidate.fingerprint });
 });
 
 test("proposal tracks files reached through an external symlink", async (t) => {
