@@ -177,6 +177,19 @@ const runWithEnvironment = async (
   }
 };
 
+test("JSON check and diff keep test command output off stdout", async (t) => {
+  const root = await project();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const runner = join(root, "tools", "fake-junit-command.mjs");
+  await writeFile(runner, `console.log('runner output');\n${await readFile(runner, "utf8")}`);
+  for (const command of ["check", "diff"]) {
+    const result = await run(root, command, "--format", "json");
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(JSON.parse(result.stdout).outcome, /^passed/);
+    assert.match(result.stderr, /runner output/);
+  }
+});
+
 test("compiled CLI prints help for standard help flags", async (t) => {
   const root = await project();
   t.after(() => rm(root, { recursive: true, force: true }));

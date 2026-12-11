@@ -52,13 +52,15 @@ export const runConfiguredCommand = async (
   root: string,
   command: string,
   suppressOutput = false,
+  redirectOutput = false,
 ): Promise<{ finding?: Finding }> =>
   new Promise((resolveResult, reject) => {
     const child = spawn("bash", ["-e", "-o", "pipefail", "-c", command], {
       cwd: root,
       shell: false,
-      stdio: suppressOutput ? "ignore" : "inherit",
+      stdio: suppressOutput ? "ignore" : redirectOutput ? ["inherit", "pipe", "inherit"] : "inherit",
     });
+    if (redirectOutput && !suppressOutput) child.stdout?.pipe(process.stderr, { end: false });
     child.once("error", (error) =>
       reject(
         new RuntimeError(

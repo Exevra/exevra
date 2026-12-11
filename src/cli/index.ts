@@ -380,7 +380,7 @@ export const main = async (
         : 1;
     }
     if (invocation.command === "diff") {
-      const result = await diff({ configPath: invocation.configPath });
+      const result = await diff({ configPath: invocation.configPath, redirectCommandOutput: invocation.format === "json" });
       await writeOutput(invocation.format, result, invocation.mode === "advisory");
       return (
         invocation.mode === "advisory" ||
@@ -400,6 +400,7 @@ export const main = async (
     const result = await check({
       configPath: invocation.configPath,
       baseRef: invocation.baseRef,
+      redirectCommandOutput: invocation.format === "json",
     });
     await writeOutput(invocation.format, result, invocation.mode === "advisory");
     return (
