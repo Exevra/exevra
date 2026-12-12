@@ -1,6 +1,6 @@
 {
   "name": "@exevra-dev/cli",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "private": false,
   "license": "MIT",
   "type": "module",
@@ -39,7 +39,9 @@
     "test:core": "npm run build && node --test build/test/core/*.test.js",
     "test:runtime": "npm run build && node --test build/test/runtime/*.test.js",
     "test:cli": "npm run build && node --test build/test/cli/*.test.js",
-    "version": "node scripts/sync-release-version.mjs"
+    "version": "node scripts/sync-release-version.mjs",
+    "build:standalone": "npm run build && ncc build build/src/cli/index.js -o build/standalone && node scripts/standalone.mjs",
+    "test:standalone": "node --test test/integration/standalone.test.mjs"
   },
   "dependencies": {
     "@actions/core": "^3.0.1",

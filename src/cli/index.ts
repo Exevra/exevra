@@ -2,6 +2,7 @@
 import { realpathSync } from "node:fs";
 import { appendFile } from "node:fs/promises";
 import { relative } from "node:path";
+import { isSea } from "node:sea";
 import { fileURLToPath } from "node:url";
 import {
   escapeTextControls,
@@ -327,7 +328,7 @@ export const main = async (
             `✓ Created config: ${invocation.configPath}\n` +
             `✓ Created baseline: ${relative(process.cwd(), result.baselinePath)}\n\n` +
             "Ready.\n\n" +
-            "Run:\n  npx exevra check\n",
+            `Run:\n  ${isSea() ? "" : "npx "}exevra check\n`,
         );
         return 0;
       }
@@ -420,6 +421,7 @@ export const main = async (
 };
 
 const isEntrypoint = (): boolean => {
+  if (isSea()) return true;
   const entry = process.argv[1];
   return (
     entry !== undefined &&
