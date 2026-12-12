@@ -17,6 +17,17 @@
 
 Exevra checks that a passing CI command ran the tests your repository expects. It compares fresh JUnit XML reports with a reviewed baseline, then flags missing reports, zero execution, suite-count drops, and test-identity drift.
 
+## See it work
+
+The [Spring Boot demo](https://github.com/Exevra/demo-spring-boot) records a baseline with two passing test suites. Its [broken test-discovery branch](https://github.com/Exevra/demo-spring-boot/tree/demo/broken-test-discovery) adds a Surefire filter that excludes `GreetingFormatterTest`.
+
+| Check | Result |
+| --- | --- |
+| Maven | **Build succeeds** — the remaining tests pass. |
+| Exevra | **CI fails** — an expected test suite report is missing. |
+
+[Explore the demo and reproduce the failure](https://github.com/Exevra/demo-spring-boot#inspect-the-failure).
+
 ## Get started
 
 See every command and option with `npx exevra --help` (or `npx exevra -h`).
@@ -171,10 +182,6 @@ jobs:
 ```
 
 The public Action can be used from any repository. It needs no write token and makes no GitHub API calls.
-
-## See it work
-
-[demo-spring-boot](https://github.com/Exevra/demo-spring-boot) starts with two passing JUnit suites. Its [broken test-discovery branch](https://github.com/Exevra/demo-spring-boot/tree/demo/broken-test-discovery) silently limits Maven Surefire to one class: Maven stays green, but Exevra blocks CI because an expected report is missing.
 
 ## What Exevra does not prove
 
