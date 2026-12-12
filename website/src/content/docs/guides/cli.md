@@ -5,6 +5,8 @@ description: Install the CLI, then initialize, record, check, doctor, diff, or a
 
 To review the exact baseline produced by a single test run, run `npx exevra propose`. It shows the baseline changes and findings and writes a candidate next to the baseline with a `.candidate` suffix. After reviewing the output, run `npx exevra accept --fingerprint <fingerprint>` using the printed fingerprint. Acceptance does not rerun tests; Exevra rejects changed project files during the test run or before acceptance. If the test command updates generated files, use `--exclude-generated build/generated`; repeat this option for additional directories. **Excluded directories are not checked for source changes**, so exclude only outputs, never test inputs. The snapshot includes ignored files and dependencies, but excludes Git metadata, the candidate, configured reports, redirected command output, Python `__pycache__` and `.pytest_cache` directories, and the Vitest `node_modules/.vite` cache. External file symlink targets are checked; external directory symlinks and special files are rejected. Environment variables and other files outside the configuration root are not captured; make a fresh proposal if those inputs change. Snapshotting may take time for large projects. Remove the candidate explicitly before proposing another.
 
+The snapshot tracks directory existence and permissions. Parent directories created by the test command for configured reports or excluded outputs are excluded from directory tracking; do not use those directories as test inputs. Candidates created before directory tracking must be recreated.
+
 Install the CLI as a development dependency in the repository you want to protect.
 
 ```sh
@@ -91,6 +93,8 @@ npx exevra check --config .exevra.yml --mode advisory
 npx exevra check --config .exevra.yml --format json
 npx exevra check --config .exevra.yml --format github-actions
 ```
+
+For JSON `check` and `diff`, the configured command's standard output is forwarded to standard error so standard output contains only Exevra's JSON result.
 
 `--mode enforce` is the default. It returns exit code 1 when at least one error finding exists. `--mode advisory` returns 0 even for error findings. Warning-only findings remain visible and do not fail enforce mode. `record` returns 0 when it records successfully, including with warning findings; it returns 2 for an invalid invocation, an operational failure, or an error finding. `check` returns 2 for an invalid invocation or an operational failure, such as unreadable configuration. Successful commands return 0.
 

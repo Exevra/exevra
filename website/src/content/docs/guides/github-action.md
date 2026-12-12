@@ -22,11 +22,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: npm ci
-      - uses: Exevra/exevra@v0.6.0
+      - uses: Exevra/exevra@v0.6.1
         with:
           config: .exevra.yml
           mode: enforce
@@ -34,7 +34,7 @@ jobs:
 
 `fetch-depth: 0` gives pull-request checks the base commit needed for watched-path comparison. `persist-credentials: false` prevents the repository command from inheriting checkout credentials. Exevra's Action runtime is Node 24; the example sets Node 22 for the repository command and dependencies.
 
-Use a versioned release such as `Exevra/exevra@v0.6.0`. Use `uses: ./` only when testing a checked-out copy of Exevra itself.
+Use a versioned release such as `Exevra/exevra@v0.6.1`. Use `uses: ./` only when testing a checked-out copy of Exevra itself.
 
 In `enforce` mode, error findings fail the Action. Warning findings produce annotations without failing it. `advisory` keeps all findings nonblocking. The Action adds a report to the GitHub job summary with execution totals, findings, and suite counts compared with the baseline. Suite names appear in the report; individual test names remain private unless `identity_details: names` is enabled. The report uses the public Exevra logo and does not require a write token or call the GitHub API.
 

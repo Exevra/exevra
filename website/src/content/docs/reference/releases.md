@@ -3,6 +3,10 @@ title: Releases
 description: Track the implemented behavior in Exevra v0 releases.
 ---
 
+## v0.6.1
+
+Fixes JSON output when test commands write to stdout, detects directory changes during candidate review, and honors Gradle settings file precedence. Updates dependencies and GitHub Actions.
+
 ## v0.6.0
 
 Adds a GitHub Actions run report with suite comparisons and a guided baseline review flow. The new `propose` and `accept` commands let users review and accept a candidate from one test run, with freshness checks and explicit generated-output exclusions. Updates root and documentation dependencies and GitHub Actions.

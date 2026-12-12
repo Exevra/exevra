@@ -1,15 +1,15 @@
 :root {
-  --sl-color-gray-1: hsl(170 18% 94%);
-  --sl-color-gray-2: hsl(170 10% 78%);
-  --sl-color-gray-3: hsl(170 8% 57%);
-  --sl-color-gray-4: hsl(170 10% 37%);
-  --sl-color-gray-5: hsl(170 13% 24%);
-  --sl-color-gray-6: hsl(170 19% 15%);
-  --sl-color-black: hsl(170 24% 8%);
+  --sl-color-gray-1: hsl(200 15% 94%);
+  --sl-color-gray-2: hsl(200 10% 80%);
+  --sl-color-gray-3: hsl(200 8% 64%);
+  --sl-color-gray-4: hsl(200 9% 43%);
+  --sl-color-gray-5: hsl(200 10% 28%);
+  --sl-color-gray-6: hsl(200 12% 17%);
+  --sl-color-black: hsl(200 13% 10%);
 
-  --sl-color-accent-low: hsl(173 49% 17%);
-  --sl-color-accent: hsl(173 70% 48%);
-  --sl-color-accent-high: hsl(173 87% 79%);
+  --sl-color-accent-low: hsl(173 36% 20%);
+  --sl-color-accent: hsl(173 58% 53%);
+  --sl-color-accent-high: hsl(173 67% 78%);
   --sl-color-text-accent: var(--sl-color-accent-high);
   --sl-color-bg-nav: var(--sl-color-gray-6);
   --sl-color-bg-sidebar: var(--sl-color-gray-6);
@@ -43,7 +43,7 @@
 }
 
 body {
-  background-image: radial-gradient(70rem 32rem at 50% -14rem, color-mix(in srgb, var(--sl-color-accent-low), transparent 20%), transparent 70%);
+  background-image: radial-gradient(70rem 32rem at 50% -14rem, color-mix(in srgb, var(--sl-color-accent-low), transparent 55%), transparent 70%);
 }
 
 main > .content-panel:first-child {
@@ -52,4 +52,80 @@ main > .content-panel:first-child {
 
 .sl-markdown-content :is(h2, h3) {
   letter-spacing: -0.035em;
+}
+
+/* Keep code controls visible and tappable on small or touch screens. */
+@media (max-width: 50rem), (pointer: coarse) {
+  .sl-markdown-content .expressive-code .frame.is-terminal .copy {
+    top: 0;
+  }
+
+  .sl-markdown-content .expressive-code .copy button {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 49.999rem) {
+  :root {
+    --sl-menu-button-size: 2.75rem;
+  }
+
+  site-search button[data-open-modal] {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    justify-content: center;
+  }
+}
+
+/* Homepage: let the test-run example lead, then make the workflow scannable. */
+:root main:has(.exevra-hero) .sl-markdown-content {
+  max-width: none;
+}
+
+:root main:has(.exevra-hero) .sl-markdown-content > h2 {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:root main:has(.exevra-hero) .sl-markdown-content > :is(p, ol) {
+  max-width: 72ch;
+}
+
+:root main:has(.exevra-hero) .sl-markdown-content > ol {
+  display: grid;
+  gap: 1.5rem;
+  max-width: none;
+  padding-left: 1.5rem;
+  margin-block: 2rem;
+}
+
+:root main:has(.exevra-hero) .sl-markdown-content > ol li {
+  padding-left: 0.35rem;
+  color: var(--sl-color-gray-2);
+  line-height: 1.65;
+}
+
+:root main:has(.exevra-hero) .sl-markdown-content > ol li::marker {
+  color: var(--sl-color-text-accent);
+  font-weight: 700;
+}
+
+:root main:has(.exevra-hero) .sl-markdown-content > ol strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--sl-color-white);
+  font-size: 1.1rem;
+}
+
+@media (min-width: 50rem) {
+  :root main:has(.exevra-hero) .sl-markdown-content > ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4rem);
+  }
 }

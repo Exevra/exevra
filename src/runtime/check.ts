@@ -17,6 +17,7 @@ export interface CheckOptions {
   baseRef?: string;
   changedPaths?: string[];
   suppressCommandOutput?: boolean;
+  redirectCommandOutput?: boolean;
 }
 export interface DiffResult extends CheckResult {
   changes?: BaselineDiff;
@@ -39,6 +40,7 @@ const runCheck = async ({
   baseRef,
   changedPaths,
   suppressCommandOutput,
+  redirectCommandOutput,
 }: CheckOptions, context: RunCheckContext = {}): Promise<CheckSnapshot> => {
   const loaded = context.loaded ?? (await loadRuntimeConfig(configPath));
   const notices: string[] = [];
@@ -68,6 +70,7 @@ const runCheck = async ({
     loaded.root,
     loaded.config.command,
     suppressCommandOutput,
+    redirectCommandOutput,
   );
   if (command.finding)
     return {

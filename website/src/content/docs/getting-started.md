@@ -1,15 +1,33 @@
 ---
 title: Getting started
-description: Install Exevra, initialize a JUnit baseline, and run the first check.
+description: Install Exevra, record a JUnit test baseline, and check for missing tests in CI.
+head:
+  - tag: title
+    content: Get Started with Exevra | JUnit Test Checks
 ---
 
-Use Node 22 or later. Exevra runs the command in your configuration through Bash on POSIX systems and reads the JUnit XML reports it produces.
+Exevra checks your test run against a reviewed baseline. You need Node 22 or later, even for non-Node projects, and a POSIX system with Bash.
 
-Install the CLI as a development dependency in the repository you want to protect:
+## Install Exevra
+
+Open a terminal in the root of the repository you want to protect. Install the CLI as a development dependency:
 
 ```sh
-npm install --save-dev @exevra-dev/cli@latest
+npm install --save-dev \
+  @exevra-dev/cli@latest
 ```
+
+## Choose your framework
+
+Choose one setup option below. Initialization runs your tests, writes `.exevra.yml`, and records a baseline when the run succeeds. It does not overwrite an existing configuration.
+
+- [Node.js and Vitest](#nodejs-and-vitest)
+- [Maven](#maven)
+- [Gradle](#gradle)
+- [pytest](#pytest)
+- [Custom JUnit command](#custom-junit-command)
+
+### Node.js and Vitest
 
 For a Node project with a `package.json` test script, let Exevra detect the package manager, test framework, command, and JUnit output:
 
@@ -17,17 +35,11 @@ For a Node project with a `package.json` test script, let Exevra detect the pack
 npx exevra init
 ```
 
-Vitest projects without JUnit flags receive `--reporter=junit --outputFile=artifacts/junit.xml` in the generated Exevra command; Exevra does not edit `package.json`. Existing JUnit output flags are reused when an explicit output path is present. A JUnit reporter without an output path is rejected because Exevra needs a file to verify. Other frameworks need an explicit JUnit-producing command when Exevra cannot configure them safely.
+For Vitest, Exevra configures JUnit output in its generated command without editing `package.json`. If it cannot configure a reporter safely, use a [custom JUnit command](#custom-junit-command). See the [CLI guide](../guides/cli/) for details.
 
-The command writes `.exevra.yml`, runs the test command, and creates the first baseline. It never overwrites an existing configuration.
+[Continue to your first check →](#run-your-first-check)
 
-For an explicit command, use:
-
-```sh
-npx exevra init \
-  --command "npm test -- --reporter=junit --outputFile=artifacts/junit.xml" \
-  --report artifacts/junit.xml
-```
+### Maven
 
 For Maven projects that use the standard Surefire and/or Failsafe report directories, run:
 
@@ -35,9 +47,11 @@ For Maven projects that use the standard Surefire and/or Failsafe report directo
 npx exevra init --maven
 ```
 
-This runs `mvn verify` and reads `target/surefire-reports/TEST-*.xml` and `target/failsafe-reports/TEST-*.xml` from the root and declared child modules when present. Root-only and multi-module projects record `maven: { modules: auto, filter_policy: warn }` in `.exevra.yml`; custom report directories and Maven profile/property expansion are not detected.
+This runs `mvn verify` and reads standard Surefire and Failsafe reports. Custom report directories are not detected. See [supported frameworks](../reference/supported-frameworks/) and [Maven filter policies](../guides/troubleshooting/#maven-filter-policies) for details.
 
-For Maven-marked configurations, Exevra checks the command for `-Dtest`, `-Dit.test`, `-Dgroups`, `-DexcludedGroups`, `-DskipTests`, `-Dmaven.test.skip`, and `-DskipITs`. The default `maven.filter_policy` is `warn`; `off` suppresses the finding and `enforce` blocks before report cleanup or command execution. With `warn`, Exevra reports `TEST_FILTERED`, then continues with cleanup, command execution, and report evaluation. It can detect `=value`, separate values, and value-less flags at lexical token-like boundaries, but reports flag names only—not selector values or test names.
+[Continue to your first check →](#run-your-first-check)
+
+### Gradle
 
 For Gradle multi-project builds that use standard JUnit XML output, run:
 
@@ -45,7 +59,11 @@ For Gradle multi-project builds that use standard JUnit XML output, run:
 npx exevra init --gradle
 ```
 
-This runs `gradle test` and reads `build/test-results/test/TEST-*.xml` for the root project and every project declared by `settings.gradle` or `settings.gradle.kts`. A project without a settings file uses root-only behavior. Custom project directories assigned with `project(...).projectDir = file(...)` are supported; custom report locations are not inferred. Missing or unreadable project reports remain visible as integrity findings.
+This runs `gradle test` and reads standard JUnit reports from the root and declared projects. Custom report locations are not inferred. See [configuration](../reference/configuration/) for multi-project details.
+
+[Continue to your first check →](#run-your-first-check)
+
+### pytest
 
 For pytest, install pytest in your Python environment and run:
 
@@ -53,23 +71,51 @@ For pytest, install pytest in your Python environment and run:
 npx exevra init --pytest
 ```
 
-This uses `python3 -m pytest --junitxml=artifacts/junit.xml`. For a different environment, pass a pytest invocation without JUnit flags, such as `npx exevra init --pytest --command "poetry run pytest"`. Exevra appends the report option; use the explicit `--command` and `--report` form for a different report path.
+This runs `python3 -m pytest` with JUnit output. For other Python environments or report paths, see the [CLI guide](../guides/cli/).
 
-For v0, `init` accepts ASCII characters only in the configuration filename and report path. Your workspace directory may use non-ASCII characters. This keeps configuration and report paths unambiguous on filesystems with Unicode aliases.
+[Continue to your first check →](#run-your-first-check)
 
-If the first test run fails, produces no valid JUnit report, or reports zero executed tests, `.exevra.yml` remains, but `.exevra/baseline.json` is not created. Fix the test command, then create the baseline from that configuration.
+### Custom JUnit command
 
-If the baseline is recorded but a suite violates the generated policy, initialization reports the affected suite and keeps both files. Review the suite and its policy, then run `npx exevra check`; do not lower the minimum without reviewing why the suite did not execute. If a baseline already exists before initialization, Exevra leaves it untouched and does not create a new configuration.
+If your runner produces JUnit XML, supply its command and report path. For example:
 
 ```sh
-npx exevra record --config .exevra.yml
+npx exevra init \
+  --command "npm test -- \
+    --reporter=junit \
+    --outputFile=out.xml" \
+  --report out.xml
 ```
 
-Run `check` in CI or locally. It clears configured report paths before it executes the command, so an old report cannot satisfy the check.
-The conventional `.exevra.yml` path is used automatically; pass `--config` only for a different location.
+Replace the example command and path with your runner’s JUnit command and output path.
+
+[Continue to your first check →](#run-your-first-check)
+
+## Run your first check
+
+Review `.exevra.yml` and `.exevra/baseline.json`. Confirm the command and reports represent the tests you expect to run, then commit both files with your project. A baseline records what ran; it does not determine whether the initial run was complete.
+
+Run the check locally:
 
 ```sh
 npx exevra check
 ```
 
-See the [CLI guide](../guides/cli/) for modes and output formats, configure the [GitHub Action](../guides/github-action/), or run Exevra in [Generic CI and Jenkins](../guides/generic-ci/).
+A clean check reports `EXEVRA PASSED`. If an expected report is missing, Exevra reports `EXEVRA BLOCKED` and includes a `REPORT_MISSING` finding. Review any findings before updating the baseline.
+
+A local check can also report that changed-file comparison is unavailable because no base ref was supplied. This notice does not make the check fail; Exevra still checks the fresh reports against the baseline. To compare watched paths, pass a Git ref with `--base-ref`; see [Generic CI](../guides/generic-ci/).
+
+Exevra clears configured report paths before running the command, so old reports cannot satisfy the check. Once it works locally, add it to [GitHub Actions](../guides/github-action/) or [another CI system](../guides/generic-ci/).
+
+To see a missing suite caught in a real project, explore the [Spring Boot demo](https://github.com/Exevra/demo-spring-boot#inspect-the-failure).
+
+## If initialization needs attention
+
+If the first test run fails, produces no valid JUnit reports, or executes zero tests, Exevra leaves `.exevra.yml` in place without creating a baseline. Fix the test command or report configuration, then run:
+
+```sh
+npx exevra record \
+  --config .exevra.yml
+```
+
+Review the new baseline before committing it. If initialization reports a policy finding or another error, see [Troubleshooting](../guides/troubleshooting/) and the [CLI guide](../guides/cli/).

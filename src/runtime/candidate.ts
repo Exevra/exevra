@@ -51,6 +51,7 @@ const projectSnapshot = async (root: string, candidatePath: string, redirected: 
       if (generatedPaths.some((directory) => within(directory, canonical))) return;
       if (visited.has(canonical)) return;
       visited.add(canonical);
+      files.set(name, fingerprint(`directory:${entry.mode}`));
       for (const child of (await readdir(path)).sort()) await visit(join(path, child), `${name}/${child}`);
     } else if (entry.isFile()) {
       const content = await readFile(path);
@@ -115,7 +116,12 @@ export const proposeBaseline = async ({ configPath, excludeGenerated = [] }: { c
     throw new RuntimeError("configuration or baseline changed during the test run");
   const afterReports = await expandConfiguredReportPaths(loaded.root, loaded.config);
   const after = await projectSnapshot(loaded.root, candidatePath, redirected, true, generated);
-  const excluded = [...new Set([...redirected, ...beforeReports.map((path) => `./${relative(loaded.root, path)}`), ...afterReports.map((path) => `./${relative(loaded.root, path)}`)])].sort();
+  const outputPaths = [...beforeReports, ...afterReports].map((path) => `./${relative(loaded.root, path).split(sep).join("/")}`);
+  const outputDirectories = [...generated.map((path) => `./${path}`), "./node_modules/.vite", "./__pycache__", "./.pytest_cache"];
+  const createdOutputParents = [...after.keys()].filter((name) =>
+    !before.has(name) && [...outputPaths, ...outputDirectories].some((output) => output.startsWith(`${name}/`)),
+  );
+  const excluded = [...new Set([...redirected, ...outputPaths, ...createdOutputParents])].sort();
   const projectHash = snapshotFingerprint(after, excluded);
   if (snapshotFingerprint(before, excluded) !== projectHash)
     throw new RuntimeError("project files changed during the test run; create a fresh proposal");
