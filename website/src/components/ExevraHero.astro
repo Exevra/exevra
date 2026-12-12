@@ -5,7 +5,6 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
 
 <div class="exevra-hero">
   <div class="exevra-hero__copy">
-    <p class="exevra-hero__eyebrow">Test execution integrity</p>
     <h1 id="_top" data-page-title set:html={title} />
     {tagline && <p class="exevra-hero__tagline" set:html={tagline} />}
     {
@@ -21,52 +20,45 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
     }
   </div>
 
-  <div class="exevra-hero__mark" aria-hidden="true">
-    <svg viewBox="0 0 32 32" focusable="false">
-      <path class="trace-layer trace-layer--back trace-mark--back" d="m5 10 6-3 15 11-6 3Z" />
-      <path class="trace-layer trace-layer--front trace-mark--front" d="m5 17 6-3 15 11-6 3Z" />
-      <path class="trace-layer trace-layer--middle trace-mark--middle" d="m11 13 6-3 9 7-6 3Z" />
-    </svg>
-  </div>
+  <figure class="execution-proof" aria-labelledby="proof-title">
+    <figcaption class="execution-proof__header" id="proof-title">
+      <span>From the Spring Boot demo</span>
+      <span>Maven build passed</span>
+    </figcaption>
+    <div class="execution-proof__body">
+      <p class="execution-proof__label">Two suites in the baseline</p>
+      <div class="execution-proof__suite">
+        <span>GreetingControllerTest</span><span>Report found</span>
+      </div>
+      <div class="execution-proof__suite execution-proof__suite--missing">
+        <span>GreetingFormatterTest</span><strong>Report missing</strong>
+      </div>
+      <p class="execution-proof__outcome">Exevra blocked the run.</p>
+    </div>
+    <a class="execution-proof__link" href="https://github.com/Exevra/demo-spring-boot#inspect-the-failure">Explore the demo <span aria-hidden="true">→</span></a>
+  </figure>
 </div>
 
 <style>
   .exevra-hero {
-    --exevra-mark-back: #79d9cd;
-    --exevra-mark-front: #e7fffb;
-    --exevra-mark-middle: #22ad9c;
     display: grid;
-    gap: clamp(2.5rem, 7vw, 6rem);
+    gap: clamp(2.5rem, 6vw, 5rem);
     align-items: center;
-    padding-block: clamp(1rem, 4vw, 3rem);
-  }
-
-  :global(:root[data-theme='light']) .exevra-hero {
-    --exevra-mark-back: #8de0d5;
-    --exevra-mark-front: #0d2523;
-    --exevra-mark-middle: #199b8c;
+    padding-block: clamp(3rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
   }
 
   .exevra-hero__copy {
-    max-width: 42rem;
-  }
-
-  .exevra-hero__eyebrow {
-    margin: 0 0 1rem;
-    color: var(--sl-color-accent);
-    font-size: var(--sl-text-sm);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    max-width: 68rem;
   }
 
   h1 {
     margin: 0;
     color: var(--sl-color-white);
-    font-size: clamp(3rem, 11vw, 7.5rem);
+    font-size: clamp(2.8rem, 7vw, 6rem);
     font-weight: 800;
-    letter-spacing: -0.09em;
-    line-height: 0.9;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
 
   :global(.exevra-wordmark) {
@@ -85,6 +77,83 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
     line-height: 1.35;
   }
 
+  .execution-proof {
+    padding: 1.5rem;
+    border-top: 3px solid var(--sl-color-accent);
+    background: var(--sl-color-gray-6);
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    color: var(--sl-color-white);
+  }
+
+  .execution-proof__header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--sl-color-gray-4);
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  .execution-proof__header span:last-child {
+    color: var(--sl-color-text-accent);
+    font-weight: 700;
+  }
+
+  .execution-proof__body {
+    padding-block: 1.5rem;
+  }
+
+  .execution-proof__label {
+    margin: 0 0 1.25rem;
+    color: var(--sl-color-gray-2);
+    font-size: var(--sl-text-sm);
+  }
+
+  .execution-proof__suite {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+    color: var(--sl-color-gray-2);
+    font-size: clamp(0.85rem, 1.15vw, 1rem);
+    overflow-wrap: anywhere;
+  }
+
+  .execution-proof__suite--missing {
+    color: var(--sl-color-white);
+    font-weight: 700;
+  }
+
+  .execution-proof__suite--missing strong {
+    color: var(--sl-color-text-accent);
+  }
+
+  .execution-proof__outcome {
+    margin: 1.6rem 0 0;
+    color: var(--sl-color-white);
+    font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .execution-proof__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.75rem;
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-sm);
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+  }
+
   .exevra-hero__actions {
     display: flex;
     flex-wrap: wrap;
@@ -99,6 +168,7 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
     background: var(--sl-color-accent-high);
     font-weight: 700;
     text-decoration: none;
+    transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
   }
 
   .exevra-hero__action:hover {
@@ -118,89 +188,14 @@ const { title = data.title, tagline, actions = [] } = data.hero || {};
     background: transparent;
   }
 
-  .exevra-hero__mark {
-    width: min(17rem, 64vw);
-    justify-self: center;
-  }
-
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 1.5rem 2rem color-mix(in srgb, var(--sl-color-accent-low), transparent 45%));
-  }
-
-  .trace-layer {
-    transform-box: fill-box;
-    transform-origin: center;
-  }
-
-  .trace-mark--back {
-    fill: var(--exevra-mark-back);
-  }
-
-  .trace-mark--front {
-    fill: var(--exevra-mark-front);
-  }
-
-  .trace-mark--middle {
-    fill: var(--exevra-mark-middle);
-  }
-
-  .trace-layer--back {
-    animation: trace-arrive-back 720ms cubic-bezier(0.16, 0.9, 0.22, 1) both;
-  }
-
-  .trace-layer--middle {
-    animation: trace-arrive-middle 720ms 70ms cubic-bezier(0.16, 0.9, 0.22, 1) both;
-  }
-
-  .trace-layer--front {
-    animation: trace-arrive-front 720ms 130ms cubic-bezier(0.16, 0.9, 0.22, 1) both;
-  }
-
-  @keyframes trace-arrive-back {
-    from {
-      opacity: 0;
-      transform: translate(-18px, -8px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
-  @keyframes trace-arrive-middle {
-    from {
-      opacity: 0;
-      transform: translate(10px, -4px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
-  @keyframes trace-arrive-front {
-    from {
-      opacity: 0;
-      transform: translate(-12px, 10px);
-    }
-    to {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-  }
-
   @media (min-width: 50rem) {
     .exevra-hero {
-      grid-template-columns: minmax(0, 1.3fr) minmax(14rem, 0.7fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 3rem;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .trace-layer {
-      animation: none;
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 5rem);
     }
   }
 </style>
