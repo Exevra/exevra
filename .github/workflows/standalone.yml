@@ -50,6 +50,31 @@ jobs:
       - run: npm ci
       - run: npm run build:standalone
       - run: npm run test:standalone
+      - name: Check out the Spring Boot demo
+        if: matrix.target == 'linux-x64'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Exevra/demo-spring-boot
+          ref: 18f4af1342736dbcc74236b7d9031ea2250677a7
+          path: spring-demo
+          persist-credentials: false
+      - name: Verify Linux CLI against passing and broken Spring Boot discovery
+        if: matrix.target == 'linux-x64'
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          tar -xzf artifacts/standalone/*-linux-x64.tar.gz -C "$RUNNER_TEMP"
+          cd spring-demo
+          "$RUNNER_TEMP/exevra" check
+          curl -fsSL https://raw.githubusercontent.com/Exevra/demo-spring-boot/581f54785bd8198b5eb941fd76a6156ebce0ac3f/pom.xml -o pom.xml
+          echo "8a40d51635df45490ecc87556f41578e56a08e3647b50fcb7186f9455a2e6aaf  pom.xml" | sha256sum -c -
+          status=0
+          "$RUNNER_TEMP/exevra" check > "$RUNNER_TEMP/broken.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/broken.log"
+          test "$status" = 1
+          grep -q 'BUILD SUCCESS' "$RUNNER_TEMP/broken.log"
+          grep -E 'REPORT_MISSING.*GreetingFormatterTest' "$RUNNER_TEMP/broken.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: standalone-${{ matrix.target }}
