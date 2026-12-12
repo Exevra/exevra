@@ -20,6 +20,18 @@ The Action bundle in `dist/` is generated from the Action source. When Action co
 
 Add or update focused tests for behavior changes. Do not treat a local test run as evidence of a live GitHub Actions run; document that boundary when relevant.
 
+## Build a standalone executable
+
+Use the official Node.js 26 distribution on Linux or macOS (x64 or ARM64). CI pins Node.js 26.15.0. If your distribution omits the runtime license, set `EXEVRA_NODE_LICENSE` to the matching Node.js LICENSE file. macOS builds also use `codesign`.
+
+```sh
+npm ci
+npm run build:standalone
+npm run test:standalone
+```
+
+The build writes an archive and SHA-256 checksum to `artifacts/standalone/`. The smoke test extracts the archive and runs the CLI with Node and npm absent from its PATH.
+
 ## Pull requests
 
 Explain the execution contract affected, include the checks you ran, and call out any configuration or baseline change. Baseline updates are normal reviewed changes, not an automatic bypass.

@@ -3,11 +3,11 @@ title: Generic CI and Jenkins
 description: Run the Exevra CLI in Jenkins or any POSIX-based CI system.
 ---
 
-Exevra's CLI runs in any CI system that can check out the repository, run Node 22 or later, and execute Bash. You do not need a Jenkins plugin or a hosted Exevra service.
+Exevra needs a checkout, Bash, and the tools to run your tests. On Linux or macOS agents without Node.js, [install a pinned standalone release](../../getting-started/#standalone-executable) and run `exevra check`. Skip the npm steps below unless your project needs them.
 
 ## Install the CLI
 
-Add Exevra to the target repository's development dependencies. Commit the resulting lockfile so CI installs the reviewed version.
+For npm projects using Node.js 22 or later, add Exevra to the target repository's development dependencies. Commit the resulting lockfile so CI installs the reviewed version.
 
 ```sh
 npm install --save-dev @exevra-dev/cli@latest

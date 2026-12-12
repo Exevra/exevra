@@ -7,7 +7,7 @@ Check the [release notes](../../reference/releases/) for compatibility and migra
 
 ## Update the CLI and Action
 
-Update the development dependency and lockfile:
+For standalone installations, [verify and install the new archive](../../getting-started/#standalone-executable) over the previous executable. For npm installations, update the development dependency and lockfile.
 
 ```sh
 npm install --save-dev @exevra-dev/cli@latest
@@ -16,7 +16,7 @@ npm install --save-dev @exevra-dev/cli@latest
 If a workflow uses the GitHub Action, update its versioned reference:
 
 ```yaml
-- uses: Exevra/exevra@v0.6.1
+- uses: Exevra/exevra@v0.7.0
 ```
 
 Keep `uses: ./` only for testing a checked-out copy of Exevra.

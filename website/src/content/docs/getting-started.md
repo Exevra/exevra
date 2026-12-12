@@ -6,11 +6,40 @@ head:
     content: Get Started with Exevra | JUnit Test Checks
 ---
 
-Exevra checks your test run against a reviewed baseline. You need Node 22 or later, even for non-Node projects, and a POSIX system with Bash.
+Exevra checks your test run against a reviewed baseline. You need Bash and your project's test tools.
 
 ## Install Exevra
 
-Open a terminal in the root of the repository you want to protect. Install the CLI as a development dependency:
+Choose the [standalone executable](#standalone-executable) for a machine without Node.js or [install with npm](#install-with-npm) to pin Exevra in your project.
+
+### Standalone executable
+
+Download the archive and its matching `.sha256` file from [GitHub Releases](https://github.com/Exevra/exevra/releases). Use `uname -sm` to choose the right archive.
+
+| System | Archive ending |
+| --- | --- |
+| Linux x86_64 | `linux-x64.tar.gz` |
+| Linux aarch64 | `linux-arm64.tar.gz` |
+| macOS Apple silicon | `darwin-arm64.tar.gz` |
+| macOS Intel | `darwin-x64.tar.gz` |
+
+Linux builds target glibc. The macOS executable is ad hoc signed and has no Apple notarization. If Gatekeeper blocks it, use the npm package.
+
+In a new directory containing just the two downloaded files, verify the checksum. On Linux run `sha256sum -c *.sha256`. On macOS run `shasum -a 256 -c *.sha256`. Continue only if the result is `OK`.
+
+~~~sh
+tar -xzf exevra-*.tar.gz
+mkdir -p "$HOME/.local/bin"
+install -m 755 exevra "$HOME/.local/bin/"
+export PATH="$HOME/.local/bin:$PATH"
+exevra --help
+~~~
+
+Keep the included licenses with your installation. Add the `export` line to your shell profile if needed. From your repository root, use **`exevra` in place of `npx exevra`** throughout this guide. For Maven, start with `exevra init --maven`.
+
+### Install with npm
+
+With Node.js 22 or later, install the CLI as a development dependency from your repository root.
 
 ```sh
 npm install --save-dev \

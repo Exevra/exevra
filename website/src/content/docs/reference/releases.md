@@ -3,6 +3,12 @@ title: Releases
 description: Track the implemented behavior in Exevra v0 releases.
 ---
 
+## v0.7.0
+
+Adds standalone Linux and macOS executables for x64 and ARM64 with SHA-256 checksums. The CLI bundles its runtime so Java and Python projects can run Exevra without installing Node.js.
+
+Exevra can now detect when a different test is skipped even if the skip count stays the same. If you see `SKIP_BASELINE_INCOMPLETE`, [review a known-good run](../../guides/baselines/) before replacing the baseline.
+
 ## v0.6.1
 
 Fixes JSON output when test commands write to stdout, detects directory changes during candidate review, and honors Gradle settings file precedence. Updates dependencies and GitHub Actions.

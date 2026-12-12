@@ -30,9 +30,13 @@ The [Spring Boot demo](https://github.com/Exevra/demo-spring-boot) has a baselin
 
 ## Get started
 
-Exevra needs **Node.js 22 or later** and a **POSIX environment with Bash**, even when your tests use another language. Run these commands from your repository root.
+Exevra needs Bash and your project's test tools. Run the commands from your repository root.
 
 ### 1. Install
+
+**Linux or macOS without Node.js** — [install the standalone executable](https://exevra.github.io/exevra/getting-started/#standalone-executable) and use `exevra` wherever this guide shows `npx exevra`. For Maven, run `exevra init --maven` and then `exevra check`.
+
+**npm with Node.js 22 or later**
 
 ```sh
 npm install --save-dev @exevra-dev/cli@latest
@@ -97,7 +101,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - uses: Exevra/exevra@v0.6.1
+      - uses: Exevra/exevra@v0.7.0
         with:
           config: .exevra.yml
           mode: enforce
