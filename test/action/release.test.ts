@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
@@ -58,6 +59,15 @@ test("release workflow handles changed versions, repeats, and conflicting tags",
   writeFileSync(join(dir, "package.json"), '{"version":"0.4.5"}');
   git("commit", "-qam", "new");
   const current = git("rev-parse", "HEAD");
+  const verify = workflow.jobs.release.steps.find((item: { name?: string }) => item.name === "Verify release archives");
+  const assets = join(dir, "artifacts/standalone");
+  mkdirSync(assets, { recursive: true });
+  const archives = ["linux-x64", "linux-arm64", "darwin-x64", "darwin-arm64"].map(target => `exevra-v0.4.5-${target}.tar.gz`);
+  for (const file of archives) {
+    writeFileSync(join(assets, file), file);
+    writeFileSync(join(assets, file + ".sha256"), `${createHash("sha256").update(file).digest("hex")}  ${file}\n`);
+  }
+  assert.equal(run("bash", ["-e", "-c", verify.run], dir).status, 0);
   mkdirSync(join(dir, "bin"));
   writeFileSync(join(dir, "bin/gh"), '#!/bin/sh\nprintf "%s\\n" "$*" >> "$GH_LOG"\n[ "$1 $2" = "release view" ] && exit 1\nexit 0\n', { mode: 0o755 });
   const log = join(dir, "gh.log");
@@ -65,6 +75,13 @@ test("release workflow handles changed versions, repeats, and conflicting tags",
   let result = run("bash", ["-e", "-c", step.run], dir, env);
   assert.equal(result.status, 0, result.stderr);
   assert.match(readFileSync(log, "utf8"), /release create v0\.4\.5 --target/);
+  const args = readFileSync(log, "utf8").trim().split(/\s+/);
+  for (const file of archives) {
+    assert.ok(args.includes("artifacts/standalone/" + file));
+    assert.ok(args.includes("artifacts/standalone/" + file + ".sha256"));
+  }
+  writeFileSync(join(assets, archives[0]!), "corrupt");
+  assert.notEqual(run("bash", ["-e", "-c", verify.run], dir).status, 0);
   rmSync(log);
   git("tag", "v0.4.5", current);
   writeFileSync(join(dir, "bin/gh"), '#!/bin/sh\nprintf "%s\\n" "$*" >> "$GH_LOG"\nexit 0\n', { mode: 0o755 });

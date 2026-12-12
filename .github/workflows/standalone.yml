@@ -1,0 +1,59 @@
+name: Standalone CLI
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "package*.json"
+      - "test/integration/standalone.test.mjs"
+      - ".github/workflows/standalone.yml"
+      - ".github/workflows/publish.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            target: linux-x64
+          - runner: ubuntu-22.04-arm
+            target: linux-arm64
+          - runner: macos-15
+            target: darwin-arm64
+          - runner: macos-15-intel
+            target: darwin-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - name: Ensure the embedded runtime license is available
+        run: |
+          license="$(node -p "require('path').resolve(process.execPath, '../../LICENSE')")"
+          if [ ! -f "$license" ]; then
+            curl -fsSL "https://raw.githubusercontent.com/nodejs/node/$(node -v)/LICENSE" -o "$RUNNER_TEMP/Node.txt"
+            echo "8e603aa87c70d36e497004f0dec63111511cb61b7d65ace12e10ea791599286c  $RUNNER_TEMP/Node.txt" | shasum -a 256 -c -
+            echo "EXEVRA_NODE_LICENSE=$RUNNER_TEMP/Node.txt" >> "$GITHUB_ENV"
+          fi
+      - run: npm ci
+      - run: npm run build:standalone
+      - run: npm run test:standalone
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: standalone-${{ matrix.target }}
+          path: artifacts/standalone/*-${{ matrix.target }}.tar.gz*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
