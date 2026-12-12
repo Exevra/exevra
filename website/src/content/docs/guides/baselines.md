@@ -17,7 +17,9 @@ git diff -- .exevra.yml .exevra/baseline.json
 
 Use `record --write` only after a reviewer has accepted that delta.
 
-New baselines store sorted per-test SHA-256 fingerprint multisets. This makes missing and added identity counts available while preserving duplicate identifiers. Existing schema-v1 baselines without those fingerprints remain valid, but identity drift stays generic until a reviewed `record --write` enriches them.
+New baselines store sorted per-test SHA-256 fingerprints, including duplicates. Suites with skips also store the fingerprints of the skipped tests. This lets Exevra detect a test that stopped running even if a different test started running in its place.
+
+Older schema-v1 baselines remain valid. If you see `SKIP_BASELINE_INCOMPLETE`, verify which tests should run before recording a new baseline. An existing skip can become the expected behavior if you record it without checking.
 
 `identity_details: names` stores readable canonical identifiers only for suites with that effective policy. Moving a suite from `counts` to `names` needs another reviewed re-record before removed names can be shown. See [Identity drift](../../reference/identity-drift/) before opting in.
 

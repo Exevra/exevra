@@ -17,6 +17,8 @@ Exevra removes configured literal reports and files matched by configured report
 | Suite minimum or drop finding | Inspect the changed test selection and policy. Re-record only if the change is intentional and reviewed. |
 | Changed-file comparison unavailable | Provide `--base-ref` to the CLI, or use a pull-request workflow with full checkout history. |
 | `TEST_IDENTITIES_CHANGED` | Review the suite change and identity policy. A legacy baseline needs a reviewed re-record for missing and added counts; a names policy may need a re-record before it can show names. |
+| `TESTS_NEWLY_SKIPPED` | A previously executed test now skips. Check disabled annotations, assumptions and runner conditions, even if the total number of skips stayed the same. |
+| `SKIP_BASELINE_INCOMPLETE` | The baseline lacks the fingerprints needed to compare skips. Verify which tests should run, then [record a reviewed baseline](../baselines/) from a known-good run. |
 
 If the command or report list differs from the baseline, Exevra emits a notice. When execution signal also drops, a command change produces an error finding and watched configuration changes can produce `WATCHED_CONFIG_CHANGED_WITH_SIGNAL_DROP`.
 
