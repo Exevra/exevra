@@ -134,6 +134,13 @@ export const record = async ({
         skipped: suite.skipped,
         testIdsHash: testIdsHash(suite.tests),
         testIdHashes: testIdHashes(suite.tests),
+        ...(suite.skipped > 0
+          ? {
+              skippedTestIdHashes: testIdHashes(
+                suite.tests.filter((test) => test.status === "skipped"),
+              ),
+            }
+          : {}),
         ...(policy.identityDetails === "names"
           ? { testIds: suite.tests.map((test) => test.id).sort() }
           : {}),

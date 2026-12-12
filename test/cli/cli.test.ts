@@ -1420,6 +1420,42 @@ test("compiled CLI keeps warning identity drift advisory but enforces identity p
   assert.match(enforced.stdout, /^EXEVRA BLOCKED/m);
 });
 
+test("compiled CLI catches swapped skips with identical names and counts", async (t) => {
+  const root = await project();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, ".exevra.yml"), JSON.stringify({
+    version: 1, baseline: ".exevra/baseline.json",
+    command: "cp input.xml report.xml", reports: ["report.xml"],
+    policy: { default: {
+      min_executed: 1, max_drop_percent: 0, identity: "enforce", identity_details: "names",
+    } },
+  }));
+  const report = (skip: string) => writeFile(
+    join(root, "input.xml"),
+    `<testsuite name="unit">
+      <testcase classname="Auth" name="login">${skip === "login" ? "<skipped/>" : ""}</testcase>
+      <testcase classname="Auth" name="logout">${skip === "logout" ? "<skipped/>" : ""}</testcase>
+    </testsuite>`,
+  );
+  await report("logout");
+  assert.equal((await run(root, "record", "--write")).code, 0);
+  assert.equal((await run(root, "check")).code, 0);
+  await report("login");
+  const result = await run(root, "check");
+  assert.equal(result.code, 1, result.stdout);
+  assert.match(result.stdout, /TESTS_NEWLY_SKIPPED/);
+  assert.match(result.stdout, /"Auth\\u001flogin"/);
+  assert.doesNotMatch(result.stdout, /logout|TEST_IDENTITIES_CHANGED/);
+  const json = await run(root, "diff", "--format", "json");
+  assert.equal(json.code, 1);
+  const { findings } = JSON.parse(json.stdout);
+  assert.equal(findings[0].newlySkippedTestCount, 1);
+  assert.doesNotMatch(json.stdout, /login|logout|sha256:/);
+  const annotations = await run(root, "check", "--format", "github-actions");
+  assert.match(annotations.stdout, /::error title=EXEVRA TESTS_NEWLY_SKIPPED/);
+  assert.doesNotMatch(annotations.stdout, /login|logout|sha256:/);
+});
+
 test("compiled CLI renders opted-in identity names only in text format", async (t) => {
   const root = await project();
   t.after(() => rm(root, { recursive: true, force: true }));

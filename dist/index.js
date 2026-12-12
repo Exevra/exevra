@@ -39568,6 +39568,8 @@ const descriptions = {
     SHARD_MISSING: "A required shard is missing.", SHARD_NO_TESTS_EXECUTED: "A shard executed no tests.",
     NO_TESTS_EXECUTED: "No tests were executed.", SUITE_BELOW_MINIMUM: "A suite ran fewer tests than its minimum.",
     SUITE_DROP_EXCEEDED: "A suite ran fewer tests than its baseline allows.", TEST_IDENTITIES_CHANGED: "Test identities changed.",
+    TESTS_NEWLY_SKIPPED: "Previously executed tests are now skipped.",
+    SKIP_BASELINE_INCOMPLETE: "Review and re-record the baseline to track which tests are skipped.",
     BASELINE_MISSING: "No reviewed baseline is available.", BASELINE_SCHEMA_UNSUPPORTED: "The baseline version is unsupported.",
     WATCHED_CONFIG_CHANGED_WITH_SIGNAL_DROP: "Configuration changed while test execution dropped.",
     TEST_COMMAND_FAILED: "The configured test command failed.", TEST_FILTERED: "Test-selection flags were detected.",
@@ -39587,7 +39589,9 @@ const renderGitHubSummary = (input, options = {}) => {
     if (input.findings.length) {
         lines.push("### Needs attention", "");
         for (const finding of input.findings) {
-            const counts = finding.missingTestCount === undefined || finding.addedTestCount === undefined ? "" : ` (${finding.missingTestCount} missing, ${finding.addedTestCount} added)`;
+            const counts = finding.newlySkippedTestCount !== undefined
+                ? ` (${finding.newlySkippedTestCount} newly skipped)`
+                : finding.missingTestCount === undefined || finding.addedTestCount === undefined ? "" : ` (${finding.missingTestCount} missing, ${finding.addedTestCount} added)`;
             lines.push(`- **${escapeHtml(finding.code)}** (${finding.severity === "error" && !options.advisory ? "blocked" : "warning"}): ${descriptions[finding.code] ?? "Review this finding."}${counts}`);
         }
         lines.push("", "Review the findings and run `exevra diff` before updating the baseline.", "");
@@ -39606,7 +39610,12 @@ const renderGitHubSummary = (input, options = {}) => {
         lines.push(`Baseline comparison: ${input.changes.suites.length} suite changes.`, "");
     for (const diff of options.identityDiffs ?? []) {
         const show = (ids) => ids.slice().sort().slice(0, 20).map((id) => escapeHtml(JSON.stringify(id))).join(", ");
-        lines.push(`<p><strong>Test identities: ${escapeHtml(diff.suite)}</strong><br>Missing: ${show(diff.missingTestIds)}<br>Added: ${show(diff.addedTestIds)}</p>`);
+        const details = [];
+        if (diff.missingTestIds.length || diff.addedTestIds.length)
+            details.push(`Missing: ${show(diff.missingTestIds)}`, `Added: ${show(diff.addedTestIds)}`);
+        if (diff.newlySkippedTestIds?.length)
+            details.push(`Newly skipped: ${show(diff.newlySkippedTestIds)}`);
+        lines.push(`<p><strong>Test identities: ${escapeHtml(diff.suite)}</strong><br>${details.join("<br>")}</p>`);
     }
     if (input.notices?.length) {
         const safeNotices = new Set([
@@ -39738,8 +39747,157 @@ __nccwpck_require__.d(__webpack_exports__, {
 var dist = __nccwpck_require__(8815);
 // EXTERNAL MODULE: ./node_modules/re2js/build/index.js
 var build = __nccwpck_require__(2856);
+// EXTERNAL MODULE: external "node:crypto"
+var external_node_crypto_ = __nccwpck_require__(7598);
+// EXTERNAL MODULE: ./node_modules/saxes/saxes.js
+var saxes = __nccwpck_require__(9800);
+;// CONCATENATED MODULE: ./build/src/core/junit.js
+
+
+class JunitParseError extends Error {
+    reportPath;
+    constructor(reportPath, message) {
+        super(`invalid JUnit XML in ${reportPath}: ${message}`);
+        this.reportPath = reportPath;
+        this.name = "JunitParseError";
+    }
+}
+const testIdHash = (id) => `sha256:${(0,external_node_crypto_.createHash)("sha256").update(id).digest("hex")}`;
+const junit_testIdHashes = (tests) => tests.map((test) => testIdHash(test.id)).sort();
+const testIdsHash = (tests) => `sha256:${(0,external_node_crypto_.createHash)("sha256")
+    .update(tests
+    .map((test) => test.id)
+    .sort()
+    .join("\n"))
+    .digest("hex")}`;
+const junit_aggregateSuites = (observations) => {
+    const suites = new Map();
+    for (const suite of observations) {
+        const previous = suites.get(suite.name);
+        suites.set(suite.name, previous
+            ? {
+                name: suite.name,
+                tests: [...previous.tests, ...suite.tests],
+                executed: previous.executed + suite.executed,
+                skipped: previous.skipped + suite.skipped,
+            }
+            : { ...suite, tests: [...suite.tests] });
+    }
+    return [...suites.values()].sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0);
+};
+const parseJunit = (xml, reportPath) => {
+    const suites = new Map();
+    const suiteStack = [];
+    const caseStack = [];
+    let failure;
+    const parser = new saxes/* SaxesParser */.wT({
+        fileName: reportPath,
+        position: true,
+        defaultXMLVersion: "1.0",
+        forceXMLVersion: true,
+    });
+    parser.on("doctype", () => {
+        failure = new JunitParseError(reportPath, "DOCTYPE declarations are not allowed");
+    });
+    parser.on("error", (error) => {
+        failure ??= new JunitParseError(reportPath, error.message);
+    });
+    parser.on("opentag", (tag) => {
+        if (tag.name === "testsuite") {
+            const name = typeof tag.attributes.name === "string" && tag.attributes.name !== ""
+                ? tag.attributes.name
+                : "(unnamed suite)";
+            const parent = suiteStack.at(-1);
+            if (parent)
+                parent.hasNestedSuites = true;
+            const suite = suites.get(name) ?? {
+                name,
+                tests: [],
+                hasNestedSuites: false,
+            };
+            suites.set(name, suite);
+            suiteStack.push(suite);
+        }
+        else if (tag.name === "testcase") {
+            const suite = suiteStack.at(-1);
+            if (!suite) {
+                failure ??= new JunitParseError(reportPath, "testcase is not inside a testsuite");
+                return;
+            }
+            const classname = typeof tag.attributes.classname === "string"
+                ? tag.attributes.classname
+                : "";
+            const name = typeof tag.attributes.name === "string" ? tag.attributes.name : "";
+            caseStack.push({
+                suite,
+                id: `${classname}\u001f${name}`,
+                status: "passed",
+            });
+        }
+        else if (tag.name === "skipped" && caseStack.at(-1)) {
+            caseStack.at(-1).status = "skipped";
+        }
+        else if (tag.name === "failure" &&
+            caseStack.at(-1) &&
+            caseStack.at(-1).status !== "skipped") {
+            caseStack.at(-1).status = "failed";
+        }
+        else if (tag.name === "error" &&
+            caseStack.at(-1) &&
+            caseStack.at(-1).status !== "skipped") {
+            caseStack.at(-1).status = "error";
+        }
+    });
+    parser.on("closetag", (tag) => {
+        if (tag.name === "testcase") {
+            const current = caseStack.pop();
+            if (current)
+                current.suite.tests.push({ id: current.id, status: current.status });
+        }
+        else if (tag.name === "testsuite")
+            suiteStack.pop();
+    });
+    try {
+        parser.write(xml).close();
+    }
+    catch (error) {
+        failure ??= new JunitParseError(reportPath, error instanceof Error ? error.message : "unknown parser error");
+    }
+    if (failure)
+        throw failure;
+    return junit_aggregateSuites([...suites.values()]
+        .filter((suite) => suite.tests.length > 0 || !suite.hasNestedSuites)
+        .map((suite) => ({
+        name: suite.name,
+        tests: suite.tests,
+        executed: suite.tests.filter((test) => test.status !== "skipped")
+            .length,
+        skipped: suite.tests.filter((test) => test.status === "skipped").length,
+    })));
+};
+
 ;// CONCATENATED MODULE: ./build/src/core/identity.js
 
+
+// Match duplicate IDs conservatively. Existing skips and brand-new occurrences
+// can explain a skip without any previously executed occurrence being lost.
+const newlySkippedIds = (tests, previousSkips, additions) => {
+    const allowances = new Map();
+    for (const hash of [...previousSkips, ...additions])
+        allowances.set(hash, (allowances.get(hash) ?? 0) + 1);
+    const newlySkipped = [];
+    for (const test of tests) {
+        if (test.status !== "skipped")
+            continue;
+        const hash = testIdHash(test.id);
+        const remaining = allowances.get(hash) ?? 0;
+        if (remaining > 0)
+            allowances.set(hash, remaining - 1);
+        else
+            newlySkipped.push(test.id);
+    }
+    return newlySkipped.sort();
+};
 const compileSuitePattern = (pattern) => build/* RE2JS */.L3.compile(build/* RE2JS */.L3.translateRegExp(pattern));
 const resolveSuitePolicy = (config, suiteName) => config.policy.protectedSuites.find((item) => compileSuitePattern(item.match).test(suiteName)) ?? config.policy.default;
 const multisetDifference = (baseline, current) => {
@@ -39950,136 +40108,8 @@ const loadConfig = (source) => {
     };
 };
 
-// EXTERNAL MODULE: external "node:crypto"
-var external_node_crypto_ = __nccwpck_require__(7598);
-// EXTERNAL MODULE: ./node_modules/saxes/saxes.js
-var saxes = __nccwpck_require__(9800);
-;// CONCATENATED MODULE: ./build/src/core/junit.js
-
-
-class JunitParseError extends Error {
-    reportPath;
-    constructor(reportPath, message) {
-        super(`invalid JUnit XML in ${reportPath}: ${message}`);
-        this.reportPath = reportPath;
-        this.name = "JunitParseError";
-    }
-}
-const testIdHash = (id) => `sha256:${(0,external_node_crypto_.createHash)("sha256").update(id).digest("hex")}`;
-const junit_testIdHashes = (tests) => tests.map((test) => testIdHash(test.id)).sort();
-const testIdsHash = (tests) => `sha256:${(0,external_node_crypto_.createHash)("sha256")
-    .update(tests
-    .map((test) => test.id)
-    .sort()
-    .join("\n"))
-    .digest("hex")}`;
-const junit_aggregateSuites = (observations) => {
-    const suites = new Map();
-    for (const suite of observations) {
-        const previous = suites.get(suite.name);
-        suites.set(suite.name, previous
-            ? {
-                name: suite.name,
-                tests: [...previous.tests, ...suite.tests],
-                executed: previous.executed + suite.executed,
-                skipped: previous.skipped + suite.skipped,
-            }
-            : { ...suite, tests: [...suite.tests] });
-    }
-    return [...suites.values()].sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0);
-};
-const parseJunit = (xml, reportPath) => {
-    const suites = new Map();
-    const suiteStack = [];
-    const caseStack = [];
-    let failure;
-    const parser = new saxes/* SaxesParser */.wT({
-        fileName: reportPath,
-        position: true,
-        defaultXMLVersion: "1.0",
-        forceXMLVersion: true,
-    });
-    parser.on("doctype", () => {
-        failure = new JunitParseError(reportPath, "DOCTYPE declarations are not allowed");
-    });
-    parser.on("error", (error) => {
-        failure ??= new JunitParseError(reportPath, error.message);
-    });
-    parser.on("opentag", (tag) => {
-        if (tag.name === "testsuite") {
-            const name = typeof tag.attributes.name === "string" && tag.attributes.name !== ""
-                ? tag.attributes.name
-                : "(unnamed suite)";
-            const parent = suiteStack.at(-1);
-            if (parent)
-                parent.hasNestedSuites = true;
-            const suite = suites.get(name) ?? {
-                name,
-                tests: [],
-                hasNestedSuites: false,
-            };
-            suites.set(name, suite);
-            suiteStack.push(suite);
-        }
-        else if (tag.name === "testcase") {
-            const suite = suiteStack.at(-1);
-            if (!suite) {
-                failure ??= new JunitParseError(reportPath, "testcase is not inside a testsuite");
-                return;
-            }
-            const classname = typeof tag.attributes.classname === "string"
-                ? tag.attributes.classname
-                : "";
-            const name = typeof tag.attributes.name === "string" ? tag.attributes.name : "";
-            caseStack.push({
-                suite,
-                id: `${classname}\u001f${name}`,
-                status: "passed",
-            });
-        }
-        else if (tag.name === "skipped" && caseStack.at(-1)) {
-            caseStack.at(-1).status = "skipped";
-        }
-        else if (tag.name === "failure" &&
-            caseStack.at(-1) &&
-            caseStack.at(-1).status !== "skipped") {
-            caseStack.at(-1).status = "failed";
-        }
-        else if (tag.name === "error" &&
-            caseStack.at(-1) &&
-            caseStack.at(-1).status !== "skipped") {
-            caseStack.at(-1).status = "error";
-        }
-    });
-    parser.on("closetag", (tag) => {
-        if (tag.name === "testcase") {
-            const current = caseStack.pop();
-            if (current)
-                current.suite.tests.push({ id: current.id, status: current.status });
-        }
-        else if (tag.name === "testsuite")
-            suiteStack.pop();
-    });
-    try {
-        parser.write(xml).close();
-    }
-    catch (error) {
-        failure ??= new JunitParseError(reportPath, error instanceof Error ? error.message : "unknown parser error");
-    }
-    if (failure)
-        throw failure;
-    return junit_aggregateSuites([...suites.values()]
-        .filter((suite) => suite.tests.length > 0 || !suite.hasNestedSuites)
-        .map((suite) => ({
-        name: suite.name,
-        tests: suite.tests,
-        executed: suite.tests.filter((test) => test.status !== "skipped")
-            .length,
-        skipped: suite.tests.filter((test) => test.status === "skipped").length,
-    })));
-};
-
 ;// CONCATENATED MODULE: ./build/src/core/baseline.js
+
 
 
 const baseline_isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -40141,6 +40171,18 @@ const loadBaseline = (source) => {
         const testIdHashes = suite.testIdHashes === undefined
             ? undefined
             : sortedHashes(suite.testIdHashes, `suites[${index}].testIdHashes`);
+        const executed = count(suite.executed, `suites[${index}].executed`);
+        const skipped = count(suite.skipped, `suites[${index}].skipped`);
+        const skippedTestIdHashes = suite.skippedTestIdHashes === undefined
+            ? undefined
+            : sortedHashes(suite.skippedTestIdHashes, `suites[${index}].skippedTestIdHashes`);
+        if (skippedTestIdHashes !== undefined) {
+            if (!testIdHashes || testIdHashes.length !== executed + skipped)
+                throw new CoreValidationError(`suites[${index}].skippedTestIdHashes requires testIdHashes for every test`);
+            if (skippedTestIdHashes.length !== skipped ||
+                multisetDifference(testIdHashes, skippedTestIdHashes).added.length > 0)
+                throw new CoreValidationError(`suites[${index}].skippedTestIdHashes must match the skipped count and be a subset of testIdHashes`);
+        }
         const testIds = suite.testIds === undefined
             ? undefined
             : (() => {
@@ -40155,10 +40197,11 @@ const loadBaseline = (source) => {
             })();
         return {
             name: baseline_text(suite.name, `suites[${index}].name`),
-            executed: count(suite.executed, `suites[${index}].executed`),
-            skipped: count(suite.skipped, `suites[${index}].skipped`),
+            executed,
+            skipped,
             testIdsHash,
             ...(testIdHashes === undefined ? {} : { testIdHashes }),
+            ...(skippedTestIdHashes === undefined ? {} : { skippedTestIdHashes }),
             ...(testIds === undefined ? {} : { testIds }),
         };
     });
@@ -40277,32 +40320,24 @@ const evaluate = ({ config, baseline, currentSuites, changedPaths = [], }) => {
             : 0;
         if (drop > rule.maxDropPercent)
             findings.push(finding("SUITE_DROP_EXCEEDED", `Suite ${name} executed ${baseExecuted} -> ${headExecuted}, a ${drop}% drop.`, { suite: name, baseExecuted, headExecuted }));
-        const hashDiff = currentSuite && baselineSuite?.testIdHashes && rule.identity !== "off"
+        if (!currentSuite || !baselineSuite || rule.identity === "off")
+            continue;
+        const hashDiff = baselineSuite.testIdHashes
             ? multisetDifference(baselineSuite.testIdHashes, junit_testIdHashes(currentSuite.tests))
             : undefined;
-        const ambiguousLegacy = currentSuite && baselineSuite && !baselineSuite.testIdHashes &&
+        const ambiguousLegacy = !baselineSuite.testIdHashes &&
             currentSuite.tests.some(({ id }) => id.includes("\n"));
-        if (currentSuite &&
-            baselineSuite &&
-            rule.identity !== "off" &&
-            (hashDiff
-                ? hashDiff.missing.length > 0 || hashDiff.added.length > 0
-                : testIdsHash(currentSuite.tests) !== baselineSuite.testIdsHash ||
-                    currentSuite.tests.length !== baselineSuite.executed + baselineSuite.skipped ||
-                    ambiguousLegacy)) {
-            const includeNames = rule.identityDetails === "names" && baselineSuite.testIds !== undefined;
-            if (includeNames) {
-                const names = multisetDifference(baselineSuite.testIds, currentSuite.tests.map((test) => test.id));
-                identityDiffs.push({
-                    suite: name,
-                    missingTestIds: names.missing,
-                    addedTestIds: names.added,
-                });
-            }
+        const identitiesChanged = hashDiff
+            ? hashDiff.missing.length > 0 || hashDiff.added.length > 0
+            : testIdsHash(currentSuite.tests) !== baselineSuite.testIdsHash ||
+                currentSuite.tests.length !== baselineSuite.executed + baselineSuite.skipped ||
+                ambiguousLegacy;
+        const severity = rule.identity === "enforce" ? "error" : "warning";
+        if (identitiesChanged) {
             findings.push(finding("TEST_IDENTITIES_CHANGED", ambiguousLegacy
                 ? `Test identities in suite ${name} cannot be verified with the legacy baseline.`
                 : `Test identities changed in suite ${name}.`, {
-                severity: rule.identity === "enforce" ? "error" : "warning",
+                severity,
                 suite: name,
                 baseExecuted,
                 headExecuted,
@@ -40317,6 +40352,36 @@ const evaluate = ({ config, baseline, currentSuites, changedPaths = [], }) => {
                     ? "Re-record the baseline to enable identity-difference details."
                     : "Review the suite's test identities and update the baseline if the change is intended.",
             }));
+        }
+        let newlySkipped = [];
+        if (currentSuite.skipped > 0 && baseExecuted > 0) {
+            if (hashDiff && (baselineSuite.skipped === 0 || baselineSuite.skippedTestIdHashes)) {
+                newlySkipped = newlySkippedIds(currentSuite.tests, baselineSuite.skippedTestIdHashes ?? [], hashDiff.added);
+            }
+            else {
+                findings.push(finding("SKIP_BASELINE_INCOMPLETE", "The baseline cannot identify which tests started skipping.", {
+                    suite: name,
+                    severity: "warning",
+                    remediation: "Review a known-good run and re-record the baseline to track skipped tests.",
+                }));
+            }
+        }
+        if (newlySkipped.length > 0) {
+            findings.push(finding("TESTS_NEWLY_SKIPPED", `Previously executed tests now skipped: ${newlySkipped.length}.`, {
+                suite: name, severity, baseExecuted, headExecuted,
+                newlySkippedTestCount: newlySkipped.length,
+                remediation: "Check disabled tests, assumptions and runner conditions before updating the baseline.",
+            }));
+        }
+        if ((identitiesChanged || newlySkipped.length > 0) &&
+            rule.identityDetails === "names" && baselineSuite.testIds) {
+            const names = multisetDifference(baselineSuite.testIds, currentSuite.tests.map((test) => test.id));
+            identityDiffs.push({
+                suite: name,
+                missingTestIds: names.missing,
+                addedTestIds: names.added,
+                ...(newlySkipped.length > 0 ? { newlySkippedTestIds: newlySkipped } : {}),
+            });
         }
     }
     const signalBreach = findings.some((item) => item.code === "SUITE_BELOW_MINIMUM" ||
@@ -40368,7 +40433,14 @@ const identityList = (identifiers) => {
 };
 const identityDetailLines = (identityDiffs) => [...identityDiffs]
     .sort((left, right) => compare(left.suite, right.suite))
-    .map((diff) => `[TEST_IDENTITIES_CHANGED] ${diff.suite} missing: ${identityList(diff.missingTestIds)}; added: ${identityList(diff.addedTestIds)}`);
+    .flatMap((diff) => {
+    const lines = [];
+    if (diff.missingTestIds.length || diff.addedTestIds.length)
+        lines.push(`[TEST_IDENTITIES_CHANGED] ${diff.suite} missing: ${identityList(diff.missingTestIds)}; added: ${identityList(diff.addedTestIds)}`);
+    if (diff.newlySkippedTestIds?.length)
+        lines.push(`[TESTS_NEWLY_SKIPPED] ${diff.suite} newly skipped: ${identityList(diff.newlySkippedTestIds)}`);
+    return lines;
+});
 const suiteChangeLine = (change) => {
     if (change.kind === "added")
         return `suite added: ${change.name} (${change.current.executed} executed, ${change.current.skipped} skipped)`;
@@ -41720,6 +41792,11 @@ const record_record = async ({ configPath, write = false, generatedAt = new Date
                 skipped: suite.skipped,
                 testIdsHash: testIdsHash(suite.tests),
                 testIdHashes: testIdHashes(suite.tests),
+                ...(suite.skipped > 0
+                    ? {
+                        skippedTestIdHashes: testIdHashes(suite.tests.filter((test) => test.status === "skipped")),
+                    }
+                    : {}),
                 ...(policy.identityDetails === "names"
                     ? { testIds: suite.tests.map((test) => test.id).sort() }
                     : {}),

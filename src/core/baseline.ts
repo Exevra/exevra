@@ -1,4 +1,5 @@
 import { CoreValidationError } from "./config.js";
+import { multisetDifference } from "./identity.js";
 import { testIdHashes as fingerprintTestIds } from "./junit.js";
 import type { Baseline, BaselineSuite } from "./model.js";
 
@@ -67,6 +68,22 @@ export const loadBaseline = (source: string | unknown): Baseline => {
       suite.testIdHashes === undefined
         ? undefined
         : sortedHashes(suite.testIdHashes, `suites[${index}].testIdHashes`);
+    const executed = count(suite.executed, `suites[${index}].executed`);
+    const skipped = count(suite.skipped, `suites[${index}].skipped`);
+    const skippedTestIdHashes = suite.skippedTestIdHashes === undefined
+      ? undefined
+      : sortedHashes(suite.skippedTestIdHashes, `suites[${index}].skippedTestIdHashes`);
+    if (skippedTestIdHashes !== undefined) {
+      if (!testIdHashes || testIdHashes.length !== executed + skipped)
+        throw new CoreValidationError(
+          `suites[${index}].skippedTestIdHashes requires testIdHashes for every test`,
+        );
+      if (skippedTestIdHashes.length !== skipped ||
+          multisetDifference(testIdHashes, skippedTestIdHashes).added.length > 0)
+        throw new CoreValidationError(
+          `suites[${index}].skippedTestIdHashes must match the skipped count and be a subset of testIdHashes`,
+        );
+    }
     const testIds =
       suite.testIds === undefined
         ? undefined
@@ -94,10 +111,11 @@ export const loadBaseline = (source: string | unknown): Baseline => {
           })();
     return {
       name: text(suite.name, `suites[${index}].name`),
-      executed: count(suite.executed, `suites[${index}].executed`),
-      skipped: count(suite.skipped, `suites[${index}].skipped`),
+      executed,
+      skipped,
       testIdsHash,
       ...(testIdHashes === undefined ? {} : { testIdHashes }),
+      ...(skippedTestIdHashes === undefined ? {} : { skippedTestIdHashes }),
       ...(testIds === undefined ? {} : { testIds }),
     };
   });

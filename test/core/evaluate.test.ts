@@ -147,6 +147,67 @@ const codeAndSeverity = (input: Parameters<typeof evaluate>[0]) =>
     finding.severity,
   ]);
 
+test("swapped skips respect default, protected and disabled identity policies", () => {
+  const baseline = detailedIdentityBaseline(["a", "b"]);
+  const suite = baseline.suites[0]!;
+  suite.executed = suite.skipped = 1;
+  suite.skippedTestIdHashes = testIdHashes([{ id: "b", status: "skipped" }]);
+  const currentSuites = identitySuite(["b", "a"]);
+  const current = currentSuites[0]!;
+  current.executed = current.skipped = 1;
+  current.tests[1]!.status = "skipped";
+  const input = { baseline, currentSuites };
+  const result = evaluate({ ...input, config: identityConfig() });
+  assert.deepEqual(result.identityDiffs, []);
+  assert.equal(result.findings[0]?.newlySkippedTestCount, 1);
+  assert.deepEqual(codeAndSeverity({ ...input, config: identityConfig() }),
+    [["TESTS_NEWLY_SKIPPED", "warning"]]);
+  assert.deepEqual(codeAndSeverity({ ...input, config: protectedIdentityConfig("off", "enforce") }),
+    [["TESTS_NEWLY_SKIPPED", "error"]]);
+  assert.deepEqual(codeAndSeverity({ ...input, config: protectedIdentityConfig("enforce", "off") }), []);
+  delete suite.skippedTestIdHashes;
+  assert.deepEqual(codeAndSeverity({ ...input, config: identityConfig("enforce") }),
+    [["SKIP_BASELINE_INCOMPLETE", "warning"]]);
+});
+
+test("skip detection accounts for duplicate IDs, additions and independently restored tests", () => {
+  const baseline = detailedIdentityBaseline(["a", "a", "b"], true);
+  const suite = baseline.suites[0]!;
+  suite.executed = 2;
+  suite.skipped = 1;
+  suite.skippedTestIdHashes = testIdHashes([{ id: "a", status: "skipped" }]);
+  const config = identityConfig("enforce", "names");
+  const run = (executed: string[], skipped: string[]) => evaluate({
+    config, baseline,
+    currentSuites: [{
+      name: "unit", executed: executed.length, skipped: skipped.length,
+      tests: [
+        ...executed.map(id => ({ id, status: "passed" as const })),
+        ...skipped.map(id => ({ id, status: "skipped" as const })),
+      ],
+    }],
+  });
+  assert.deepEqual(run(["b", "a"], ["a"]).findings, []);
+  assert.deepEqual(run(["a", "b", "a"], []).findings, []);
+  const added = run(["b", "a"], ["a", "a", "c"]);
+  assert.deepEqual(added.findings.map(f => f.code), ["TEST_IDENTITIES_CHANGED"]);
+  const changed = run(["b", "d"], ["a", "a", "c"]);
+  assert.deepEqual(changed.findings.map(f => f.code), ["TEST_IDENTITIES_CHANGED", "TESTS_NEWLY_SKIPPED"]);
+  assert.deepEqual(changed.identityDiffs, [{
+    suite: "unit", missingTestIds: [], addedTestIds: ["c", "d"], newlySkippedTestIds: ["a"],
+  }]);
+});
+
+test("a baseline with no skips needs no extra fingerprints for skip detection", () => {
+  const baseline = detailedIdentityBaseline(["a", "b"]);
+  const currentSuites = identitySuite(["a", "b"]);
+  currentSuites[0]!.executed = currentSuites[0]!.skipped = 1;
+  currentSuites[0]!.tests[0]!.status = "skipped";
+  const result = evaluate({ baseline, currentSuites, config: identityConfig("enforce", "names") });
+  assert.deepEqual(result.findings.map(f => f.code), ["SUITE_DROP_EXCEEDED", "TESTS_NEWLY_SKIPPED"]);
+  assert.deepEqual(result.identityDiffs, []);
+});
+
 test("passes a conforming suite and reports independent zero execution", () => {
   assert.deepEqual(
     codes({
