@@ -7,8 +7,10 @@ on:
     paths:
       - "src/**"
       - "scripts/**"
+      - "website/public/install.sh"
       - "package*.json"
       - "test/integration/standalone.test.mjs"
+      - "test/integration/installer.test.mjs"
       - ".github/workflows/standalone.yml"
       - ".github/workflows/publish.yml"
 
@@ -50,6 +52,7 @@ jobs:
       - run: npm ci
       - run: npm run build:standalone
       - run: npm run test:standalone
+      - run: node --test test/integration/installer.test.mjs
       - name: Check out the Spring Boot demo
         if: matrix.target == 'linux-x64'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
