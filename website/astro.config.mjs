@@ -50,7 +50,7 @@ export default defineConfig({
         SiteTitle: "./src/components/ExevraSiteTitle.astro",
       },
       sidebar: [
-        { label: "Start here", items: ["getting-started"] },
+        { label: "Start here", items: ["getting-started", "real-world-incidents"] },
         { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
         { label: "Reference", items: [{ autogenerate: { directory: "reference" } }] },
       ],

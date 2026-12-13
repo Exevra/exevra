@@ -3,6 +3,8 @@ title: Troubleshooting
 description: Diagnose common failures from configured commands, reports, and baselines.
 ---
 
+The commands use the standalone executable. For an npm installation, use `npx exevra` wherever they show `exevra`.
+
 Exevra removes configured literal reports and files matched by configured report patterns before invoking the configured command. Start with the finding code and inspect the command, report location, and committed contract.
 
 | Finding or notice | What to check |
@@ -35,7 +37,7 @@ Run the build and inspect the expected locations:
 ```sh
 mvn verify                 # Maven
 ./gradlew test             # Gradle
-npx exevra doctor
+exevra doctor
 ```
 
 If a discovered test-bearing module produces neither expected report family, Exevra reports `REPORT_MISSING`. Check that the module is declared in the Maven `pom.xml` or Gradle `settings.gradle`/`settings.gradle.kts`, that the test task runs, and that its JUnit reporter is enabled. Auto-discovery does not infer custom report directories; use an explicit report configuration for those projects.
@@ -47,7 +49,7 @@ If a discovered test-bearing module produces neither expected report family, Exe
 ```sh
 test -r api/target/surefire-reports/TEST-api.xml
 test -r app/build/test-results/test/TEST-app.xml
-npx exevra doctor
+exevra doctor
 ```
 
 Fix the build or workspace permissions, then rerun the command. Do not copy a stale report into the missing location: Exevra clears configured reports before `check` and collects fresh evidence.
