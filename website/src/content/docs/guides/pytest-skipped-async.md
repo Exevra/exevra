@@ -3,9 +3,9 @@ title: When pytest skips an async test
 description: Reproduce a passing pytest run with a skipped async test, then check it against a reviewed Exevra baseline.
 ---
 
-An async test needs an appropriate pytest plugin. In pytest 8.3.3, if no plugin handles the test, pytest can skip it with warnings and still exit successfully. The synchronous tests can continue to pass.
+An async test needs an appropriate pytest plugin. Older versions of pytest could skip an unhandled async test while the synchronous tests passed. Since pytest 8.4, an unhandled async test fails instead. Other skip conditions can still leave pytest passing with fewer tests executed.
 
-The [pytest async example](https://github.com/Exevra/exevra/tree/main/examples/pytest-async) demonstrates this with a pinned pytest version and `pytest-asyncio`. It disables the plugin for one run to simulate an environment where the plugin is missing.
+The [pytest async example](https://github.com/Exevra/exevra/tree/main/examples/pytest-async) uses pytest 9 and `pytest-asyncio`. It deliberately skips an async test for one run with a test-specific environment variable.
 
 ## Try the example
 
@@ -31,19 +31,19 @@ exevra check
 
 Both tests should pass. Review the generated configuration and baseline before running the comparison. If you installed Exevra through npm, use `npx exevra` in place of `exevra`.
 
-Disable the plugin for a single run:
+Simulate a skip for a single run:
 
 ```sh
-PYTEST_ADDOPTS="-p no:asyncio" python3 -m pytest -q
-PYTEST_ADDOPTS="-p no:asyncio" exevra check
+EXEVRA_DEMO_SKIP_ASYNC=1 python3 -m pytest -q
+EXEVRA_DEMO_SKIP_ASYNC=1 exevra check
 ```
 
-Pytest reports one pass and one skip, emits warnings, and exits successfully. Exevra blocks the check because the number of executions dropped. It also reports `TESTS_NEWLY_SKIPPED` as a warning under the default identity policy.
+Pytest reports one pass and one skip and exits successfully. Exevra blocks the check because the number of executions dropped. It also reports `TESTS_NEWLY_SKIPPED` as a warning under the default identity policy.
 
-Run `exevra check` again without `PYTEST_ADDOPTS` to restore the passing result. The option affects only the command it precedes.
+Run `exevra check` again without `EXEVRA_DEMO_SKIP_ASYNC` to restore the passing result. The variable affects only the command it precedes.
 
 ## What the check depends on
 
-The baseline must capture the async test running successfully. If the plugin was already missing when the baseline was recorded, Exevra cannot infer that the skipped test previously ran. Identity findings are warnings by default. Set `identity: enforce` for the relevant suite if newly skipped identities should block the check independently of count policies. See [identity drift](../../reference/identity-drift/) and [baselines](../baselines/).
+The baseline must capture the async test running successfully. If the test was already skipped when the baseline was recorded, Exevra cannot infer that it previously ran. Identity findings are warnings by default. Set `identity: enforce` for the relevant suite if newly skipped identities should block the check independently of count policies. See [identity drift](../../reference/identity-drift/) and [baselines](../baselines/).
 
-This example simulates a missing plugin. It does not run the historical Clerk project or reproduce its CI.
+This example simulates a skip; it does not remove a plugin, run the historical Clerk project, or reproduce its CI.
