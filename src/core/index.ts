@@ -1,5 +1,6 @@
 export * from "./model.js";
 export { CoreValidationError, loadConfig } from "./config.js";
+export { parseReport } from "./open-test-report.js";
 export { loadBaseline, serializeBaseline } from "./baseline.js";
 export { compareBaseline } from "./diff.js";
 export {

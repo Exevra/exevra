@@ -39556,8 +39556,8 @@ __nccwpck_require__.d(__webpack_exports__, {
   C: () => (/* binding */ runAction)
 });
 
-// EXTERNAL MODULE: ./build/src/core/index.js + 7 modules
-var core = __nccwpck_require__(930);
+// EXTERNAL MODULE: ./build/src/core/index.js + 8 modules
+var core = __nccwpck_require__(141);
 ;// CONCATENATED MODULE: ./build/src/cli/summary.js
 const escapeHtml = (value) => value
     .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
@@ -39727,7 +39727,7 @@ const compileGlob = (pattern) => re2js__WEBPACK_IMPORTED_MODULE_0__/* .RE2JS */ 
 
 /***/ }),
 
-/***/ 930:
+/***/ 141:
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
 
 
@@ -39737,11 +39737,11 @@ __nccwpck_require__.d(__webpack_exports__, {
   _3: () => (/* reexport */ evaluate),
   loadBaseline: () => (/* reexport */ loadBaseline),
   Z9: () => (/* reexport */ loadConfig),
-  kJ: () => (/* reexport */ parseJunit),
+  MM: () => (/* reexport */ parseReport),
   S5: () => (/* reexport */ renderText)
 });
 
-// UNUSED EXPORTS: CoreValidationError, JunitParseError, compareBaseline, escapeTextControls, multisetDifference, renderGitHubActions, renderJson, resolveSuitePolicy, serializeBaseline, testIdHash, testIdHashes, testIdsHash
+// UNUSED EXPORTS: CoreValidationError, JunitParseError, compareBaseline, escapeTextControls, multisetDifference, parseJunit, renderGitHubActions, renderJson, resolveSuitePolicy, serializeBaseline, testIdHash, testIdHashes, testIdsHash
 
 // EXTERNAL MODULE: ./node_modules/yaml/dist/index.js
 var dist = __nccwpck_require__(8815);
@@ -40106,6 +40106,154 @@ const loadConfig = (source) => {
             protectedSuites,
         },
     };
+};
+
+;// CONCATENATED MODULE: ./build/src/core/open-test-report.js
+
+
+const eventsNamespace = "https://schemas.opentest4j.org/reporting/events/0.2.0";
+const coreNamespace = "https://schemas.opentest4j.org/reporting/core/0.2.0";
+const junitNamespace = "https://schemas.junit.org/open-test-reporting";
+const javaNamespace = "https://schemas.opentest4j.org/reporting/java/0.2.0";
+/** Parse the JUnit Platform's event-based Open Test Reporting 0.2 format. */
+const parseOpenTestReport = (xml, path) => {
+    const parser = new saxes/* SaxesParser */.wT({ xmlns: true, fileName: path });
+    const nodes = new Map();
+    let current;
+    let finished;
+    let readingType = false;
+    let typeText = "";
+    let rootSeen = false;
+    let depth = 0;
+    let failure;
+    const fail = (message) => { failure ??= new JunitParseError(path, message); };
+    parser.on("doctype", () => fail("DOCTYPE declarations are not allowed"));
+    parser.on("error", error => fail(error.message));
+    parser.on("opentag", tag => {
+        depth++;
+        if (depth === 1) {
+            rootSeen = tag.uri === eventsNamespace && tag.local === "events";
+            if (!rootSeen)
+                fail("unsupported Open Test Reporting root");
+        }
+        if (depth === 2 && tag.uri === eventsNamespace && tag.local === "started") {
+            const id = tag.attributes.id?.value;
+            const name = tag.attributes.name?.value;
+            const parent = tag.attributes.parentId?.value;
+            if (!id || name === undefined || nodes.has(id) || (parent && (!nodes.has(parent) || nodes.get(parent)?.finished))) {
+                fail("invalid or duplicate started event");
+                return;
+            }
+            current = { id, name, parent, finished: false, activeChildren: 0 };
+            if (parent)
+                nodes.get(parent).activeChildren++;
+            nodes.set(id, current);
+        }
+        else if (depth === 2 && tag.uri === eventsNamespace && tag.local === "finished") {
+            const id = tag.attributes.id?.value;
+            finished = id ? nodes.get(id) : undefined;
+            if (!finished || finished.finished || finished.activeChildren !== 0)
+                fail("invalid or duplicate finished event");
+            else {
+                finished.finished = true;
+                if (finished.parent)
+                    nodes.get(finished.parent).activeChildren--;
+            }
+        }
+        else if (depth === 2 && tag.uri === eventsNamespace && tag.local === "reported") {
+            const id = tag.attributes.id?.value;
+            if (!id || !nodes.has(id) || nodes.get(id)?.finished)
+                fail("invalid reported event");
+        }
+        else if (current && tag.uri === junitNamespace && tag.local === "type") {
+            readingType = true;
+            typeText = "";
+        }
+        else if (current && tag.uri === javaNamespace && (tag.local === "classSource" || tag.local === "methodSource")) {
+            const className = tag.attributes.className?.value;
+            if (className)
+                current.className = className;
+        }
+        else if (finished && tag.uri === coreNamespace && tag.local === "result") {
+            if (finished.status !== undefined)
+                fail("duplicate event result");
+            finished.status = tag.attributes.status?.value ?? "";
+        }
+        else if (depth === 2 && tag.uri === eventsNamespace && tag.local !== "started" && tag.local !== "finished") {
+            fail(`unsupported Open Test Reporting event: ${tag.local}`);
+        }
+    });
+    parser.on("text", text => { if (readingType)
+        typeText += text; });
+    parser.on("closetag", tag => {
+        if (tag.uri === junitNamespace && tag.local === "type" && readingType) {
+            if (current)
+                current.type = typeText.trim();
+            readingType = false;
+        }
+        if (depth === 2 && tag.uri === eventsNamespace && tag.local === "started")
+            current = undefined;
+        if (depth === 2 && tag.uri === eventsNamespace && tag.local === "finished")
+            finished = undefined;
+        depth--;
+    });
+    try {
+        parser.write(xml).close();
+    }
+    catch (error) {
+        fail(error instanceof Error ? error.message : "unknown parser error");
+    }
+    if (!rootSeen)
+        fail("missing Open Test Reporting root");
+    if (failure)
+        throw failure;
+    const suites = new Map();
+    for (const node of nodes.values()) {
+        if (!node.finished || !node.status || !["SUCCESSFUL", "FAILED", "ERRORED", "ABORTED", "SKIPPED"].includes(node.status))
+            throw new JunitParseError(path, "incomplete event or unsupported result status");
+        if (node.type !== "TEST" && node.type !== "CONTAINER" && node.type !== "CONTAINER_AND_TEST")
+            throw new JunitParseError(path, "missing or unsupported JUnit event type");
+        if (node.type === "CONTAINER" && node.status !== "SUCCESSFUL")
+            throw new JunitParseError(path, "non-successful container cannot be safely counted");
+        if (node.type === "CONTAINER")
+            continue;
+        const lineage = [];
+        let ancestor = node;
+        while (ancestor) {
+            lineage.unshift(ancestor);
+            ancestor = ancestor.parent ? nodes.get(ancestor.parent) : undefined;
+        }
+        const className = node.className ?? [...lineage].reverse().find(item => item.className)?.className;
+        if (!className)
+            throw new JunitParseError(path, "test has no Java class source");
+        const classIndex = lineage.findIndex(item => item.className === className);
+        const names = lineage.slice(classIndex + 1).map(item => item.name);
+        if (names.length === 0)
+            names.push(node.name);
+        const status = node.status === "SUCCESSFUL" ? "passed" : node.status === "FAILED" ? "failed" : node.status === "ERRORED" ? "error" : "skipped";
+        const tests = suites.get(className) ?? [];
+        tests.push({ id: `${className}\u001f${JSON.stringify(names)}`, status });
+        suites.set(className, tests);
+    }
+    return junit_aggregateSuites([...suites].map(([name, tests]) => ({
+        name, tests, executed: tests.filter(test => test.status !== "skipped").length,
+        skipped: tests.filter(test => test.status === "skipped").length,
+    })));
+};
+/** Dispatch by the actual root namespace, not a filename or namespace prefix. */
+const parseReport = (xml, path) => {
+    const parser = new saxes/* SaxesParser */.wT({ xmlns: true });
+    const stop = Symbol("root found");
+    let open = false;
+    parser.on("opentag", tag => { open = tag.uri === eventsNamespace && tag.local === "events"; throw stop; });
+    try {
+        parser.write(xml).close();
+    }
+    catch (error) {
+        if (error !== stop)
+            return parseJunit(xml, path);
+    }
+    return open ? parseOpenTestReport(xml, path) : parseJunit(xml, path);
 };
 
 ;// CONCATENATED MODULE: ./build/src/core/baseline.js
@@ -40546,6 +40694,7 @@ const renderGitHubActions = (input) => {
 
 
 
+
 /***/ }),
 
 /***/ 9264:
@@ -40559,8 +40708,8 @@ __nccwpck_require__.d(__webpack_exports__, {
 
 // UNUSED EXPORTS: RuntimeError, acceptBaseline, aggregate, assertSafeInRootPath, changedFiles, diff, doctor, initialize, initializeNode, loadRuntimeConfig, proposeBaseline, record, resolveInRoot, validateBaseRef
 
-// EXTERNAL MODULE: ./build/src/core/index.js + 7 modules
-var core = __nccwpck_require__(930);
+// EXTERNAL MODULE: ./build/src/core/index.js + 8 modules
+var core = __nccwpck_require__(141);
 // EXTERNAL MODULE: external "node:fs/promises"
 var promises_ = __nccwpck_require__(1455);
 ;// CONCATENATED MODULE: external "node:child_process"
@@ -41023,7 +41172,7 @@ const load_readBaselineIfPresent = async (root, path) => {
             suites: [],
         };
     }
-    const { loadBaseline } = await Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 930));
+    const { loadBaseline } = await Promise.resolve(/* import() */).then(__nccwpck_require__.bind(__nccwpck_require__, 141));
     return loadBaseline(decoded);
 };
 
@@ -41241,7 +41390,7 @@ const loadReports = async (root, reports) => {
         const identity = await reportIdentity(path);
         if (seen.has(identity))
             continue;
-        observations.push(...(0,core/* parseJunit */.kJ)(await (0,promises_.readFile)(path, "utf8"), (0,external_node_path_namespaceObject.relative)(root, path)));
+        observations.push(...(0,core/* parseReport */.MM)(await (0,promises_.readFile)(path, "utf8"), (0,external_node_path_namespaceObject.relative)(root, path)));
         seen.add(identity);
     }
     return (0,core/* aggregateSuites */.N)(observations);
@@ -41284,7 +41433,7 @@ const loadBuildReports = async (root, config, modules) => {
                         matched = true;
                         continue;
                     }
-                    observations.push(...(0,core/* parseJunit */.kJ)(await (0,promises_.readFile)(path, "utf8"), (0,external_node_path_namespaceObject.relative)(root, path)));
+                    observations.push(...(0,core/* parseReport */.MM)(await (0,promises_.readFile)(path, "utf8"), (0,external_node_path_namespaceObject.relative)(root, path)));
                     matched = true;
                     reportPaths.push(path);
                     seen.add(identity);
@@ -41369,7 +41518,7 @@ const reports_loadAggregatedReports = async (root, aggregation) => {
                         matched = true;
                         continue;
                     }
-                    observations.push(...parseJunit(await readFile(path, "utf8"), relative(shardRoot, path)));
+                    observations.push(...parseReport(await readFile(path, "utf8"), relative(shardRoot, path)));
                     reportPaths.push(path);
                     seen.add(identity);
                     matched = true;
