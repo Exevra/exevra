@@ -17,6 +17,23 @@ Exevra catches missing or unexpected changes in test execution, even when your t
 
 [Getting started](https://exevra.github.io/exevra/getting-started/) · [Documentation](https://exevra.github.io/exevra/) · [Spring Boot demo](https://github.com/Exevra/demo-spring-boot)
 
+## Real-world examples
+
+The maintainers of Apache Pinot and CIB seven documented how tests stopped running even though CI passed. Thanks to their detailed reports and fixes, we could replay both cases independently.
+
+| Project and CI scope | Tests run before | Tests run after | Exevra replay |
+| --- | ---: | ---: | --- |
+| [Apache Pinot](https://github.com/apache/pinot/pull/19651) · Integration set 2 | 430 | 1 | 46 missing classes |
+| [CIB seven](https://github.com/cibseven/cibseven/pull/552) · Four Maven modules | 231 | 113 | 23 missing classes |
+
+We rebuilt JUnit reports from public CI logs. The counts exclude skipped tests. In our replays, Exevra passed both earlier runs and blocked both affected runs.
+
+In [Apache Camel](https://github.com/apache/camel/pull/27527), two test classes stayed green while overridden JUnit methods went undiscovered. We reproduced the original 2020 migration for one class. Maven passed while its test count fell from 15 to 8, and Exevra blocked the affected report against a baseline from the preceding revision.
+
+These examples don’t imply that the projects use or endorse Exevra.
+
+[Inspect the original CI jobs, fixes, and replay method](https://exevra.github.io/exevra/real-world-incidents/).
+
 ## See it work
 
 The [Spring Boot demo](https://github.com/Exevra/demo-spring-boot) has a baseline containing two test suites. Its [broken test-discovery branch](https://github.com/Exevra/demo-spring-boot/tree/demo/broken-test-discovery) excludes `GreetingFormatterTest` with a Maven Surefire filter.
@@ -30,9 +47,19 @@ The [Spring Boot demo](https://github.com/Exevra/demo-spring-boot) has a baselin
 
 ## Get started
 
-Exevra needs **Node.js 22 or later** and a **POSIX environment with Bash**, even when your tests use another language. Run these commands from your repository root.
+Exevra needs Bash and your project's test tools. Run the commands from your repository root.
 
 ### 1. Install
+
+**Linux or macOS without Node.js** — install the standalone executable:
+
+```sh
+curl -fsSL https://exevra.github.io/exevra/install.sh | sh
+```
+
+Use `exevra` wherever this guide shows `npx exevra`. See the [standalone guide](https://exevra.github.io/exevra/getting-started/#standalone-executable) to inspect the script first or install manually.
+
+**npm with Node.js 22 or later**
 
 ```sh
 npm install --save-dev @exevra-dev/cli@latest
@@ -97,7 +124,7 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - uses: Exevra/exevra@v0.6.1
+      - uses: Exevra/exevra@v0.7.0
         with:
           config: .exevra.yml
           mode: enforce
@@ -113,7 +140,7 @@ This example assumes an npm project. Install the dependencies and tools required
 
 Use `npx exevra doctor` to inspect the configured check, `npx exevra diff` to review baseline changes, or `npx exevra propose` and `npx exevra accept` to review and accept the same test run. See the [CLI guide](https://exevra.github.io/exevra/guides/cli/) and [baseline guide](https://exevra.github.io/exevra/guides/baselines/) for details.
 
-Exevra supports standard Maven, Gradle, Vitest, and pytest setups. Other runners can work with an explicit command that produces JUnit XML. See [supported frameworks](https://exevra.github.io/exevra/reference/supported-frameworks/) for the compatibility details.
+Exevra supports standard Maven, Gradle, Vitest, and pytest setups. Other runners can work with an explicit command that produces JUnit XML. JUnit Platform's event-based Open Test Reporting XML is also supported with explicit configuration. See [supported frameworks](https://exevra.github.io/exevra/reference/supported-frameworks/) for the compatibility details.
 
 ## What Exevra checks
 

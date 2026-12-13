@@ -3,6 +3,14 @@ title: Releases
 description: Track the implemented behavior in Exevra v0 releases.
 ---
 
+## v0.7.0
+
+Adds standalone Linux and macOS executables for x64 and ARM64 with SHA-256 checksums. The CLI bundles its runtime so Java and Python projects can run Exevra without installing Node.js.
+
+Exevra can now detect when a different test is skipped even if the skip count stays the same. If you see `SKIP_BASELINE_INCOMPLETE`, [review a known-good run](../../guides/baselines/) before replacing the baseline.
+
+Adds support for the JUnit Platform's event-based Open Test Reporting XML, including parameterized class display names when present. This requires explicit report configuration and a newly reviewed baseline; see [supported frameworks](../supported-frameworks/#junit-platform-open-test-reporting) for setup and limitations. Adds a standalone install script, expanded CI and baseline guides, and documented incident reproductions.
+
 ## v0.6.1
 
 Fixes JSON output when test commands write to stdout, detects directory changes during candidate review, and honors Gradle settings file precedence. Updates dependencies and GitHub Actions.
@@ -47,7 +55,7 @@ Adds Maven test-filter integrity checks for `-Dtest`, `-Dit.test`, `-Dgroups`, `
 
 Hardens every output path—including GitHub Action annotations and job summaries—to omit raw commands, selector values, test identifiers, and report contents. The repository now dogfoods Exevra in CI, enforces coverage thresholds, verifies the generated Action bundle, and validates the published package from an empty consumer.
 
-See the [upgrade guide](../guides/upgrading/) for the migration checklist.
+See the [upgrade guide](../../guides/upgrading/) for the migration checklist.
 
 ## v0.3.1
 

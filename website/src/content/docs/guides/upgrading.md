@@ -3,11 +3,13 @@ title: Upgrade Exevra
 description: Update Exevra and verify your execution contract.
 ---
 
+The commands below use the standalone executable. For an npm installation, use `npx exevra` wherever they show `exevra`.
+
 Check the [release notes](../../reference/releases/) for compatibility and migration details before upgrading.
 
 ## Update the CLI and Action
 
-Update the development dependency and lockfile:
+For standalone installations, [verify and install the new archive](../../getting-started/#standalone-executable) over the previous executable. For npm installations, update the development dependency and lockfile.
 
 ```sh
 npm install --save-dev @exevra-dev/cli@latest
@@ -16,7 +18,7 @@ npm install --save-dev @exevra-dev/cli@latest
 If a workflow uses the GitHub Action, update its versioned reference:
 
 ```yaml
-- uses: Exevra/exevra@v0.6.1
+- uses: Exevra/exevra@v0.7.0
 ```
 
 Keep `uses: ./` only for testing a checked-out copy of Exevra.
@@ -42,9 +44,9 @@ policy:
 - Use `aggregate` in a collector job when matrix or shard reports have already been downloaded.
 
 ```sh
-npx exevra doctor
-npx exevra diff
-npx exevra record --write
+exevra doctor
+exevra diff
+exevra record --write
 ```
 
 ## Build discovery changes
@@ -52,7 +54,7 @@ npx exevra record --write
 For Gradle multi-project builds that use standard JUnit output, initialize a new configuration with:
 
 ```sh
-npx exevra init --gradle
+exevra init --gradle
 ```
 
 Existing Maven configurations can opt into the explicit filter policy if they do not already have it:
@@ -70,9 +72,10 @@ Maven auto-discovery checks declared child modules and keeps missing or unreadab
 Run the normal check and review any intentional baseline change before committing it:
 
 ```sh
-npm ci
-npx exevra check
-npx exevra diff
+exevra check
+exevra diff
 ```
+
+For an npm project, run `npm ci` after updating the lockfile, then use `npx exevra` for the check and diff.
 
 Output remains privacy-safe in text, JSON, GitHub Actions, and Action job summaries. Raw commands, selector values, test identifiers, and report contents are not included by default.

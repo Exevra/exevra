@@ -53,6 +53,7 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm run docs:check
+      - run: python3 scripts/check-doc-links.py
   node-integration:
     timeout-minutes: 15
     strategy:

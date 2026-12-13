@@ -1,0 +1,1 @@
+Operational error: initial baseline recorded but policy blocks the run: [SUITE_BELOW_MINIMUM] Suite org.cibseven.spin.plugin.script.SpinJRubyScriptTaskTest executed 0; minimum is 1. Review the suite policy, then run exevra check.

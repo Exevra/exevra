@@ -1,0 +1,87 @@
+name: Standalone CLI
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "src/**"
+      - "scripts/**"
+      - "website/public/install.sh"
+      - "package*.json"
+      - "test/integration/standalone.test.mjs"
+      - "test/integration/installer.test.mjs"
+      - ".github/workflows/standalone.yml"
+      - ".github/workflows/publish.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-22.04
+            target: linux-x64
+          - runner: ubuntu-22.04-arm
+            target: linux-arm64
+          - runner: macos-15
+            target: darwin-arm64
+          - runner: macos-15-intel
+            target: darwin-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.15.0
+          cache: npm
+      - name: Ensure the embedded runtime license is available
+        run: |
+          license="$(node -p "require('path').resolve(process.execPath, '../../LICENSE')")"
+          if [ ! -f "$license" ]; then
+            curl -fsSL "https://raw.githubusercontent.com/nodejs/node/$(node -v)/LICENSE" -o "$RUNNER_TEMP/Node.txt"
+            echo "8e603aa87c70d36e497004f0dec63111511cb61b7d65ace12e10ea791599286c  $RUNNER_TEMP/Node.txt" | shasum -a 256 -c -
+            echo "EXEVRA_NODE_LICENSE=$RUNNER_TEMP/Node.txt" >> "$GITHUB_ENV"
+          fi
+      - run: npm ci
+      - run: npm run build:standalone
+      - run: npm run test:standalone
+      - run: node --test test/integration/installer.test.mjs
+      - name: Check out the Spring Boot demo
+        if: matrix.target == 'linux-x64'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Exevra/demo-spring-boot
+          ref: 18f4af1342736dbcc74236b7d9031ea2250677a7
+          path: spring-demo
+          persist-credentials: false
+      - name: Verify Linux CLI against passing and broken Spring Boot discovery
+        if: matrix.target == 'linux-x64'
+        shell: bash
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          tar -xzf artifacts/standalone/*-linux-x64.tar.gz -C "$RUNNER_TEMP"
+          cd spring-demo
+          "$RUNNER_TEMP/exevra" check
+          curl -fsSL https://raw.githubusercontent.com/Exevra/demo-spring-boot/581f54785bd8198b5eb941fd76a6156ebce0ac3f/pom.xml -o pom.xml
+          echo "8a40d51635df45490ecc87556f41578e56a08e3647b50fcb7186f9455a2e6aaf  pom.xml" | sha256sum -c -
+          status=0
+          "$RUNNER_TEMP/exevra" check > "$RUNNER_TEMP/broken.log" 2>&1 || status=$?
+          cat "$RUNNER_TEMP/broken.log"
+          test "$status" = 1
+          grep -q 'BUILD SUCCESS' "$RUNNER_TEMP/broken.log"
+          grep -E 'REPORT_MISSING.*GreetingFormatterTest' "$RUNNER_TEMP/broken.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: standalone-${{ matrix.target }}
+          path: artifacts/standalone/*-${{ matrix.target }}.tar.gz*
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

@@ -157,6 +157,28 @@ test("rejects invalid testIdHashes and testIds identity details", () => {
   );
 });
 
+test("skipped fingerprints must match counts and be a sorted multiset subset", () => {
+  const a = `sha256:${"a".repeat(64)}`;
+  const b = `sha256:${"b".repeat(64)}`;
+  const suite = {
+    name: "unit", executed: 1, skipped: 2, testIdsHash: a,
+    testIdHashes: [a, a, b], skippedTestIdHashes: [a, a],
+  };
+  const baseline = {
+    schemaVersion: 1, generatedAt: "2026-08-11T00:00:00.000Z",
+    command: "npm test", reports: ["junit.xml"], suites: [suite],
+  };
+  assert.deepEqual(loadBaseline(serializeBaseline(baseline)), baseline);
+  for (const invalid of [
+    { skippedTestIdHashes: [b, a] }, { skippedTestIdHashes: [b, b] },
+    { skippedTestIdHashes: [a] }, { skippedTestIdHashes: ["bad", "bad"] },
+    { testIdHashes: undefined }, { executed: 2 },
+  ]) {
+    assert.throws(() => loadBaseline({ ...baseline, suites: [{ ...suite, ...invalid }] }),
+      /skippedTestIdHashes/);
+  }
+});
+
 test("rejects duplicate baseline suite names", () => {
   const suite = {
     name: "unit",

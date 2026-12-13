@@ -1,0 +1,205 @@
+<testsuites><testsuite name="org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="testProcessApplicationDeployment" classname="org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest">
+    </testcase>
+  <testcase name="testPostDeployRegistrationPa" classname="org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest">
+    </testcase>
+  <testcase name="testDeployProcessArchive" classname="org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest">
+    </testcase>
+  <testcase name="testPostDeployWithNestedContext" classname="org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="testLaunchingProcessInstance" classname="org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest">
+    </testcase>
+  <testcase name="testReturnedProcessInstance" classname="org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest">
+    </testcase>
+  <testcase name="testUsingBusinessKey" classname="org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest">
+    </testcase>
+  <testcase name="testReflectingSideEffects" classname="org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.components.registry.ActivitiStateHandlerRegistrationTest" tests="2" errors="0" skipped="0" failures="0">
+  <testcase name="shouldHaveDetailledStringRepresentationWithNullValues" classname="org.cibseven.bpm.engine.spring.test.components.registry.ActivitiStateHandlerRegistrationTest" />
+  <testcase name="shouldHaveDetailledStringRepresentation" classname="org.cibseven.bpm.engine.spring.test.components.registry.ActivitiStateHandlerRegistrationTest" />
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.components.scope.ProcessScopeTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="shouldLogExceptionStacktrace" classname="org.cibseven.bpm.engine.spring.test.components.scope.ProcessScopeTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.components.scope.ScopingTest" tests="2" errors="0" skipped="0" failures="0">
+  <testcase name="testUsingAnInjectedScopedProxy" classname="org.cibseven.bpm.engine.spring.test.components.scope.ScopingTest">
+    </testcase>
+  <testcase name="testStartingAProcessWithScopedBeans" classname="org.cibseven.bpm.engine.spring.test.components.scope.ScopingTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.configuration.SpringProcessEngineInitializationTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="shouldInitializeProcessEngineFromActivitiContext" classname="org.cibseven.bpm.engine.spring.test.configuration.SpringProcessEngineInitializationTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.container.ManagedProcessEngineFactoryBeanTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="testProcessApplicationDeployment" classname="org.cibseven.bpm.engine.spring.test.container.ManagedProcessEngineFactoryBeanTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.dmn.DmnJuelTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="shouldResolveBean" classname="org.cibseven.bpm.engine.spring.test.dmn.DmnJuelTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.junit4.SpringJunit4Test" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="simpleProcessTest" classname="org.cibseven.bpm.engine.spring.test.junit4.SpringJunit4Test">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.plugin.SpringProcessEnginePluginTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="verifyToString" classname="org.cibseven.bpm.engine.spring.test.plugin.SpringProcessEnginePluginTest" />
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskGraalJsTest" tests="2" errors="0" skipped="0" failures="0">
+  <testcase name="shouldNotFindPrivateSpringBeanAttributeWithJavascriptGraalJs" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskGraalJsTest" />
+  <testcase name="shouldFindPublicSpringBeanMethodWithJavascriptGraalJs" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskGraalJsTest" />
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="shouldNotFindGeneralSpringBeanWithJuel" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest">
+    </testcase>
+  <testcase name="shouldNotFindGeneralSpringBeanWithJavascript" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest" />
+  <testcase name="shouldNotFindGeneralSpringBeanWithGroovy" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest" />
+  <testcase name="shouldNotFindGeneralSpringBeanWithPython" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest" />
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest" tests="4" errors="0" skipped="0" failures="0">
+  <testcase name="shouldNotFindGeneralSpringBeanWithJuel" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest">
+    </testcase>
+  <testcase name="shouldNotFindGeneralSpringBeanWithJavascript" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest">
+    </testcase>
+  <testcase name="shouldNotFindGeneralSpringBeanWithGroovy" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest">
+    </testcase>
+  <testcase name="shouldNotFindGeneralSpringBeanWithPython" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="shouldFindPublicSpringBeanMethodWithGroovy" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest">
+    </testcase>
+  <testcase name="shouldFindPublicSpringBeanMethodWithPython" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest">
+    </testcase>
+  <testcase name="shouldFindPublicSpringBeanMethodWithJuel" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" />
+  <testcase name="shouldFindPrivateSpringBeanAttributeWithJuel" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" />
+  <testcase name="shouldFindPrivateSpringBeanAttributeWithPython" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" />
+  <testcase name="shouldFindPrivateSpringBeanAttributeWithWithGroovy" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" />
+  <testcase name="shouldNotFindPrivateSpringBeanAttributeWithJavascriptGraalJs" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" />
+  <testcase name="shouldFindPublicSpringBeanMethodWithJavascriptGraalJs" classname="org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest" />
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.transaction.inner.rollback.SpringInnerTransactionRollbackTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="shouldRollbackProcessData" classname="org.cibseven.bpm.engine.spring.test.transaction.inner.rollback.SpringInnerTransactionRollbackTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.spring.test.transaction.modification.ProcessInstanceModificationInTransactionTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="shouldBeAbleToPerformModification" classname="org.cibseven.bpm.engine.spring.test.transaction.modification.ProcessInstanceModificationInTransactionTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.bpm.engine.test.archunit.ArchRulesTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="publicApiShouldNotExposeImplementation" classname="ArchRulesTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.impl.SpinProcessEnginePluginConfigurationTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="shouldSetCustomSpinPluginProperties" classname="org.cibseven.spin.plugin.impl.SpinProcessEnginePluginConfigurationTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest" tests="11" errors="0" skipped="0" failures="0">
+  <testcase name="shouldMapCamundaSpinXMLObjectWithChildObject" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldMapCamundaSpinXMLObjectWithAttributes" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldMapCamundaSpinXMLObjectWithListOfChildObjects" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldEqualClassNameForSpinValueMapper" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest" />
+  <testcase name="shouldMapCamundaSpinJSONarrayAsList" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest" />
+  <testcase name="shouldLogValueMapperDetection" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldMapNestedCamundaSpinJSONObjectAsContext" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest" />
+  <testcase name="shouldMapCamundaSpinXMLObjectWithPrefix" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldMapCamundaSpinXMLObjectWithContent" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldMapCamundaSpinXMLObjectWithoutContent" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest">
+    </testcase>
+  <testcase name="shouldMapCamundaSpinJSONObjectAsContext" classname="org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest" />
+</testsuite><testsuite name="org.cibseven.spin.plugin.script.SpinJRubyScriptTaskTest" tests="1" errors="0" skipped="1" failures="0">
+  <testcase name="shouldNotLeakVariables" classname="org.cibseven.spin.plugin.script.SpinJRubyScriptTaskTest">
+    <skipped /></testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="testTwoScriptTasks(String, String)[1]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testTwoScriptTasks(String, String)[2]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testTwoScriptTasks(String, String)[3]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testTwoScriptTasks(String, String)[4]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testSpinAvailable(String, String)[1]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testSpinAvailable(String, String)[2]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testSpinAvailable(String, String)[3]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+  <testcase name="testSpinAvailable(String, String)[4]" classname="org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.FallbackSerializationTest" tests="1" errors="0" skipped="0" failures="0">
+  <testcase name="testSerializationOfUnknownFormat" classname="org.cibseven.spin.plugin.variables.FallbackSerializationTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest" tests="3" errors="0" skipped="0" failures="0">
+  <testcase name="testSelectHistoricSerializedValuesUpdate" classname="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest" />
+  <testcase name="testSelectHistoricSerializedValues" classname="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest" />
+  <testcase name="testSelectHistoricVariableInstances" classname="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest" />
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest" tests="3" errors="0" skipped="0" failures="0">
+  <testcase name="testSelectHistoricSerializedValuesUpdate" classname="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest" />
+  <testcase name="testSelectHistoricSerializedValues" classname="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest" />
+  <testcase name="testSelectHistoricVariableInstances" classname="org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest" />
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.JavaSerializationTest" tests="5" errors="0" skipped="0" failures="0">
+  <testcase name="testJavaSerializedValuesAreProhibitedForTransient" classname="org.cibseven.spin.plugin.variables.JavaSerializationTest">
+    </testcase>
+  <testcase name="testJavaSerializedValuesAreProhibited" classname="org.cibseven.spin.plugin.variables.JavaSerializationTest">
+    </testcase>
+  <testcase name="testStandaloneTaskTransientVariable" classname="org.cibseven.spin.plugin.variables.JavaSerializationTest">
+    </testcase>
+  <testcase name="testSerializationAsJava" classname="org.cibseven.spin.plugin.variables.JavaSerializationTest" />
+  <testcase name="testStandaloneTaskVariable" classname="org.cibseven.spin.plugin.variables.JavaSerializationTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.JsonSerializationTest" tests="20" errors="0" skipped="0" failures="0">
+  <testcase name="testSetJavaOjectNullSerializedObjectTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetJavaOjectNullSerialized" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testVariableValueCaching" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetSerializedVariableValueNull" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetSerializedVariableValueNoTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest">
+    </testcase>
+  <testcase name="testListSerializationAsJson" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testTransientJsonValue" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest">
+    </testcase>
+  <testcase name="testFailingSerialization" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest">
+    </testcase>
+  <testcase name="testSerializationAsJson" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testGetSerializedVariableValue" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testRemoveVariable" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testImplicitlyUpdateEmptyList" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetSerializedVariableValue" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testFailForNonExistingSerializationFormat" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest">
+    </testcase>
+  <testcase name="testSetSerializedVariableValueNullNoTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetJavaOjectNullDeserialized" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetSerializedVariableValueMismatchingTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest">
+    </testcase>
+  <testcase name="testSetTypedNullForExistingVariable" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testSetUntypedNullForExistingVariable" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest" />
+  <testcase name="testFailingDeserialization" classname="org.cibseven.spin.plugin.variables.JsonSerializationTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationOnMultipleEnginesTest" tests="2" errors="0" skipped="0" failures="0">
+  <testcase name="shouldUsePositiveValidator" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationOnMultipleEnginesTest">
+    </testcase>
+  <testcase name="shouldUseNegativeValidator" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationOnMultipleEnginesTest">
+    </testcase>
+</testsuite><testsuite name="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" tests="20" errors="0" skipped="0" failures="0">
+  <testcase name="testSetJavaOjectNullSerializedObjectTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+  <testcase name="testSetJavaOjectNullSerialized" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testVariableValueCaching" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testSetSerializedVariableValueNull" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testSetSerializedVariableValueNoTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+  <testcase name="testListSerializationAsJson" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testTransientJsonValue" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+  <testcase name="testFailingSerialization" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+  <testcase name="testSerializationAsJson" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testGetSerializedVariableValue" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testRemoveVariable" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testImplicitlyUpdateEmptyList" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testSetSerializedVariableValue" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testFailForNonExistingSerializationFormat" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+  <testcase name="testSetSerializedVariableValueNullNoTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testSetJavaOjectNullDeserialized" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testSetSerializedVariableValueMismatchingTypeName" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+  <testcase name="testSetTypedNullForExistingVariable" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testSetUntypedNullForExistingVariable" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest" />
+  <testcase name="testFailingDeserialization" classname="org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest">
+    </testcase>
+</testsuite></testsuites>

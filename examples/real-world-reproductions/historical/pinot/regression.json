@@ -1,0 +1,843 @@
+{
+  "outcome": "blocked",
+  "findings": [
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineClusterIntegrationTest",
+      "baseExecuted": 136,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineGRPCServerIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineGRPCServerIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineGRPCServerMultiStageIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineGRPCServerMultiStageIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineSecureGRPCServerIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineSecureGRPCServerIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineTimestampIndexIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineTimestampIndexIntegrationTest",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PageCacheWarmupIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PageCacheWarmupIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PartialUpsertTableRebalanceIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PartialUpsertTableRebalanceIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessDedupRealtimeIngestionSegmentCommitFailureTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessDedupRealtimeIngestionSegmentCommitFailureTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessRealtimeIngestionIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessRealtimeIngestionIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessRealtimeIngestionSegmentCommitFailureTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessRealtimeIngestionSegmentCommitFailureTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessRealtimeIngestionWithDedupIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessRealtimeIngestionWithDedupIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PeerDownloadLLCRealtimeClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PeerDownloadLLCRealtimeClusterIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PurgeMinionClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PurgeMinionClusterIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.QueryKillingIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.QueryKillingIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.QueryQuotaClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.QueryQuotaClusterIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.QueryWorkloadIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.QueryWorkloadIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RealtimeConsumptionRateLimiterClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RealtimeConsumptionRateLimiterClusterIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RealtimeToOfflineSegmentsMinionClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RealtimeToOfflineSegmentsMinionClusterIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RetentionManagerIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RetentionManagerIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RowLevelSecurityIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RowLevelSecurityIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentCompletionIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentCompletionIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentGenerationMinionClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentGenerationMinionClusterIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentGenerationMinionRealtimeIngestionTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentGenerationMinionRealtimeIngestionTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentPartitionLLCRealtimeClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentPartitionLLCRealtimeClusterIntegrationTest",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentUploadIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentUploadIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentWriterUploaderIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentWriterUploaderIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.ServerStarterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.ServerStarterIntegrationTest",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.Set2QueryProfileIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.Set2QueryProfileIntegrationTest",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SimpleMinionClusterIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SimpleMinionClusterIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SparkSegmentMetadataPushIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SparkSegmentMetadataPushIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.StaleSegmentCheckIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.StaleSegmentCheckIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.StarTreeFunctionParametersIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.StarTreeFunctionParametersIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.StreamStatsReportingIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.StreamStatsReportingIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TableAccessControlIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TableAccessControlIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TableRebalanceIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TableRebalanceIntegrationTest",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TableRebalancePauselessIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TableRebalancePauselessIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TimeSeriesAuthIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TimeSeriesAuthIntegrationTest",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TimeSeriesIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TimeSeriesIntegrationTest",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TlsIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TlsIntegrationTest",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertCompactMergeTaskIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertCompactMergeTaskIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertTableIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertTableIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertTableSegmentPreloadIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertTableSegmentPreloadIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertTableSegmentUploadIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertTableSegmentUploadIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UrlAuthRealtimeIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UrlAuthRealtimeIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.WindowResourceAccountingTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.WindowResourceAccountingTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.tpch.TPCHQueryIntegrationTest executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.tpch.TPCHQueryIntegrationTest",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineClusterIntegrationTest executed 136 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineClusterIntegrationTest",
+      "baseExecuted": 136,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineGRPCServerIntegrationTest executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineGRPCServerIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineGRPCServerMultiStageIntegrationTest executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineGRPCServerMultiStageIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineSecureGRPCServerIntegrationTest executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineSecureGRPCServerIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.OfflineTimestampIndexIntegrationTest executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.OfflineTimestampIndexIntegrationTest",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PageCacheWarmupIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PageCacheWarmupIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PartialUpsertTableRebalanceIntegrationTest executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PartialUpsertTableRebalanceIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessDedupRealtimeIngestionSegmentCommitFailureTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessDedupRealtimeIngestionSegmentCommitFailureTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessRealtimeIngestionIntegrationTest executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessRealtimeIngestionIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessRealtimeIngestionSegmentCommitFailureTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessRealtimeIngestionSegmentCommitFailureTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PauselessRealtimeIngestionWithDedupIntegrationTest executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PauselessRealtimeIngestionWithDedupIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PeerDownloadLLCRealtimeClusterIntegrationTest executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PeerDownloadLLCRealtimeClusterIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.PurgeMinionClusterIntegrationTest executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.PurgeMinionClusterIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.QueryKillingIntegrationTest executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.QueryKillingIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.QueryQuotaClusterIntegrationTest executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.QueryQuotaClusterIntegrationTest",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.QueryWorkloadIntegrationTest executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.QueryWorkloadIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RealtimeConsumptionRateLimiterClusterIntegrationTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RealtimeConsumptionRateLimiterClusterIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RealtimeToOfflineSegmentsMinionClusterIntegrationTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RealtimeToOfflineSegmentsMinionClusterIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RetentionManagerIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RetentionManagerIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.RowLevelSecurityIntegrationTest executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.RowLevelSecurityIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentCompletionIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentCompletionIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentGenerationMinionClusterIntegrationTest executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentGenerationMinionClusterIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentGenerationMinionRealtimeIngestionTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentGenerationMinionRealtimeIngestionTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentPartitionLLCRealtimeClusterIntegrationTest executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentPartitionLLCRealtimeClusterIntegrationTest",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentUploadIntegrationTest executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentUploadIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SegmentWriterUploaderIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SegmentWriterUploaderIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.ServerStarterIntegrationTest executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.ServerStarterIntegrationTest",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.Set2QueryProfileIntegrationTest executed 20 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.Set2QueryProfileIntegrationTest",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SimpleMinionClusterIntegrationTest executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SimpleMinionClusterIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.SparkSegmentMetadataPushIntegrationTest executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.SparkSegmentMetadataPushIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.StaleSegmentCheckIntegrationTest executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.StaleSegmentCheckIntegrationTest",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.StarTreeFunctionParametersIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.StarTreeFunctionParametersIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.StreamStatsReportingIntegrationTest executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.StreamStatsReportingIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TableAccessControlIntegrationTest executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TableAccessControlIntegrationTest",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TableRebalanceIntegrationTest executed 10 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TableRebalanceIntegrationTest",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TableRebalancePauselessIntegrationTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TableRebalancePauselessIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TimeSeriesAuthIntegrationTest executed 22 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TimeSeriesAuthIntegrationTest",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TimeSeriesIntegrationTest executed 22 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TimeSeriesIntegrationTest",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.TlsIntegrationTest executed 22 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.TlsIntegrationTest",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertCompactMergeTaskIntegrationTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertCompactMergeTaskIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertTableIntegrationTest executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertTableIntegrationTest",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertTableSegmentPreloadIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertTableSegmentPreloadIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UpsertTableSegmentUploadIntegrationTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UpsertTableSegmentUploadIntegrationTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.UrlAuthRealtimeIntegrationTest executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.UrlAuthRealtimeIntegrationTest",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.WindowResourceAccountingTest executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.WindowResourceAccountingTest",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite org.apache.pinot.integration.tests.tpch.TPCHQueryIntegrationTest executed 20 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "org.apache.pinot.integration.tests.tpch.TPCHQueryIntegrationTest",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    }
+  ],
+  "notices": [
+    "Changed-file comparison is unavailable because no base ref was supplied."
+  ],
+  "suites": [
+    {
+      "name": "org.apache.pinot.server.realtime.ControllerLeaderLocatorIntegrationTest",
+      "executed": 1,
+      "skipped": 0
+    }
+  ]
+}

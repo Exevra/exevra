@@ -499,6 +499,20 @@ test("renderers include a fixed-order doctor section only when checks are presen
   );
 });
 
+test("Action summaries escape and limit opted-in newly skipped names", () => {
+  const input = { findings: [{
+    code: "TESTS_NEWLY_SKIPPED" as const, severity: "error" as const,
+    message: "Skip detected", remediation: "Review", newlySkippedTestCount: 21,
+  }] };
+  const summary = renderGitHubSummary(input, { identityDiffs: [{
+    suite: "unit", missingTestIds: [], addedTestIds: [],
+    newlySkippedTestIds: [...Array<string>(20).fill("<login>"), "zzz"],
+  }] });
+  assert.match(summary, /21 newly skipped/);
+  assert.match(summary, /Newly skipped: &quot;&lt;login&gt;&quot;/);
+  assert.doesNotMatch(summary, /<login>|zzz|Missing:|Added:/);
+});
+
 test("doctor renderers omit inherited findings and execution details", () => {
   const unsafeDoctor = {
     ...doctor,

@@ -9,6 +9,7 @@ import { aggregateSuites, testIdHashes, testIdsHash } from "./junit.js";
 import { compileGlob } from "./glob.js";
 import {
   multisetDifference,
+  newlySkippedIds,
   resolveSuitePolicy,
   type IdentityDiff,
 } from "./identity.js";
@@ -106,34 +107,19 @@ export const evaluate = ({
           { suite: name, baseExecuted, headExecuted },
         ),
       );
-    const hashDiff = currentSuite && baselineSuite?.testIdHashes && rule.identity !== "off"
+    if (!currentSuite || !baselineSuite || rule.identity === "off") continue;
+    const hashDiff = baselineSuite.testIdHashes
       ? multisetDifference(baselineSuite.testIdHashes, testIdHashes(currentSuite.tests))
       : undefined;
-    const ambiguousLegacy = currentSuite && baselineSuite && !baselineSuite.testIdHashes &&
+    const ambiguousLegacy = !baselineSuite.testIdHashes &&
       currentSuite.tests.some(({ id }) => id.includes("\n"));
-    if (
-      currentSuite &&
-      baselineSuite &&
-      rule.identity !== "off" &&
-      (hashDiff
-        ? hashDiff.missing.length > 0 || hashDiff.added.length > 0
-        : testIdsHash(currentSuite.tests) !== baselineSuite.testIdsHash ||
-          currentSuite.tests.length !== baselineSuite.executed + baselineSuite.skipped ||
-          ambiguousLegacy)
-    ) {
-      const includeNames =
-        rule.identityDetails === "names" && baselineSuite.testIds !== undefined;
-      if (includeNames) {
-        const names = multisetDifference(
-          baselineSuite.testIds!,
-          currentSuite.tests.map((test) => test.id),
-        );
-        identityDiffs.push({
-          suite: name,
-          missingTestIds: names.missing,
-          addedTestIds: names.added,
-        });
-      }
+    const identitiesChanged = hashDiff
+      ? hashDiff.missing.length > 0 || hashDiff.added.length > 0
+      : testIdsHash(currentSuite.tests) !== baselineSuite.testIdsHash ||
+        currentSuite.tests.length !== baselineSuite.executed + baselineSuite.skipped ||
+        ambiguousLegacy;
+    const severity = rule.identity === "enforce" ? "error" : "warning";
+    if (identitiesChanged) {
       findings.push(
         finding(
           "TEST_IDENTITIES_CHANGED",
@@ -141,7 +127,7 @@ export const evaluate = ({
             ? `Test identities in suite ${name} cannot be verified with the legacy baseline.`
             : `Test identities changed in suite ${name}.`,
           {
-            severity: rule.identity === "enforce" ? "error" : "warning",
+            severity,
             suite: name,
             baseExecuted,
             headExecuted,
@@ -159,6 +145,47 @@ export const evaluate = ({
           },
         ),
       );
+    }
+    let newlySkipped: string[] = [];
+    if (currentSuite.skipped > 0 && baseExecuted > 0) {
+      if (hashDiff && (baselineSuite.skipped === 0 || baselineSuite.skippedTestIdHashes)) {
+        newlySkipped = newlySkippedIds(
+          currentSuite.tests, baselineSuite.skippedTestIdHashes ?? [], hashDiff.added,
+        );
+      } else {
+        findings.push(finding(
+          "SKIP_BASELINE_INCOMPLETE",
+          "The baseline cannot identify which tests started skipping.",
+          {
+            suite: name,
+            severity: "warning",
+            remediation: "Review a known-good run and re-record the baseline to track skipped tests.",
+          },
+        ));
+      }
+    }
+    if (newlySkipped.length > 0) {
+      findings.push(finding(
+        "TESTS_NEWLY_SKIPPED",
+        `Previously executed tests now skipped: ${newlySkipped.length}.`,
+        {
+          suite: name, severity, baseExecuted, headExecuted,
+          newlySkippedTestCount: newlySkipped.length,
+          remediation: "Check disabled tests, assumptions and runner conditions before updating the baseline.",
+        },
+      ));
+    }
+    if ((identitiesChanged || newlySkipped.length > 0) &&
+        rule.identityDetails === "names" && baselineSuite.testIds) {
+      const names = multisetDifference(
+        baselineSuite.testIds, currentSuite.tests.map((test) => test.id),
+      );
+      identityDiffs.push({
+        suite: name,
+        missingTestIds: names.missing,
+        addedTestIds: names.added,
+        ...(newlySkipped.length > 0 ? { newlySkippedTestIds: newlySkipped } : {}),
+      });
     }
   }
   const signalBreach = findings.some(

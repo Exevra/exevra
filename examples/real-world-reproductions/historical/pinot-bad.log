@@ -1,0 +1,13 @@
+2026-09-23T19:18:26.8131099Z [lane-a] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:27.2239385Z [lane-b] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:35.4494521Z [lane-b] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:35.4644181Z [lane-b] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:35.4814721Z [lane-b] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:35.5325433Z [lane-a] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:35.5469199Z [lane-a] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:35.5629089Z [lane-a] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+2026-09-23T19:18:36.0914512Z [lane-a] [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+2026-09-23T19:18:36.2284016Z [lane-a] [INFO] BUILD SUCCESS
+2026-09-23T19:19:14.3300238Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 35.87 s -- in org.apache.pinot.server.realtime.ControllerLeaderLocatorIntegrationTest
+2026-09-23T19:19:14.9985956Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+2026-09-23T19:19:15.1440898Z [lane-b] [INFO] BUILD SUCCESS

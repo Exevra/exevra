@@ -1,52 +1,48 @@
 ---
 title: Generic CI and Jenkins
-description: Run the Exevra CLI in Jenkins or any POSIX-based CI system.
+description: Run Exevra's standalone executable in Jenkins or another CI system without installing Node.js.
 ---
 
-Exevra's CLI runs in any CI system that can check out the repository, run Node 22 or later, and execute Bash. You do not need a Jenkins plugin or a hosted Exevra service.
+Run the standalone executable on a Linux or macOS CI agent to check a test run without installing Node.js. The agent still needs Bash and the tools required by the test command in `.exevra.yml`, such as Maven and a JDK.
 
-## Install the CLI
+## Prepare your project
 
-Add Exevra to the target repository's development dependencies. Commit the resulting lockfile so CI installs the reviewed version.
-
-```sh
-npm install --save-dev @exevra-dev/cli@latest
-```
-
-The CI job runs the command in `.exevra.yml`. That command must create fresh JUnit XML for every literal entry under `reports`; filename patterns read every matching XML file and require at least one match when the configuration uses patterns only.
-
-## Basic CI step
-
-Install the project's locked dependencies, then run the locally installed binary:
+On a trusted machine, install Exevra and initialize it from the project root. For a Maven project with standard Surefire or Failsafe report paths:
 
 ```sh
-npm ci
-npx exevra check --config .exevra.yml
+exevra init --maven
 ```
 
-Commit `.exevra.yml` and the reviewed `.exevra/baseline.json` before adding this step. Use `record` locally when you first create the baseline or intentionally change its execution contract. See [Baselines](./baselines/) for the review workflow.
+Initialization runs `mvn verify` and records what it sees. Review the command, reports, policy, and suites before committing `.exevra.yml` and `.exevra/baseline.json`. A baseline cannot identify tests that were already missing when it was created. See [Baselines](../baselines/) and [Getting started](../../getting-started/) for other frameworks and setup details.
 
-The default `enforce` mode exits with code 1 for error findings, including `REPORT_MISSING`. It exits with code 2 for an invalid invocation or an operational error, such as malformed XML or unreadable configuration. Either code fails a normal CI shell step. See [Output and exit codes](../reference/output-and-exit-codes/) for the complete behavior.
+## Prepare the CI agent
+
+[Install a pinned standalone release](../../getting-started/#standalone-executable) on each agent that can run the job. Put the executable on the agent's `PATH`, or use its absolute path in the pipeline. For example, after downloading and reviewing the installer:
+
+```sh
+EXEVRA_VERSION=0.7.0 sh install-exevra.sh
+```
+
+The installer defaults to `~/.local/bin` for the user that runs it. A Jenkins service account may have a different home directory and PATH from an interactive user. Install it for the account that runs the job, and make sure the executable is available on every eligible agent. Keep the version pinned and update it deliberately.
+
+Linux archives target glibc. The macOS executable is ad hoc signed and has no Apple notarization. See the [standalone setup guide](../../getting-started/#standalone-executable) for platform details and manual installation.
 
 ## Jenkins Pipeline
 
-This declarative pipeline runs Exevra on a POSIX Jenkins agent and publishes the JUnit report after the stage finishes. Jenkins runs its [JUnit step](https://www.jenkins.io/doc/pipeline/tour/tests-and-artifacts/) in `post { always { ... } }` even when Exevra fails, so it can retain the test report for diagnosis.
+This declarative pipeline assumes the project has a reviewed Maven baseline, the agent has `exevra`, Maven, and a JDK on its PATH, and the Jenkins [JUnit plugin](https://www.jenkins.io/doc/pipeline/steps/junit/) is available. Replace the `linux` agent label with one configured in your Jenkins installation.
 
 ```groovy
 pipeline {
-  agent any
+  agent { label 'linux' }
 
   stages {
     stage('Test execution integrity') {
       steps {
-        sh '''
-          npm ci
-          npx exevra check --config .exevra.yml
-        '''
+        sh 'exevra check --config .exevra.yml'
       }
       post {
         always {
-          junit 'artifacts/junit.xml'
+          junit '**/target/surefire-reports/TEST-*.xml,**/target/failsafe-reports/TEST-*.xml'
         }
       }
     }
@@ -54,23 +50,48 @@ pipeline {
 }
 ```
 
-Change `artifacts/junit.xml` in the Jenkins `junit` step if your `reports` path in `.exevra.yml` differs. The report is written by the configured command, not by the Jenkins pipeline itself.
+`exevra check` runs the test command in `.exevra.yml`, collects fresh reports, and compares them with the baseline. A separate `mvn verify` step would run the tests again. The `post` block lets Jenkins publish reports for diagnosis even when the check fails.
 
-`npx` resolves the `exevra` binary from the project's installed dependencies. It does not need a global install.
+The report patterns above cover standard Maven Surefire and Failsafe locations. Change them to match the reports your command produces. Jenkins fails the `junit` step if it finds no reports by default. If the test command fails before creating them, the post step can therefore report an additional error. A reused workspace can also contain old files if the check fails before cleanup, so use a clean workspace when publishing reports.
+
+## Other CI systems
+
+After checking out the repository and preparing the agent, run:
+
+```sh
+exevra check --config .exevra.yml
+```
+
+The configured command must create fresh JUnit XML for the paths in `reports`. The default enforce mode exits with code `1` for blocking findings and `2` for an invalid invocation or operational error. Either fails a normal CI shell step. See [Output and exit codes](../../reference/output-and-exit-codes/) for details.
+
+## npm alternative
+
+For a Node.js project, install Exevra as a development dependency and commit the lockfile:
+
+```sh
+npm install --save-dev @exevra-dev/cli@latest
+```
+
+On an agent with a supported Node.js version, install the locked dependencies and run:
+
+```sh
+npm ci
+npx exevra check --config .exevra.yml
+```
+
+In the Jenkins example, replace the `sh 'exevra check ...'` step with a shell block containing these two commands. The test command still comes from `.exevra.yml`.
 
 ## Watched-file comparison
 
-Exevra can compare watched paths against a Git base ref when that ref exists in the checkout. Fetch the ref first, then pass it to `check`:
+To compare watched paths against a Git base ref, make sure the agent's checkout can fetch it:
 
 ```sh
 git fetch origin main:refs/remotes/origin/main
-npx exevra check --config .exevra.yml --base-ref origin/main
+exevra check --config .exevra.yml --base-ref origin/main
 ```
 
-Use the base branch for your project instead of `main` when it differs. Without `--base-ref`, Exevra still checks the fresh JUnit report and baseline, then reports that changed-file comparison was unavailable.
+Use your project's base branch in place of `main`. Without a base ref, Exevra still checks the fresh reports against the baseline and reports that changed-file comparison was unavailable. npm users can substitute `npx exevra` for `exevra`.
 
 ## CI boundaries
 
-The CLI prints normal text by default. Use `--format json` when another system needs structured output. GitHub Actions has an additional adapter for annotations and job summaries, but the underlying check is the same.
-
-v0 requires a POSIX environment because it runs the configured test command through Bash. Windows Jenkins agents are not supported yet. The configured command is not sandboxed, so treat it with the same review and credential boundaries as any other repository command in CI.
+Exevra v0 requires a POSIX environment because it runs the configured test command through Bash. Windows Jenkins agents are not supported yet. The command is not sandboxed, so review it and its access to CI credentials as you would any other repository command. Use `--format json` when another system needs structured output.

@@ -16,7 +16,13 @@ permissions:
   id-token: write
 
 jobs:
+  standalone:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/standalone.yml
+
   publish:
+    needs: standalone
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -89,6 +95,20 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: standalone-*
+          path: artifacts/standalone
+          merge-multiple: true
+      - name: Verify release archives
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          cd artifacts/standalone
+          for target in linux-x64 linux-arm64 darwin-x64 darwin-arm64; do
+            file="exevra-v${version}-$target.tar.gz"
+            test -s "$file"
+            shasum -a 256 "$file" | cmp - "$file.sha256"
+          done
       - name: Create release for a version change
         env:
           GH_TOKEN: ${{ github.token }}
@@ -107,5 +127,6 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then
             echo "Release $tag already exists."
           else
-            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes
+            gh release create "$tag" --target "$GITHUB_SHA" --title "$tag" --generate-notes \
+              artifacts/standalone/exevra-"$tag"-*.tar.gz{,.sha256}
           fi

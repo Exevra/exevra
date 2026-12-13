@@ -6,11 +6,65 @@ head:
     content: Get Started with Exevra | JUnit Test Checks
 ---
 
-Exevra checks your test run against a reviewed baseline. You need Node 22 or later, even for non-Node projects, and a POSIX system with Bash.
+Exevra checks your test run against a reviewed baseline. You need Bash and your project's test tools.
 
 ## Install Exevra
 
-Open a terminal in the root of the repository you want to protect. Install the CLI as a development dependency:
+Choose the [standalone executable](#standalone-executable) for a machine without Node.js or [install with npm](#install-with-npm) to pin Exevra in your project.
+
+### Standalone executable
+
+On Linux or macOS, install the latest standalone release:
+
+~~~sh
+curl -fsSL https://exevra.github.io/exevra/install.sh | sh
+~~~
+
+The installer verifies the archive's SHA-256 checksum and installs the executable to `~/.local/bin`. Add that directory to your PATH if it is not already present. It stores licenses under `~/.local/share/exevra/licenses/`. To select a release, download the script and set `EXEVRA_VERSION` when running it. You can also inspect it before execution:
+
+~~~sh
+curl -fsSLo install-exevra.sh https://exevra.github.io/exevra/install.sh
+less install-exevra.sh
+sh install-exevra.sh
+~~~
+
+To install a specific release, use `EXEVRA_VERSION=0.7.0 sh install-exevra.sh`. Set `EXEVRA_INSTALL_DIR` to choose a different executable directory. The selected release must contain the standalone archives.
+
+<details>
+<summary>Install manually from a release archive</summary>
+
+Follow these steps to install without the script.
+
+Download the archive and its matching `.sha256` file from [GitHub Releases](https://github.com/Exevra/exevra/releases). Use `uname -sm` to choose the right archive.
+
+| System | Archive ending |
+| --- | --- |
+| Linux x86_64 | `linux-x64.tar.gz` |
+| Linux aarch64 | `linux-arm64.tar.gz` |
+| macOS Apple silicon | `darwin-arm64.tar.gz` |
+| macOS Intel | `darwin-x64.tar.gz` |
+
+Linux builds target glibc. The macOS executable is ad hoc signed and has no Apple notarization. If Gatekeeper blocks it, use the npm package.
+
+In a new directory containing just the two downloaded files, verify the checksum. On Linux run `sha256sum -c *.sha256`. On macOS run `shasum -a 256 -c *.sha256`. Continue only if the result is `OK`.
+
+~~~sh
+tar -xzf exevra-*.tar.gz
+mkdir -p "$HOME/.local/bin"
+install -m 755 exevra "$HOME/.local/bin/"
+export PATH="$HOME/.local/bin:$PATH"
+exevra --help
+~~~
+
+Keep the included licenses with your installation. Add the `export` line to your shell profile if needed.
+
+</details>
+
+The commands below use the standalone executable. If you install with npm, replace `exevra` with `npx exevra`.
+
+### Install with npm
+
+With Node.js 22 or later, install the CLI as a development dependency from your repository root.
 
 ```sh
 npm install --save-dev \
@@ -32,7 +86,7 @@ Choose one setup option below. Initialization runs your tests, writes `.exevra.y
 For a Node project with a `package.json` test script, let Exevra detect the package manager, test framework, command, and JUnit output:
 
 ```sh
-npx exevra init
+exevra init
 ```
 
 For Vitest, Exevra configures JUnit output in its generated command without editing `package.json`. If it cannot configure a reporter safely, use a [custom JUnit command](#custom-junit-command). See the [CLI guide](../guides/cli/) for details.
@@ -44,7 +98,7 @@ For Vitest, Exevra configures JUnit output in its generated command without edit
 For Maven projects that use the standard Surefire and/or Failsafe report directories, run:
 
 ```sh
-npx exevra init --maven
+exevra init --maven
 ```
 
 This runs `mvn verify` and reads standard Surefire and Failsafe reports. Custom report directories are not detected. See [supported frameworks](../reference/supported-frameworks/) and [Maven filter policies](../guides/troubleshooting/#maven-filter-policies) for details.
@@ -56,7 +110,7 @@ This runs `mvn verify` and reads standard Surefire and Failsafe reports. Custom 
 For Gradle multi-project builds that use standard JUnit XML output, run:
 
 ```sh
-npx exevra init --gradle
+exevra init --gradle
 ```
 
 This runs `gradle test` and reads standard JUnit reports from the root and declared projects. Custom report locations are not inferred. See [configuration](../reference/configuration/) for multi-project details.
@@ -68,10 +122,12 @@ This runs `gradle test` and reads standard JUnit reports from the root and decla
 For pytest, install pytest in your Python environment and run:
 
 ```sh
-npx exevra init --pytest
+exevra init --pytest
 ```
 
 This runs `python3 -m pytest` with JUnit output. For other Python environments or report paths, see the [CLI guide](../guides/cli/).
+
+[Try an async test that pytest skips when its plugin is unavailable](../guides/pytest-skipped-async/).
 
 [Continue to your first check →](#run-your-first-check)
 
@@ -80,7 +136,7 @@ This runs `python3 -m pytest` with JUnit output. For other Python environments o
 If your runner produces JUnit XML, supply its command and report path. For example:
 
 ```sh
-npx exevra init \
+exevra init \
   --command "npm test -- \
     --reporter=junit \
     --outputFile=out.xml" \
@@ -98,7 +154,7 @@ Review `.exevra.yml` and `.exevra/baseline.json`. Confirm the command and report
 Run the check locally:
 
 ```sh
-npx exevra check
+exevra check
 ```
 
 A clean check reports `EXEVRA PASSED`. If an expected report is missing, Exevra reports `EXEVRA BLOCKED` and includes a `REPORT_MISSING` finding. Review any findings before updating the baseline.
@@ -114,7 +170,7 @@ To see a missing suite caught in a real project, explore the [Spring Boot demo](
 If the first test run fails, produces no valid JUnit reports, or executes zero tests, Exevra leaves `.exevra.yml` in place without creating a baseline. Fix the test command or report configuration, then run:
 
 ```sh
-npx exevra record \
+exevra record \
   --config .exevra.yml
 ```
 

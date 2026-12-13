@@ -3,23 +3,23 @@ title: Output and exit codes
 description: Select text, JSON, or GitHub Actions output and interpret outcomes.
 ---
 
-References to `aggregate` describe the `0.2.0` release.
+The examples use the standalone `exevra` executable. For an npm installation, replace `exevra` with `npx exevra`.
 
 `check`, `doctor`, `diff`, and `aggregate` support three formats. `text` is the default and includes the final outcome plus either findings, safe diff sections, remediation, notices, and opted-in identity names, or the fixed doctor stage summary. `json` writes the outcome plus either safe findings, notices, suite execution summaries, and safe diff fields, or the ordered doctor checks. `github-actions` writes workflow-command annotations for safe findings, notices, diff lines, or doctor stage lines and appends an escaped job summary when GitHub sets `GITHUB_STEP_SUMMARY`.
 
 Maven filter findings use the normal renderer paths. `TEST_FILTERED` includes only the detected flag names; selector values, test names, and raw command text are excluded from text, JSON, GitHub Actions, and Action summary output. `doctor` likewise stays narrow: it reports only the fixed stages `configuration`, `execution intent`, `test command`, `reports`, `baseline`, and `evaluation`. `diff` keeps the baseline delta narrow: it exposes only `command changed`, `reports changed`, and suite added, removed, or executed/skipped count changes.
 
 ```sh
-node build/src/cli/index.js check --config .exevra.yml --format text
-node build/src/cli/index.js check --config .exevra.yml --format json
-node build/src/cli/index.js check --config .exevra.yml --format github-actions
-node build/src/cli/index.js doctor --config .exevra.yml --format text
-node build/src/cli/index.js doctor --config .exevra.yml --format json
-node build/src/cli/index.js doctor --config .exevra.yml --format github-actions
-node build/src/cli/index.js diff --config .exevra.yml --format text
-node build/src/cli/index.js diff --config .exevra.yml --format json
-node build/src/cli/index.js diff --config .exevra.yml --format github-actions
-node build/src/cli/index.js aggregate --config .exevra.yml --format text
+exevra check --config .exevra.yml --format text
+exevra check --config .exevra.yml --format json
+exevra check --config .exevra.yml --format github-actions
+exevra doctor --config .exevra.yml --format text
+exevra doctor --config .exevra.yml --format json
+exevra doctor --config .exevra.yml --format github-actions
+exevra diff --config .exevra.yml --format text
+exevra diff --config .exevra.yml --format json
+exevra diff --config .exevra.yml --format github-actions
+exevra aggregate --config .exevra.yml --format text
 ```
 
 The text and GitHub Actions formats report one of `EXEVRA PASSED`, `EXEVRA PASSED WITH WARNINGS`, or `EXEVRA BLOCKED`. JSON uses `passed`, `passed_with_warnings`, or `blocked`.

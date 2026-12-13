@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="12.745" tests="15" errors="0" skipped="0" failures="0" flakes="0">
+  <testcase name="testInitialMessageReadTimeout" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="5.192" />
+  <testcase name="testReceiveSingleMessage" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.022" />
+  <testcase name="testReceiveSingleMessageWithDelayAfterConnection" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="5.038" />
+  <testcase name="testOpenMllpEnvelopeWithReset" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="1.56" />
+  <testcase name="testReceiveMultipleMessages" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.033" />
+  <testcase name="testMessageReadTimeout" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.525" />
+  <testcase name="testInitialMessageWithoutEndOfDataByte" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.02" />
+  <testcase name="testNthMessageContainingEmbeddedEndOfBlock" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.023" />
+  <testcase name="testInvalidMessageContainingEmbeddedEndOfBlock" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.024" />
+  <testcase name="testNthInvalidMessage" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.028" />
+  <testcase name="testMessageContainingEmbeddedEndOfBlock" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.022" />
+  <testcase name="testInvalidMessage" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.017" />
+  <testcase name="testMessageContainingEmbeddedStartOfBlock" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.015" />
+  <testcase name="testMessageWithoutEndOfDataByte" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.015" />
+  <testcase name="testNthMessageContainingEmbeddedStartOfBlock" classname="org.apache.camel.component.mllp.MllpTcpServerConsumerOptionalEndOfDataWithoutValidationTest" time="0.018" />
+</testsuite>

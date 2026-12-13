@@ -1,0 +1,14 @@
+{
+  "outcome": "passed",
+  "findings": [],
+  "notices": [
+    "Changed-file comparison is unavailable because no base ref was supplied."
+  ],
+  "suites": [
+    {
+      "name": "org.apache.pinot.spi.utils.ByteArrayTest",
+      "executed": 5,
+      "skipped": 0
+    }
+  ]
+}

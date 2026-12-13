@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ev:events xmlns="https://schemas.opentest4j.org/reporting/core/0.2.0" xmlns:ev="https://schemas.opentest4j.org/reporting/events/0.2.0" xmlns:java="https://schemas.opentest4j.org/reporting/java/0.2.0" xmlns:junit="https://schemas.junit.org/open-test-reporting" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://schemas.junit.org/open-test-reporting https://schemas.junit.org/open-test-reporting/junit-1.9.xsd">
+  <ev:started id="1" name="JUnit Jupiter">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]</junit:uniqueId>
+      <junit:legacyReportingName>JUnit Jupiter</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+  </ev:started>
+  <ev:started id="2" name="AvroIgnoreTest" parentId="1">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="3" name="Apache to Jackson with Apache schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#1]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[1]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="4" name="testFieldIgnored()" parentId="3">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#1]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="4">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="3">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="5" name="Apache to Jackson with Jackson schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#2]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[2]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="6" name="testFieldIgnored()" parentId="5">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#2]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="6">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="5">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="7" name="Jackson to Jackson with Apache schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#3]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[3]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="8" name="testFieldIgnored()" parentId="7">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#3]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="8">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="7">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="9" name="Jackson to Jackson with Jackson schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#4]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[4]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="10" name="testFieldIgnored()" parentId="9">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#4]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="10">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="9">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="11" name="Jackson to Apache with Apache schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#5]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[5]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="12" name="testFieldIgnored()" parentId="11">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#5]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="12">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="11">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="13" name="Jackson to Apache with Jackson schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#6]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[6]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="14" name="testFieldIgnored()" parentId="13">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#6]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="14">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="13">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="15" name="Apache to Apache with Jackson schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#7]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[7]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="16" name="testFieldIgnored()" parentId="15">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#7]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="16">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="15">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:started id="17" name="Apache to Apache with Apache schema" parentId="2">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#8]</junit:uniqueId>
+      <junit:legacyReportingName>com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest[8]</junit:legacyReportingName>
+      <junit:type>CONTAINER</junit:type>
+    </metadata>
+    <sources>
+      <java:classSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" />
+    </sources>
+  </ev:started>
+  <ev:started id="18" name="testFieldIgnored()" parentId="17">
+    <metadata>
+      <junit:uniqueId>[engine:junit-jupiter]/[class-template:com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest]/[class-template-invocation:#8]/[method:testFieldIgnored()]</junit:uniqueId>
+      <junit:legacyReportingName>testFieldIgnored()</junit:legacyReportingName>
+      <junit:type>TEST</junit:type>
+    </metadata>
+    <sources>
+      <java:methodSource className="com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest" methodName="testFieldIgnored" methodParameterTypes="" />
+    </sources>
+  </ev:started>
+  <ev:finished id="18">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="17">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="2">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+  <ev:finished id="1">
+    <result status="SUCCESSFUL" />
+  </ev:finished>
+</ev:events>

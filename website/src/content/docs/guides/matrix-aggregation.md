@@ -9,6 +9,14 @@ Exevra does not call a provider API, download artifacts, infer matrix values, ru
 
 ## Configure the expected shards
 
+This example assumes a single-module Maven project with exactly two test classes, `AlphaTest` and `BetaTest`, which normally run together under `mvn verify`. From the project root, initialize Exevra with the full run:
+
+```sh
+exevra init --command "mvn verify" --report "target/surefire-reports/TEST-*.xml"
+```
+
+Review the command, reports, and baseline to confirm both classes ran. The matrix runs one class per job, so the combined reports represent the same tests as the baseline. Replace the class selection and report paths with those for your project.
+
 Keep the normal baseline, command, reports, and policy. Add `aggregation` with one artifact root, explicit shard IDs, and report paths relative to each shard.
 
 ```yaml
@@ -20,8 +28,8 @@ reports:
 aggregation:
   root: artifacts/shards
   shards:
-    - unit-jdk17
-    - unit-jdk21
+    - unit-alpha
+    - unit-beta
   reports:
     - target/surefire-reports/TEST-*.xml
 policy:
@@ -34,9 +42,9 @@ After download, the collector workspace must contain this layout:
 
 ```text
 artifacts/shards/
-  unit-jdk17/
+  unit-alpha/
     target/surefire-reports/TEST-*.xml
-  unit-jdk21/
+  unit-beta/
     target/surefire-reports/TEST-*.xml
 ```
 
@@ -51,28 +59,47 @@ The generic sequence is:
 3. Run `exevra aggregate` from the configuration root.
 
 ```sh
-npx exevra aggregate --config .exevra.yml
-npx exevra aggregate --config .exevra.yml --mode advisory
-npx exevra aggregate --config .exevra.yml --format json
-npx exevra aggregate --config .exevra.yml --format github-actions
+exevra aggregate --config .exevra.yml
+exevra aggregate --config .exevra.yml --mode advisory
+exevra aggregate --config .exevra.yml --format json
+exevra aggregate --config .exevra.yml --format github-actions
 ```
 
-`enforce` is the default mode. `text` is the default format. The command has no `--base-ref` because changed-file comparison is unavailable for aggregate checks.
+For npm installations, use `npx exevra` in place of `exevra`. `enforce` is the default mode. `text` is the default format. The command has no `--base-ref` because changed-file comparison is unavailable for aggregate checks.
 
 ## GitHub Actions example
 
-The matrix job uploads only the report directory. The collector downloads each artifact into the configured shard directory, then runs the installed CLI.
+The matrix job uses Java 21 and selects one class per shard. It uploads the report directory after a successful test run. The collector downloads each artifact into the configured shard directory and runs a pinned CLI through npm. This collector needs Node.js, but the Maven project does not need a package.json or Exevra as a project dependency.
 
 ```yaml
+name: Aggregate test reports
+on:
+  pull_request:
+permissions:
+  contents: read
 jobs:
   tests:
     strategy:
+      fail-fast: false
       matrix:
-        shard: [unit-jdk17, unit-jdk21]
+        include:
+          - shard: unit-alpha
+            test: AlphaTest
+          - shard: unit-beta
+            test: BetaTest
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: mvn verify
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165 # v5.0.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - run: mvn verify "-Dtest=$TEST_CLASS"
+        env:
+          TEST_CLASS: ${{ matrix.test }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: exevra-${{ matrix.shard }}
@@ -83,20 +110,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - run: npm ci
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: exevra-unit-jdk17
-          path: artifacts/shards/unit-jdk17/target/surefire-reports
+          name: exevra-unit-alpha
+          path: artifacts/shards/unit-alpha/target/surefire-reports
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
-          name: exevra-unit-jdk21
-          path: artifacts/shards/unit-jdk21/target/surefire-reports
-      - run: npx exevra aggregate --config .exevra.yml --format github-actions
+          name: exevra-unit-beta
+          path: artifacts/shards/unit-beta/target/surefire-reports
+      - run: npx --yes --package @exevra-dev/cli@0.7.0 exevra aggregate --config .exevra.yml --format github-actions
 ```
+
+GitHub skips the collector if a required test job fails because `collect` depends on `tests`. The failed test job still fails the workflow. The example uploads reports only for successful jobs, so Exevra does not diagnose missing artifacts in this failure path. To collect results after failures, arrange conditional uploads and downloads explicitly and preserve test-job failures.
 
 Use the shard IDs and artifact destinations from your configuration. This is a CLI step, not the Exevra Action: the Action runs `command`, while `aggregate` deliberately does not.
 
@@ -104,4 +134,4 @@ Use the shard IDs and artifact destinations from your configuration. This is a C
 
 Every configured shard directory and report pattern is required. A missing shard produces `SHARD_MISSING`; a missing report in a present shard produces `REPORT_MISSING`; and a shard containing only skipped tests produces `SHARD_NO_TESTS_EXECUTED`. These are error findings, so `enforce` exits 1 before baseline evaluation. Malformed XML and unsafe paths are operational errors and exit 2.
 
-When every shard is present and has executed tests, Exevra combines their suites and applies the usual baseline, count, drop, and identity checks. See [Configuration](../reference/configuration/) and [Output and exit codes](../reference/output-and-exit-codes/) for the full contract.
+When every shard is present and has executed tests, Exevra combines their suites by suite name and applies the usual baseline, count, drop, and identity checks. Baseline counts and identities must represent the combined run. Repeating the same suite on multiple JDKs can inflate the aggregate relative to a single-run baseline, and a count from one JDK can mask a missing test on another. To protect each JDK independently, run a separate baseline check per JDK. See [Configuration](../../reference/configuration/) and [Output and exit codes](../../reference/output-and-exit-codes/) for the full contract.

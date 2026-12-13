@@ -1,0 +1,198 @@
+{
+  "org.apache.pinot.integration.tests.OfflineClusterIntegrationTest": [
+    136,
+    0
+  ],
+  "org.apache.pinot.integration.tests.OfflineGRPCServerIntegrationTest": [
+    13,
+    0
+  ],
+  "org.apache.pinot.integration.tests.OfflineGRPCServerMultiStageIntegrationTest": [
+    13,
+    0
+  ],
+  "org.apache.pinot.integration.tests.OfflineSecureGRPCServerIntegrationTest": [
+    13,
+    0
+  ],
+  "org.apache.pinot.integration.tests.OfflineTimestampIndexIntegrationTest": [
+    8,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PageCacheWarmupIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PartialUpsertTableRebalanceIntegrationTest": [
+    3,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PauselessDedupRealtimeIngestionSegmentCommitFailureTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PauselessRealtimeIngestionIntegrationTest": [
+    4,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PauselessRealtimeIngestionSegmentCommitFailureTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PauselessRealtimeIngestionWithDedupIntegrationTest": [
+    3,
+    0
+  ],
+  "org.apache.pinot.integration.tests.PeerDownloadLLCRealtimeClusterIntegrationTest": [
+    14,
+    1
+  ],
+  "org.apache.pinot.integration.tests.PurgeMinionClusterIntegrationTest": [
+    7,
+    0
+  ],
+  "org.apache.pinot.integration.tests.QueryKillingIntegrationTest": [
+    7,
+    0
+  ],
+  "org.apache.pinot.integration.tests.QueryQuotaClusterIntegrationTest": [
+    13,
+    0
+  ],
+  "org.apache.pinot.integration.tests.QueryWorkloadIntegrationTest": [
+    4,
+    0
+  ],
+  "org.apache.pinot.integration.tests.RealtimeConsumptionRateLimiterClusterIntegrationTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.RealtimeToOfflineSegmentsMinionClusterIntegrationTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.RetentionManagerIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.RowLevelSecurityIntegrationTest": [
+    4,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SegmentCompletionIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SegmentGenerationMinionClusterIntegrationTest": [
+    3,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SegmentGenerationMinionRealtimeIngestionTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SegmentPartitionLLCRealtimeClusterIntegrationTest": [
+    5,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SegmentUploadIntegrationTest": [
+    3,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SegmentWriterUploaderIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.ServerStarterIntegrationTest": [
+    6,
+    0
+  ],
+  "org.apache.pinot.integration.tests.Set2QueryProfileIntegrationTest": [
+    20,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SimpleMinionClusterIntegrationTest": [
+    3,
+    0
+  ],
+  "org.apache.pinot.integration.tests.SparkSegmentMetadataPushIntegrationTest": [
+    7,
+    0
+  ],
+  "org.apache.pinot.integration.tests.StaleSegmentCheckIntegrationTest": [
+    3,
+    0
+  ],
+  "org.apache.pinot.integration.tests.StarTreeFunctionParametersIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.StreamStatsReportingIntegrationTest": [
+    7,
+    0
+  ],
+  "org.apache.pinot.integration.tests.TableAccessControlIntegrationTest": [
+    4,
+    0
+  ],
+  "org.apache.pinot.integration.tests.TableRebalanceIntegrationTest": [
+    10,
+    0
+  ],
+  "org.apache.pinot.integration.tests.TableRebalancePauselessIntegrationTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.TimeSeriesAuthIntegrationTest": [
+    22,
+    0
+  ],
+  "org.apache.pinot.integration.tests.TimeSeriesIntegrationTest": [
+    22,
+    0
+  ],
+  "org.apache.pinot.integration.tests.TlsIntegrationTest": [
+    22,
+    0
+  ],
+  "org.apache.pinot.integration.tests.UpsertCompactMergeTaskIntegrationTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.UpsertTableIntegrationTest": [
+    7,
+    0
+  ],
+  "org.apache.pinot.integration.tests.UpsertTableSegmentPreloadIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.UpsertTableSegmentUploadIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.UrlAuthRealtimeIntegrationTest": [
+    2,
+    0
+  ],
+  "org.apache.pinot.integration.tests.WindowResourceAccountingTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.integration.tests.tpch.TPCHGeneratedQueryIntegrationTest": [
+    0,
+    0
+  ],
+  "org.apache.pinot.integration.tests.tpch.TPCHQueryIntegrationTest": [
+    20,
+    0
+  ],
+  "org.apache.pinot.server.realtime.ControllerLeaderLocatorIntegrationTest": [
+    1,
+    0
+  ],
+  "org.apache.pinot.server.realtime.ControllerLeaderLocatorIntegrationTest$FakeControllerLeaderLocator": [
+    0,
+    0
+  ]
+}

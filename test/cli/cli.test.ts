@@ -37,6 +37,39 @@ const project = async (
   return root;
 };
 
+test("CLI identifies the missing Jackson combination from Open Test Reporting", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "exevra-open-report-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const reports = join(process.cwd(), "test", "fixtures", "open-test-report");
+  await cp(join(reports, "jackson-baseline.xml"), join(root, "input.xml"));
+  await writeFile(join(root, "copy.cjs"), "require('node:fs').copyFileSync('input.xml', 'report.xml');\n");
+  const init = await run(root, "init", "--command", "node copy.cjs", "--report", "report.xml");
+  assert.equal(init.code, 0, init.stderr);
+  const configPath = join(root, ".exevra.yml");
+  const config = (await readFile(configPath, "utf8"))
+    .replace("identity_details: counts", "identity_details: names")
+    .replace("identity: warn", "identity: enforce");
+  await writeFile(configPath, config);
+  assert.equal((await run(root, "record", "--write")).code, 0);
+  assert.equal((await run(root, "check")).code, 0);
+  await cp(join(reports, "jackson-missing.xml"), join(root, "input.xml"));
+  const result = await run(root, "check");
+  assert.equal(result.code, 1);
+  assert.match(result.stdout, /SUITE_DROP_EXCEEDED/);
+  assert.match(result.stdout, /TEST_IDENTITIES_CHANGED/);
+  assert.match(result.stdout, /Apache to Jackson with Apache schema/);
+  assert.doesNotMatch(result.stdout, /missing:.*Apache to Apache with Apache schema/);
+  const equalCount = (await readFile(join(reports, "jackson-baseline.xml"), "utf8"))
+    .replace('name="Apache to Jackson with Apache schema"', 'name="New combination"');
+  await writeFile(join(root, "input.xml"), equalCount);
+  const swap = await run(root, "check");
+  assert.equal(swap.code, 1);
+  assert.match(swap.stdout, /TEST_IDENTITIES_CHANGED/);
+  assert.doesNotMatch(swap.stdout, /SUITE_DROP_EXCEEDED/);
+  assert.match(swap.stdout, /Apache to Jackson with Apache schema/);
+  assert.match(swap.stdout, /New combination/);
+});
+
 const nodeProject = async (): Promise<string> => {
   const root = await mkdtemp(join(tmpdir(), "exevra-node-init-"));
   await cp(join(fixture, "tools"), join(root, "tools"), { recursive: true });
@@ -1418,6 +1451,42 @@ test("compiled CLI keeps warning identity drift advisory but enforces identity p
   const enforced = await run(root, "check", "--config", config);
   assert.equal(enforced.code, 1);
   assert.match(enforced.stdout, /^EXEVRA BLOCKED/m);
+});
+
+test("compiled CLI catches swapped skips with identical names and counts", async (t) => {
+  const root = await project();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, ".exevra.yml"), JSON.stringify({
+    version: 1, baseline: ".exevra/baseline.json",
+    command: "cp input.xml report.xml", reports: ["report.xml"],
+    policy: { default: {
+      min_executed: 1, max_drop_percent: 0, identity: "enforce", identity_details: "names",
+    } },
+  }));
+  const report = (skip: string) => writeFile(
+    join(root, "input.xml"),
+    `<testsuite name="unit">
+      <testcase classname="Auth" name="login">${skip === "login" ? "<skipped/>" : ""}</testcase>
+      <testcase classname="Auth" name="logout">${skip === "logout" ? "<skipped/>" : ""}</testcase>
+    </testsuite>`,
+  );
+  await report("logout");
+  assert.equal((await run(root, "record", "--write")).code, 0);
+  assert.equal((await run(root, "check")).code, 0);
+  await report("login");
+  const result = await run(root, "check");
+  assert.equal(result.code, 1, result.stdout);
+  assert.match(result.stdout, /TESTS_NEWLY_SKIPPED/);
+  assert.match(result.stdout, /"Auth\\u001flogin"/);
+  assert.doesNotMatch(result.stdout, /logout|TEST_IDENTITIES_CHANGED/);
+  const json = await run(root, "diff", "--format", "json");
+  assert.equal(json.code, 1);
+  const { findings } = JSON.parse(json.stdout);
+  assert.equal(findings[0].newlySkippedTestCount, 1);
+  assert.doesNotMatch(json.stdout, /login|logout|sha256:/);
+  const annotations = await run(root, "check", "--format", "github-actions");
+  assert.match(annotations.stdout, /::error title=EXEVRA TESTS_NEWLY_SKIPPED/);
+  assert.doesNotMatch(annotations.stdout, /login|logout|sha256:/);
 });
 
 test("compiled CLI renders opted-in identity names only in text format", async (t) => {

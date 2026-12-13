@@ -85,10 +85,14 @@ const identityDetailLines = (
 ): string[] =>
   [...identityDiffs]
     .sort((left, right) => compare(left.suite, right.suite))
-    .map(
-      (diff) =>
-        `[TEST_IDENTITIES_CHANGED] ${diff.suite} missing: ${identityList(diff.missingTestIds)}; added: ${identityList(diff.addedTestIds)}`,
-    );
+    .flatMap((diff) => {
+      const lines: string[] = [];
+      if (diff.missingTestIds.length || diff.addedTestIds.length)
+        lines.push(`[TEST_IDENTITIES_CHANGED] ${diff.suite} missing: ${identityList(diff.missingTestIds)}; added: ${identityList(diff.addedTestIds)}`);
+      if (diff.newlySkippedTestIds?.length)
+        lines.push(`[TESTS_NEWLY_SKIPPED] ${diff.suite} newly skipped: ${identityList(diff.newlySkippedTestIds)}`);
+      return lines;
+    });
 
 const suiteChangeLine = (change: SuiteChange): string => {
   if (change.kind === "added")

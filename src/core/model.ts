@@ -9,6 +9,8 @@ export type FindingCode =
   | "SUITE_DROP_EXCEEDED"
   | "WATCHED_CONFIG_CHANGED_WITH_SIGNAL_DROP"
   | "TEST_IDENTITIES_CHANGED"
+  | "TESTS_NEWLY_SKIPPED"
+  | "SKIP_BASELINE_INCOMPLETE"
   | "BASELINE_MISSING"
   | "BASELINE_SCHEMA_UNSUPPORTED"
   | "REPORT_UNREADABLE"
@@ -83,6 +85,7 @@ export interface BaselineSuite {
   skipped: number;
   testIdsHash: string;
   testIdHashes?: string[];
+  skippedTestIdHashes?: string[];
   testIds?: string[];
 }
 
@@ -117,6 +120,7 @@ export interface Finding {
   headExecuted?: number;
   missingTestCount?: number;
   addedTestCount?: number;
+  newlySkippedTestCount?: number;
   message: string;
   remediation: string;
 }

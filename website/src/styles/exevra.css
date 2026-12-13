@@ -97,6 +97,42 @@ main > .content-panel:first-child {
   max-width: 72ch;
 }
 
+.sl-markdown-content .incident-comparisons {
+  display: grid;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin-block: 2rem;
+}
+
+@media (min-width: 47rem) {
+  .sl-markdown-content .incident-comparisons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sl-markdown-content .incident-comparisons li {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-sm);
+}
+
+.incident-comparisons a {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.incident-comparisons strong {
+  display: block;
+  margin-block: 0.35rem;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
 :root main:has(.exevra-hero) .sl-markdown-content > ol {
   display: grid;
   gap: 1.5rem;

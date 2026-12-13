@@ -18,6 +18,32 @@ hero:
       variant: minimal
 ---
 
+## <span id="real-world-incidents">Real-world examples</span>
+
+These projects’ contributors documented and fixed cases where tests went missing. We independently checked the historical results with Exevra.
+
+<ul class="incident-comparisons">
+  <li>
+    <a href="./real-world-incidents/#apache-pinot">Apache Pinot</a>
+    <strong>430 → 1</strong>
+    <span>Tests run before and after the change</span>
+  </li>
+  <li>
+    <a href="./real-world-incidents/#cib-seven">CIB seven</a>
+    <strong>231 → 113</strong>
+    <span>Tests run before and after the change</span>
+  </li>
+  <li>
+    <a href="./real-world-incidents/#apache-camel">Apache Camel</a>
+    <strong>15 → 8</strong>
+    <span>Tests in one class across the 2020 migration</span>
+  </li>
+</ul>
+
+These examples don’t imply that the projects use or endorse Exevra.
+
+[See the maintainers’ fixes and our replay results](./real-world-incidents/)
+
 ## How Exevra checks your tests
 
 1. **Run your tests.** Exevra runs a configured command and reads fresh JUnit XML reports.

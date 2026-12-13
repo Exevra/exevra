@@ -13,6 +13,8 @@ const descriptions: Record<string, string> = {
   SHARD_MISSING: "A required shard is missing.", SHARD_NO_TESTS_EXECUTED: "A shard executed no tests.",
   NO_TESTS_EXECUTED: "No tests were executed.", SUITE_BELOW_MINIMUM: "A suite ran fewer tests than its minimum.",
   SUITE_DROP_EXCEEDED: "A suite ran fewer tests than its baseline allows.", TEST_IDENTITIES_CHANGED: "Test identities changed.",
+  TESTS_NEWLY_SKIPPED: "Previously executed tests are now skipped.",
+  SKIP_BASELINE_INCOMPLETE: "Review and re-record the baseline to track which tests are skipped.",
   BASELINE_MISSING: "No reviewed baseline is available.", BASELINE_SCHEMA_UNSUPPORTED: "The baseline version is unsupported.",
   WATCHED_CONFIG_CHANGED_WITH_SIGNAL_DROP: "Configuration changed while test execution dropped.",
   TEST_COMMAND_FAILED: "The configured test command failed.", TEST_FILTERED: "Test-selection flags were detected.",
@@ -33,7 +35,9 @@ export const renderGitHubSummary = (input: RenderInput, options: GitHubSummaryOp
   if (input.findings.length) {
     lines.push("### Needs attention", "");
     for (const finding of input.findings) {
-      const counts = finding.missingTestCount === undefined || finding.addedTestCount === undefined ? "" : ` (${finding.missingTestCount} missing, ${finding.addedTestCount} added)`;
+      const counts = finding.newlySkippedTestCount !== undefined
+        ? ` (${finding.newlySkippedTestCount} newly skipped)`
+        : finding.missingTestCount === undefined || finding.addedTestCount === undefined ? "" : ` (${finding.missingTestCount} missing, ${finding.addedTestCount} added)`;
       lines.push(`- **${escapeHtml(finding.code)}** (${finding.severity === "error" && !options.advisory ? "blocked" : "warning"}): ${descriptions[finding.code] ?? "Review this finding."}${counts}`);
     }
     lines.push("", "Review the findings and run `exevra diff` before updating the baseline.", "");
@@ -51,7 +55,12 @@ export const renderGitHubSummary = (input: RenderInput, options: GitHubSummaryOp
   if (input.changes) lines.push(`Baseline comparison: ${input.changes.suites.length} suite changes.`, "");
   for (const diff of options.identityDiffs ?? []) {
     const show = (ids: readonly string[]) => ids.slice().sort().slice(0, 20).map((id) => escapeHtml(JSON.stringify(id))).join(", ");
-    lines.push(`<p><strong>Test identities: ${escapeHtml(diff.suite)}</strong><br>Missing: ${show(diff.missingTestIds)}<br>Added: ${show(diff.addedTestIds)}</p>`);
+    const details = [];
+    if (diff.missingTestIds.length || diff.addedTestIds.length)
+      details.push(`Missing: ${show(diff.missingTestIds)}`, `Added: ${show(diff.addedTestIds)}`);
+    if (diff.newlySkippedTestIds?.length)
+      details.push(`Newly skipped: ${show(diff.newlySkippedTestIds)}`);
+    lines.push(`<p><strong>Test identities: ${escapeHtml(diff.suite)}</strong><br>${details.join("<br>")}</p>`);
   }
   if (input.notices?.length) {
     const safeNotices = new Set([

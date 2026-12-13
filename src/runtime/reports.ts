@@ -5,7 +5,7 @@ import {
   aggregateSuites,
   type AggregationConfig,
   type Config,
-  parseJunit,
+  parseReport,
   type CanonicalSuite,
 } from "../core/index.js";
 import { missingReports } from "./command.js";
@@ -110,7 +110,7 @@ export const loadReports = async (
     const identity = await reportIdentity(path);
     if (seen.has(identity)) continue;
     observations.push(
-      ...parseJunit(await readFile(path, "utf8"), relative(root, path)),
+      ...parseReport(await readFile(path, "utf8"), relative(root, path)),
     );
     seen.add(identity);
   }
@@ -183,7 +183,7 @@ const loadBuildReports = async (
             continue;
           }
           observations.push(
-            ...parseJunit(await readFile(path, "utf8"), relative(root, path)),
+            ...parseReport(await readFile(path, "utf8"), relative(root, path)),
           );
           matched = true;
           reportPaths.push(path);
@@ -284,7 +284,7 @@ export const loadAggregatedReports = async (
             continue;
           }
           observations.push(
-            ...parseJunit(await readFile(path, "utf8"), relative(shardRoot, path)),
+            ...parseReport(await readFile(path, "utf8"), relative(shardRoot, path)),
           );
           reportPaths.push(path);
           seen.add(identity);

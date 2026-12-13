@@ -1,0 +1,264 @@
+{
+  "outcome": "passed",
+  "findings": [],
+  "notices": [
+    "Changed-file comparison is unavailable because no base ref was supplied."
+  ],
+  "suites": [
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.SpringProcessEngineTestCaseTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.autodeployment.SpringAutoDeployTest",
+      "executed": 10,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.components.jobexecutor.SpringJobExecutorTest",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.components.registry.ActivitiStateHandlerRegistrationTest",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.components.scope.ProcessScopeTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.components.scope.ScopingTest",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.configuration.JavaBasedProcessEngineConfigTest",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.configuration.SpringProcessEngineInitializationTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.container.ManagedProcessEngineFactoryBeanTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.dmn.DmnJuelTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.expression.SpringLimitedExpressionsTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.expression.callactivity.CallActivityBasedOnSpringBeansExpressionTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.junit4.SpringJunit4Test",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.plugin.SpringProcessEnginePluginTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskGraalJsTest",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.servicetask.BoundaryErrorEventSpringTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.servicetask.ServiceTaskSpringDelegationTest",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.taskListener.TaskListenerSpringTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.taskassignment.CustomTaskAssignmentTest",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.transaction.SpringTransactionIntegrationDeleteDeploymentFailTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.transaction.SpringTransactionIntegrationDeploymentFailTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.transaction.SpringTransactionIntegrationTest",
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.transaction.inner.rollback.SpringInnerTransactionRollbackTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.spring.test.transaction.modification.ProcessInstanceModificationInTransactionTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.engine.test.archunit.ArchRulesTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.bpm.example.invoice.InvoiceTestCase",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.connect.plugin.ConnectProcessEnginePluginTest",
+      "executed": 19,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.el.SpinFunctionsTest",
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.impl.SpinProcessEnginePluginConfigurationTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.impl.SpinProcessEnginePluginTest",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest",
+      "executed": 11,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.script.SpinJRubyScriptTaskTest",
+      "executed": 0,
+      "skipped": 1
+    },
+    {
+      "name": "org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.script.SpinScriptTaskSupportWithAutoStoreScriptVariablesTest",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.DmnBusinessRuleTaskResultMappingTest",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.FallbackSerializationTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.HistoricDecisionInstanceSerializationTest",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.JavaSerializationTest",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.JsonSerializationTest",
+      "executed": 20,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.JsonSerializationWithValidationOnMultipleEnginesTest",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest",
+      "executed": 20,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.JsonValueTest",
+      "executed": 12,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.XmlSerializationTest",
+      "executed": 18,
+      "skipped": 0
+    },
+    {
+      "name": "org.cibseven.spin.plugin.variables.XmlValueTest",
+      "executed": 11,
+      "skipped": 0
+    }
+  ]
+}
