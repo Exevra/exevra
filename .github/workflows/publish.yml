@@ -60,10 +60,10 @@ jobs:
       - name: Set up pytest
         run: |
           python3 -m venv "$RUNNER_TEMP/pytest-venv"
-          "$RUNNER_TEMP/pytest-venv/bin/pip" install pytest==8.4.2
+          "$RUNNER_TEMP/pytest-venv/bin/pip" install -r examples/pytest-async/requirements.txt
           echo "$RUNNER_TEMP/pytest-venv/bin" >> "$GITHUB_PATH"
       - name: Verify pytest integration
-        run: node --test test/integration/pytest.test.mjs
+        run: node --test test/integration/pytest.test.mjs test/integration/pytest-demo.test.mjs
       - name: Verify packed npm package
         run: |
           package_dir="$(mktemp -d)"

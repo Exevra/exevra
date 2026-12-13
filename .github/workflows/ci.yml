@@ -95,6 +95,6 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npm run build
-      - run: python3 -m venv "$RUNNER_TEMP/pytest-venv" && "$RUNNER_TEMP/pytest-venv/bin/pip" install pytest==8.4.2
+      - run: python3 -m venv "$RUNNER_TEMP/pytest-venv" && "$RUNNER_TEMP/pytest-venv/bin/pip" install -r examples/pytest-async/requirements.txt
       - run: echo "$RUNNER_TEMP/pytest-venv/bin" >> "$GITHUB_PATH"
-      - run: node --test test/integration/pytest.test.mjs
+      - run: node --test test/integration/pytest.test.mjs test/integration/pytest-demo.test.mjs

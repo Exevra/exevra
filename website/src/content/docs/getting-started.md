@@ -127,7 +127,7 @@ exevra init --pytest
 
 This runs `python3 -m pytest` with JUnit output. For other Python environments or report paths, see the [CLI guide](../guides/cli/).
 
-[Try an async test that pytest skips when its plugin is unavailable](../guides/pytest-skipped-async/).
+[Try a simulated skipped async test in pytest](../guides/pytest-skipped-async/).
 
 [Continue to your first check →](#run-your-first-check)
 
