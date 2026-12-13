@@ -1,0 +1,1034 @@
+{
+  "@cetus/web/src/components/games/wrappers.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/components/islands/AchievementsGameFilter.test.tsx": [
+    4,
+    0
+  ],
+  "@cetus/web/src/components/islands/AppNotifications.test.tsx": [
+    17,
+    0
+  ],
+  "@cetus/web/src/components/islands/LeaderboardBoards.test.tsx": [
+    6,
+    0
+  ],
+  "@cetus/web/src/components/islands/LoginRewardModal.test.tsx": [
+    7,
+    0
+  ],
+  "@cetus/web/src/components/islands/SettingsPreferences.test.tsx": [
+    6,
+    0
+  ],
+  "@cetus/web/src/components/islands/UserDropdown.import-fail.test.tsx": [
+    1,
+    0
+  ],
+  "@cetus/web/src/components/islands/UserDropdown.test.tsx": [
+    6,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/AsteroidDriftScreen.test.tsx": [
+    9,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/BejeweledScreen.test.tsx": [
+    3,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/BubbleShooterScreen.test.tsx": [
+    3,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/ChromaticTideScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/CircuitHackerScreen.test.tsx": [
+    9,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/EvaderScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/Game2048Screen.test.tsx": [
+    3,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/GravityFlipScreen.test.tsx": [
+    9,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/IceSlideScreen.test.tsx": [
+    18,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/MemoryMatrixScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/MineGridScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/PathNavigatorScreen.test.tsx": [
+    7,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/PatternPulseScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/PotionSorterScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/QuickMathScreen.test.tsx": [
+    7,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/ReflexScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/RhythmReactorScreen.test.tsx": [
+    8,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/SatelliteSyncScreen.test.tsx": [
+    11,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/SignalSwitchScreen.test.tsx": [
+    9,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/SnakeScreen.test.tsx": [
+    5,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/SudokuScreen.test.tsx": [
+    9,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/TetrisScreen.test.tsx": [
+    3,
+    0
+  ],
+  "@cetus/web/src/components/islands/games/WordScrambleScreen.test.tsx": [
+    7,
+    0
+  ],
+  "@cetus/web/src/components/ui/shell-tokens.test.ts": [
+    12,
+    0
+  ],
+  "@cetus/web/src/layouts/AppLayout.test.ts": [
+    8,
+    0
+  ],
+  "@cetus/web/src/lib/auth-client.test.ts": [
+    5,
+    0
+  ],
+  "@cetus/web/src/lib/auth-config.test.ts": [
+    19,
+    0
+  ],
+  "@cetus/web/src/lib/auth.test.ts": [
+    21,
+    0
+  ],
+  "@cetus/web/src/lib/games-routes.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/games/2048/Game2048Renderer.test.ts": [
+    17,
+    0
+  ],
+  "@cetus/web/src/lib/games/2048/controller.test.ts": [
+    41,
+    0
+  ],
+  "@cetus/web/src/lib/games/2048/initFramework.test.ts": [
+    46,
+    0
+  ],
+  "@cetus/web/src/lib/games/asteroid-drift/AsteroidDriftRenderer.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/lib/games/asteroid-drift/initFramework.test.ts": [
+    26,
+    0
+  ],
+  "@cetus/web/src/lib/games/bejeweled/controller.test.ts": [
+    39,
+    0
+  ],
+  "@cetus/web/src/lib/games/bejeweled/init.test.ts": [
+    26,
+    0
+  ],
+  "@cetus/web/src/lib/games/bejeweled/renderer.test.ts": [
+    46,
+    0
+  ],
+  "@cetus/web/src/lib/games/bubble-shooter/BubbleShooterRenderer.test.ts": [
+    17,
+    0
+  ],
+  "@cetus/web/src/lib/games/bubble-shooter/controller.test.ts": [
+    28,
+    0
+  ],
+  "@cetus/web/src/lib/games/bubble-shooter/drawing.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/games/bubble-shooter/initFramework.test.ts": [
+    49,
+    0
+  ],
+  "@cetus/web/src/lib/games/chromatic-tide/ChromaticTideRenderer.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/lib/games/chromatic-tide/initFramework.test.ts": [
+    18,
+    0
+  ],
+  "@cetus/web/src/lib/games/circuit-hacker/init.test.ts": [
+    15,
+    0
+  ],
+  "@cetus/web/src/lib/games/circuit-hacker/renderer.test.ts": [
+    5,
+    0
+  ],
+  "@cetus/web/src/lib/games/core/BaseRenderer.test.ts": [
+    17,
+    0
+  ],
+  "@cetus/web/src/lib/games/core/notificationForwarder.test.ts": [
+    5,
+    0
+  ],
+  "@cetus/web/src/lib/games/evader/EvaderRenderer.test.ts": [
+    18,
+    0
+  ],
+  "@cetus/web/src/lib/games/evader/initFramework.test.ts": [
+    22,
+    0
+  ],
+  "@cetus/web/src/lib/games/gravity-flip/GravityFlipRenderer.test.ts": [
+    7,
+    0
+  ],
+  "@cetus/web/src/lib/games/gravity-flip/initFramework.test.ts": [
+    17,
+    0
+  ],
+  "@cetus/web/src/lib/games/ice-slide/daily-leaderboard.test.ts": [
+    14,
+    0
+  ],
+  "@cetus/web/src/lib/games/ice-slide/generator.validation.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/lib/games/ice-slide/init.test.ts": [
+    57,
+    0
+  ],
+  "@cetus/web/src/lib/games/ice-slide/renderer.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/lib/games/memory-matrix/MemoryMatrixRenderer.test.ts": [
+    33,
+    0
+  ],
+  "@cetus/web/src/lib/games/memory-matrix/initFramework.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/lib/games/mine-grid/MineGridRenderer.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/lib/games/mine-grid/initFramework.test.ts": [
+    15,
+    0
+  ],
+  "@cetus/web/src/lib/games/path-navigator/PathNavigatorRenderer.test.ts": [
+    10,
+    0
+  ],
+  "@cetus/web/src/lib/games/path-navigator/initFramework.test.ts": [
+    7,
+    0
+  ],
+  "@cetus/web/src/lib/games/pattern-pulse/PatternPulseRenderer.test.ts": [
+    7,
+    0
+  ],
+  "@cetus/web/src/lib/games/pattern-pulse/initFramework.test.ts": [
+    18,
+    0
+  ],
+  "@cetus/web/src/lib/games/potion-sorter/PotionSorterRenderer.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/lib/games/potion-sorter/initFramework.test.ts": [
+    18,
+    0
+  ],
+  "@cetus/web/src/lib/games/quick-math/init.test.ts": [
+    20,
+    0
+  ],
+  "@cetus/web/src/lib/games/quick-math/renderer.test.ts": [
+    23,
+    0
+  ],
+  "@cetus/web/src/lib/games/reflex/ReflexRenderer.test.ts": [
+    11,
+    0
+  ],
+  "@cetus/web/src/lib/games/reflex/initFramework.test.ts": [
+    8,
+    0
+  ],
+  "@cetus/web/src/lib/games/renderers/DOMRenderer.test.ts": [
+    38,
+    0
+  ],
+  "@cetus/web/src/lib/games/renderers/PixiJSRenderer.test.ts": [
+    43,
+    0
+  ],
+  "@cetus/web/src/lib/games/renderers/RendererFactory.test.ts": [
+    10,
+    0
+  ],
+  "@cetus/web/src/lib/games/rhythm-reactor/RhythmReactorRenderer.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/lib/games/rhythm-reactor/initFramework.test.ts": [
+    13,
+    0
+  ],
+  "@cetus/web/src/lib/games/satellite-sync/init.test.ts": [
+    23,
+    0
+  ],
+  "@cetus/web/src/lib/games/satellite-sync/renderer.test.ts": [
+    8,
+    0
+  ],
+  "@cetus/web/src/lib/games/signal-switch/SignalSwitchRenderer.test.ts": [
+    11,
+    0
+  ],
+  "@cetus/web/src/lib/games/signal-switch/initFramework.test.ts": [
+    20,
+    0
+  ],
+  "@cetus/web/src/lib/games/snake/SnakeRenderer.test.ts": [
+    26,
+    0
+  ],
+  "@cetus/web/src/lib/games/snake/initFramework.test.ts": [
+    26,
+    0
+  ],
+  "@cetus/web/src/lib/games/sudoku/initFramework.test.ts": [
+    20,
+    0
+  ],
+  "@cetus/web/src/lib/games/tetris/TetrisRenderer.test.ts": [
+    15,
+    0
+  ],
+  "@cetus/web/src/lib/games/tetris/drawing.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/lib/games/tetris/initFramework.test.ts": [
+    11,
+    0
+  ],
+  "@cetus/web/src/lib/games/word-scramble/initFramework.test.ts": [
+    23,
+    0
+  ],
+  "@cetus/web/src/lib/keyboard.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/preferences.test.ts": [
+    28,
+    0
+  ],
+  "@cetus/web/src/lib/server/api-utils.test.ts": [
+    6,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-context.concurrent-migrator.test.ts": [
+    5,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-context.index-retry.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-context.migrations.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-context.platform-retry.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-context.require-platform-join.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-context.stale-incomplete-fallback.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/game-score-schema-files.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.extended.test.ts": [
+    77,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.extended2.test.ts": [
+    32,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.identity-createdAt.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.integration.test.ts": [
+    39,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.leaderboard-identity.test.ts": [
+    6,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.legacy-schema.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.migrations.retry.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.migrations.test.ts": [
+    26,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.platform-migration.test.ts": [
+    6,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.score-context-read-failure.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.strict-identity-schema.test.ts": [
+    3,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.strict-reads.test.ts": [
+    10,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/queries.test.ts": [
+    29,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/scoped-leaderboard.fresh-schema.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/scoped-leaderboard.integration.test.ts": [
+    13,
+    0
+  ],
+  "@cetus/web/src/lib/server/db/streaks.test.ts": [
+    1,
+    0
+  ],
+  "@cetus/web/src/lib/server/validations.test.ts": [
+    7,
+    0
+  ],
+  "@cetus/web/src/lib/services/achievementService.test.ts": [
+    25,
+    0
+  ],
+  "@cetus/web/src/lib/services/achievementService.thresholds.test.ts": [
+    10,
+    0
+  ],
+  "@cetus/web/src/lib/services/challengeService.test.ts": [
+    14,
+    0
+  ],
+  "@cetus/web/src/lib/services/loginRewardService.test.ts": [
+    23,
+    0
+  ],
+  "@cetus/web/src/lib/services/scoreService.test.ts": [
+    41,
+    0
+  ],
+  "@cetus/web/src/lib/utils.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/middleware.test.ts": [
+    19,
+    0
+  ],
+  "@cetus/web/src/pages/api/challenges/index.test.ts": [
+    9,
+    0
+  ],
+  "@cetus/web/src/pages/api/challenges/xp.test.ts": [
+    5,
+    0
+  ],
+  "@cetus/web/src/pages/api/dev/add-test-scores.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/pages/api/leaderboard.test.ts": [
+    28,
+    0
+  ],
+  "@cetus/web/src/pages/api/login-rewards/claim.test.ts": [
+    6,
+    0
+  ],
+  "@cetus/web/src/pages/api/login-rewards/index.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/pages/api/scores.test.ts": [
+    22,
+    0
+  ],
+  "@cetus/web/src/pages/api/scores/best.test.ts": [
+    14,
+    0
+  ],
+  "@cetus/web/src/pages/api/scores/history.test.ts": [
+    11,
+    0
+  ],
+  "@cetus/web/src/pages/api/settings/index.test.ts": [
+    15,
+    0
+  ],
+  "@cetus/web/src/pages/api/user/avatar.test.ts": [
+    15,
+    0
+  ],
+  "@cetus/web/src/pages/api/user/profile.test.ts": [
+    30,
+    0
+  ],
+  "@cetus/web/src/pages/api/user/update-streaks.test.ts": [
+    8,
+    0
+  ],
+  "@cetus/web/src/pages/auth-pages.test.ts": [
+    4,
+    0
+  ],
+  "@cetus/web/src/pages/game-board-markup.test.ts": [
+    31,
+    0
+  ],
+  "@cetus/web/src/pages/index-markup.test.ts": [
+    15,
+    0
+  ],
+  "@cetus/web/src/pages/settings.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/styles/abyssal-shell.test.ts": [
+    6,
+    0
+  ],
+  "@cetus/web/src/styles/global.test.ts": [
+    24,
+    0
+  ],
+  "@cetus/web/src/styles/tailwind-source.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/test/playwright-config.test.ts": [
+    2,
+    0
+  ],
+  "@cetus/web/src/test/scoped-style-proof.test.ts": [
+    3,
+    0
+  ],
+  "api-client/packages/api-client/src/api-client.test.ts": [
+    48,
+    0
+  ],
+  "app-core/packages/app-core/src/createBaseGameSession.test.ts": [
+    20,
+    0
+  ],
+  "app-core/packages/app-core/src/createHandleSession.test.ts": [
+    11,
+    0
+  ],
+  "app-core/packages/app-core/src/createStableProjector.test.ts": [
+    4,
+    0
+  ],
+  "app-core/packages/app-core/src/forwardBaseGameResults.test.ts": [
+    5,
+    0
+  ],
+  "app-core/packages/app-core/src/useGameSession.test.tsx": [
+    9,
+    0
+  ],
+  "app-core/packages/app-core/src/useRemoteData.test.tsx": [
+    23,
+    0
+  ],
+  "games/packages/games/src/2048/Game2048.test.ts": [
+    34,
+    0
+  ],
+  "games/packages/games/src/2048/utils.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/asteroid-drift/AsteroidDriftGame.test.ts": [
+    39,
+    0
+  ],
+  "games/packages/games/src/asteroid-drift/scoring.test.ts": [
+    3,
+    0
+  ],
+  "games/packages/games/src/asteroid-drift/spawning.test.ts": [
+    20,
+    0
+  ],
+  "games/packages/games/src/bejeweled/game.test.ts": [
+    24,
+    0
+  ],
+  "games/packages/games/src/bejeweled/utils.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/bubble-shooter/BubbleShooterGame.test.ts": [
+    59,
+    0
+  ],
+  "games/packages/games/src/bubble-shooter/utils.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/chromatic-tide/ChromaticTideGame.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/chromatic-tide/board.test.ts": [
+    12,
+    0
+  ],
+  "games/packages/games/src/chromatic-tide/scoring.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/circuit-hacker/game.test.ts": [
+    16,
+    0
+  ],
+  "games/packages/games/src/circuit-hacker/generator.test.ts": [
+    21,
+    0
+  ],
+  "games/packages/games/src/circuit-hacker/utils.test.ts": [
+    11,
+    0
+  ],
+  "games/packages/games/src/core/core.test.ts": [
+    66,
+    0
+  ],
+  "games/packages/games/src/core/definedValues.test.ts": [
+    3,
+    0
+  ],
+  "games/packages/games/src/core/errors.test.ts": [
+    22,
+    0
+  ],
+  "games/packages/games/src/core/runGuard.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/evader/EvaderGame.test.ts": [
+    51,
+    0
+  ],
+  "games/packages/games/src/gravity-flip/GravityFlipGame.test.ts": [
+    24,
+    0
+  ],
+  "games/packages/games/src/gravity-flip/scoring.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/ice-slide/daily.error.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/ice-slide/daily.test.ts": [
+    11,
+    0
+  ],
+  "games/packages/games/src/ice-slide/expedition.seed.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/ice-slide/expedition.test.ts": [
+    9,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.crystal-farm.test.ts": [
+    2,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.crystal-hazard-farm.test.ts": [
+    1,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.hazard.test.ts": [
+    7,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.test.ts": [
+    46,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.win.test.ts": [
+    1,
+    0
+  ],
+  "games/packages/games/src/ice-slide/generator.test.ts": [
+    23,
+    0
+  ],
+  "games/packages/games/src/ice-slide/objectives.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/ice-slide/physics.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/ice-slide/quality.test.ts": [
+    28,
+    0
+  ],
+  "games/packages/games/src/ice-slide/run.error.test.ts": [
+    1,
+    0
+  ],
+  "games/packages/games/src/ice-slide/run.test.ts": [
+    101,
+    0
+  ],
+  "games/packages/games/src/ice-slide/scoreSubmission.test.ts": [
+    7,
+    0
+  ],
+  "games/packages/games/src/ice-slide/scoring.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/ice-slide/solver.test.ts": [
+    18,
+    0
+  ],
+  "games/packages/games/src/ice-slide/templates.test.ts": [
+    39,
+    0
+  ],
+  "games/packages/games/src/ice-slide/transforms.test.ts": [
+    43,
+    0
+  ],
+  "games/packages/games/src/memory-matrix/MemoryMatrixGame.test.ts": [
+    30,
+    0
+  ],
+  "games/packages/games/src/memory-matrix/utils.test.ts": [
+    34,
+    0
+  ],
+  "games/packages/games/src/mine-grid/MineGridGame.test.ts": [
+    16,
+    0
+  ],
+  "games/packages/games/src/mine-grid/board.test.ts": [
+    7,
+    0
+  ],
+  "games/packages/games/src/mine-grid/scoring.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/path-navigator/PathNavigatorGame.test.ts": [
+    46,
+    0
+  ],
+  "games/packages/games/src/pattern-pulse/PatternPulseGame.test.ts": [
+    16,
+    0
+  ],
+  "games/packages/games/src/pattern-pulse/scoring.test.ts": [
+    3,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/PotionSorterGame.test.ts": [
+    18,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/levels.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/puzzle.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/scoring.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/quick-math/game.test.ts": [
+    22,
+    0
+  ],
+  "games/packages/games/src/reflex/ReflexGame.test.ts": [
+    27,
+    0
+  ],
+  "games/packages/games/src/rhythm-reactor/RhythmReactorGame.test.ts": [
+    28,
+    0
+  ],
+  "games/packages/games/src/rhythm-reactor/chart.test.ts": [
+    2,
+    0
+  ],
+  "games/packages/games/src/rhythm-reactor/scoring.test.ts": [
+    2,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/game.test.ts": [
+    32,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/geometry.test.ts": [
+    15,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/levels.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/scoring.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/shared/direction.test.ts": [
+    14,
+    0
+  ],
+  "games/packages/games/src/shared/geometry.test.ts": [
+    35,
+    0
+  ],
+  "games/packages/games/src/shared/grid.test.ts": [
+    23,
+    0
+  ],
+  "games/packages/games/src/shared/match3.test.ts": [
+    26,
+    0
+  ],
+  "games/packages/games/src/shared/seeded-rng.test.ts": [
+    23,
+    0
+  ],
+  "games/packages/games/src/shared/spawner.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/shared/utils.test.ts": [
+    36,
+    0
+  ],
+  "games/packages/games/src/signal-switch/SignalSwitchGame.test.ts": [
+    20,
+    0
+  ],
+  "games/packages/games/src/signal-switch/scoring.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/snake/SnakeGame.test.ts": [
+    41,
+    0
+  ],
+  "games/packages/games/src/snake/utils.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/sudoku/SudokuGame.test.ts": [
+    41,
+    0
+  ],
+  "games/packages/games/src/sudoku/utils.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/tetris/TetrisGame.test.ts": [
+    61,
+    0
+  ],
+  "games/packages/games/src/tetris/utils.test.ts": [
+    28,
+    0
+  ],
+  "games/packages/games/src/word-scramble/WordScrambleGame.test.ts": [
+    31,
+    0
+  ],
+  "games/packages/games/src/word-scramble/words.test.ts": [
+    27,
+    0
+  ],
+  "shared/packages/shared/src/achievements.test.ts": [
+    109,
+    0
+  ],
+  "shared/packages/shared/src/activity.test.ts": [
+    2,
+    0
+  ],
+  "shared/packages/shared/src/challenges.test.ts": [
+    22,
+    0
+  ],
+  "shared/packages/shared/src/games.test.ts": [
+    48,
+    0
+  ],
+  "shared/packages/shared/src/loginRewards.test.ts": [
+    29,
+    0
+  ],
+  "shared/packages/shared/src/organisms.test.ts": [
+    7,
+    0
+  ],
+  "shared/packages/shared/src/preferences.test.ts": [
+    4,
+    0
+  ],
+  "shared/packages/shared/src/validations.test.ts": [
+    45,
+    0
+  ],
+  "tokens/packages/tokens/theme.test.ts": [
+    1,
+    0
+  ],
+  "ui/packages/ui/src/components/achievement-award.test.tsx": [
+    3,
+    0
+  ],
+  "ui/packages/ui/src/components/daily-missions-panel.test.tsx": [
+    8,
+    0
+  ],
+  "ui/packages/ui/src/components/game-controls.test.tsx": [
+    4,
+    0
+  ],
+  "ui/packages/ui/src/components/game-overlay.test.tsx": [
+    4,
+    0
+  ],
+  "ui/packages/ui/src/components/game-stats.test.tsx": [
+    3,
+    0
+  ],
+  "ui/packages/ui/src/components/login-reward-modal.test.tsx": [
+    9,
+    0
+  ],
+  "ui/packages/ui/src/components/organism.test.tsx": [
+    12,
+    0
+  ],
+  "ui/packages/ui/src/components/specimen-card.test.tsx": [
+    12,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/components.test.tsx": [
+    21,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/select.test.tsx": [
+    12,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/slider.test.tsx": [
+    10,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/toggle.test.tsx": [
+    10,
+    0
+  ],
+  "ui/packages/ui/src/lib/utils.test.tsx": [
+    2,
+    0
+  ]
+}

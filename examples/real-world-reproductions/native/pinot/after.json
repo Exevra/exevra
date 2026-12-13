@@ -1,0 +1,13 @@
+{
+  "outcome": "blocked",
+  "findings": [
+    {
+      "code": "REPORT_MISSING",
+      "severity": "error",
+      "message": "Required report was not produced: target/failsafe-reports/TEST-*.xml or target/surefire-reports/TEST-*.xml",
+      "remediation": "Configure the test command to write every required JUnit report."
+    }
+  ],
+  "notices": [],
+  "suites": []
+}

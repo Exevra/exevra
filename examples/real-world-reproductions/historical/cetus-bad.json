@@ -1,0 +1,438 @@
+{
+  "api-client/packages/api-client/src/api-client.test.ts": [
+    48,
+    0
+  ],
+  "app-core/packages/app-core/src/createBaseGameSession.test.ts": [
+    20,
+    0
+  ],
+  "app-core/packages/app-core/src/createHandleSession.test.ts": [
+    11,
+    0
+  ],
+  "app-core/packages/app-core/src/createStableProjector.test.ts": [
+    4,
+    0
+  ],
+  "app-core/packages/app-core/src/forwardBaseGameResults.test.ts": [
+    5,
+    0
+  ],
+  "app-core/packages/app-core/src/useGameSession.test.tsx": [
+    9,
+    0
+  ],
+  "app-core/packages/app-core/src/useRemoteData.test.tsx": [
+    23,
+    0
+  ],
+  "games/packages/games/src/2048/Game2048.test.ts": [
+    34,
+    0
+  ],
+  "games/packages/games/src/2048/utils.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/asteroid-drift/AsteroidDriftGame.test.ts": [
+    39,
+    0
+  ],
+  "games/packages/games/src/asteroid-drift/scoring.test.ts": [
+    3,
+    0
+  ],
+  "games/packages/games/src/asteroid-drift/spawning.test.ts": [
+    20,
+    0
+  ],
+  "games/packages/games/src/bejeweled/game.test.ts": [
+    24,
+    0
+  ],
+  "games/packages/games/src/bejeweled/utils.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/bubble-shooter/BubbleShooterGame.test.ts": [
+    59,
+    0
+  ],
+  "games/packages/games/src/bubble-shooter/utils.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/chromatic-tide/ChromaticTideGame.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/chromatic-tide/board.test.ts": [
+    12,
+    0
+  ],
+  "games/packages/games/src/chromatic-tide/scoring.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/circuit-hacker/game.test.ts": [
+    16,
+    0
+  ],
+  "games/packages/games/src/circuit-hacker/generator.test.ts": [
+    21,
+    0
+  ],
+  "games/packages/games/src/circuit-hacker/utils.test.ts": [
+    11,
+    0
+  ],
+  "games/packages/games/src/core/core.test.ts": [
+    66,
+    0
+  ],
+  "games/packages/games/src/core/definedValues.test.ts": [
+    3,
+    0
+  ],
+  "games/packages/games/src/core/errors.test.ts": [
+    22,
+    0
+  ],
+  "games/packages/games/src/core/runGuard.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/evader/EvaderGame.test.ts": [
+    51,
+    0
+  ],
+  "games/packages/games/src/gravity-flip/GravityFlipGame.test.ts": [
+    24,
+    0
+  ],
+  "games/packages/games/src/gravity-flip/scoring.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/ice-slide/daily.error.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/ice-slide/daily.test.ts": [
+    11,
+    0
+  ],
+  "games/packages/games/src/ice-slide/expedition.seed.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/ice-slide/expedition.test.ts": [
+    9,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.crystal-farm.test.ts": [
+    2,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.crystal-hazard-farm.test.ts": [
+    1,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.hazard.test.ts": [
+    7,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.test.ts": [
+    46,
+    0
+  ],
+  "games/packages/games/src/ice-slide/game.win.test.ts": [
+    1,
+    0
+  ],
+  "games/packages/games/src/ice-slide/generator.test.ts": [
+    23,
+    0
+  ],
+  "games/packages/games/src/ice-slide/objectives.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/ice-slide/physics.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/ice-slide/quality.test.ts": [
+    28,
+    0
+  ],
+  "games/packages/games/src/ice-slide/run.error.test.ts": [
+    1,
+    0
+  ],
+  "games/packages/games/src/ice-slide/run.test.ts": [
+    101,
+    0
+  ],
+  "games/packages/games/src/ice-slide/scoreSubmission.test.ts": [
+    7,
+    0
+  ],
+  "games/packages/games/src/ice-slide/scoring.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/ice-slide/solver.test.ts": [
+    18,
+    0
+  ],
+  "games/packages/games/src/ice-slide/templates.test.ts": [
+    39,
+    0
+  ],
+  "games/packages/games/src/ice-slide/transforms.test.ts": [
+    43,
+    0
+  ],
+  "games/packages/games/src/memory-matrix/MemoryMatrixGame.test.ts": [
+    30,
+    0
+  ],
+  "games/packages/games/src/memory-matrix/utils.test.ts": [
+    34,
+    0
+  ],
+  "games/packages/games/src/mine-grid/MineGridGame.test.ts": [
+    16,
+    0
+  ],
+  "games/packages/games/src/mine-grid/board.test.ts": [
+    7,
+    0
+  ],
+  "games/packages/games/src/mine-grid/scoring.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/path-navigator/PathNavigatorGame.test.ts": [
+    46,
+    0
+  ],
+  "games/packages/games/src/pattern-pulse/PatternPulseGame.test.ts": [
+    16,
+    0
+  ],
+  "games/packages/games/src/pattern-pulse/scoring.test.ts": [
+    3,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/PotionSorterGame.test.ts": [
+    18,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/levels.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/puzzle.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/potion-sorter/scoring.test.ts": [
+    4,
+    0
+  ],
+  "games/packages/games/src/quick-math/game.test.ts": [
+    22,
+    0
+  ],
+  "games/packages/games/src/reflex/ReflexGame.test.ts": [
+    27,
+    0
+  ],
+  "games/packages/games/src/rhythm-reactor/RhythmReactorGame.test.ts": [
+    28,
+    0
+  ],
+  "games/packages/games/src/rhythm-reactor/chart.test.ts": [
+    2,
+    0
+  ],
+  "games/packages/games/src/rhythm-reactor/scoring.test.ts": [
+    2,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/game.test.ts": [
+    32,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/geometry.test.ts": [
+    15,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/levels.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/satellite-sync/scoring.test.ts": [
+    6,
+    0
+  ],
+  "games/packages/games/src/shared/direction.test.ts": [
+    14,
+    0
+  ],
+  "games/packages/games/src/shared/geometry.test.ts": [
+    35,
+    0
+  ],
+  "games/packages/games/src/shared/grid.test.ts": [
+    23,
+    0
+  ],
+  "games/packages/games/src/shared/match3.test.ts": [
+    26,
+    0
+  ],
+  "games/packages/games/src/shared/seeded-rng.test.ts": [
+    23,
+    0
+  ],
+  "games/packages/games/src/shared/spawner.test.ts": [
+    5,
+    0
+  ],
+  "games/packages/games/src/shared/utils.test.ts": [
+    36,
+    0
+  ],
+  "games/packages/games/src/signal-switch/SignalSwitchGame.test.ts": [
+    20,
+    0
+  ],
+  "games/packages/games/src/signal-switch/scoring.test.ts": [
+    8,
+    0
+  ],
+  "games/packages/games/src/snake/SnakeGame.test.ts": [
+    41,
+    0
+  ],
+  "games/packages/games/src/snake/utils.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/sudoku/SudokuGame.test.ts": [
+    41,
+    0
+  ],
+  "games/packages/games/src/sudoku/utils.test.ts": [
+    25,
+    0
+  ],
+  "games/packages/games/src/tetris/TetrisGame.test.ts": [
+    61,
+    0
+  ],
+  "games/packages/games/src/tetris/utils.test.ts": [
+    28,
+    0
+  ],
+  "games/packages/games/src/word-scramble/WordScrambleGame.test.ts": [
+    31,
+    0
+  ],
+  "games/packages/games/src/word-scramble/words.test.ts": [
+    27,
+    0
+  ],
+  "shared/packages/shared/src/achievements.test.ts": [
+    109,
+    0
+  ],
+  "shared/packages/shared/src/activity.test.ts": [
+    2,
+    0
+  ],
+  "shared/packages/shared/src/challenges.test.ts": [
+    22,
+    0
+  ],
+  "shared/packages/shared/src/games.test.ts": [
+    48,
+    0
+  ],
+  "shared/packages/shared/src/loginRewards.test.ts": [
+    29,
+    0
+  ],
+  "shared/packages/shared/src/organisms.test.ts": [
+    7,
+    0
+  ],
+  "shared/packages/shared/src/preferences.test.ts": [
+    4,
+    0
+  ],
+  "shared/packages/shared/src/validations.test.ts": [
+    45,
+    0
+  ],
+  "tokens/packages/tokens/theme.test.ts": [
+    1,
+    0
+  ],
+  "ui/packages/ui/src/components/achievement-award.test.tsx": [
+    3,
+    0
+  ],
+  "ui/packages/ui/src/components/daily-missions-panel.test.tsx": [
+    8,
+    0
+  ],
+  "ui/packages/ui/src/components/game-controls.test.tsx": [
+    4,
+    0
+  ],
+  "ui/packages/ui/src/components/game-overlay.test.tsx": [
+    4,
+    0
+  ],
+  "ui/packages/ui/src/components/game-stats.test.tsx": [
+    3,
+    0
+  ],
+  "ui/packages/ui/src/components/login-reward-modal.test.tsx": [
+    9,
+    0
+  ],
+  "ui/packages/ui/src/components/organism.test.tsx": [
+    12,
+    0
+  ],
+  "ui/packages/ui/src/components/specimen-card.test.tsx": [
+    12,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/components.test.tsx": [
+    21,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/select.test.tsx": [
+    12,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/slider.test.tsx": [
+    10,
+    0
+  ],
+  "ui/packages/ui/src/components/ui/toggle.test.tsx": [
+    10,
+    0
+  ],
+  "ui/packages/ui/src/lib/utils.test.tsx": [
+    2,
+    0
+  ]
+}

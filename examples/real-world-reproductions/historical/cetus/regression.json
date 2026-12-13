@@ -1,0 +1,3237 @@
+{
+  "outcome": "blocked",
+  "findings": [
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/games/wrappers.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/games/wrappers.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/AchievementsGameFilter.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/AchievementsGameFilter.test.tsx",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/AppNotifications.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/AppNotifications.test.tsx",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/LeaderboardBoards.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/LeaderboardBoards.test.tsx",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/LoginRewardModal.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/LoginRewardModal.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/SettingsPreferences.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/SettingsPreferences.test.tsx",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/UserDropdown.import-fail.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/UserDropdown.import-fail.test.tsx",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/UserDropdown.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/UserDropdown.test.tsx",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/AsteroidDriftScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/AsteroidDriftScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/BejeweledScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/BejeweledScreen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/BubbleShooterScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/BubbleShooterScreen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/ChromaticTideScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/ChromaticTideScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/CircuitHackerScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/CircuitHackerScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/EvaderScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/EvaderScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/Game2048Screen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/Game2048Screen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/GravityFlipScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/GravityFlipScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/IceSlideScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/IceSlideScreen.test.tsx",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/MemoryMatrixScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/MemoryMatrixScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/MineGridScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/MineGridScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/PathNavigatorScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/PathNavigatorScreen.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/PatternPulseScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/PatternPulseScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/PotionSorterScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/PotionSorterScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/QuickMathScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/QuickMathScreen.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/ReflexScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/ReflexScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/RhythmReactorScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/RhythmReactorScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SatelliteSyncScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SatelliteSyncScreen.test.tsx",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SignalSwitchScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SignalSwitchScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SnakeScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SnakeScreen.test.tsx",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SudokuScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SudokuScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/TetrisScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/TetrisScreen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/WordScrambleScreen.test.tsx executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/WordScrambleScreen.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/ui/shell-tokens.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/ui/shell-tokens.test.ts",
+      "baseExecuted": 12,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/layouts/AppLayout.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/layouts/AppLayout.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/auth-client.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/auth-client.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/auth-config.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/auth-config.test.ts",
+      "baseExecuted": 19,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/auth.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/auth.test.ts",
+      "baseExecuted": 21,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games-routes.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games-routes.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/2048/Game2048Renderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/2048/Game2048Renderer.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/2048/controller.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/2048/controller.test.ts",
+      "baseExecuted": 41,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/2048/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/2048/initFramework.test.ts",
+      "baseExecuted": 46,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/asteroid-drift/AsteroidDriftRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/asteroid-drift/AsteroidDriftRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/asteroid-drift/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/asteroid-drift/initFramework.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bejeweled/controller.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bejeweled/controller.test.ts",
+      "baseExecuted": 39,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bejeweled/init.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bejeweled/init.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bejeweled/renderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bejeweled/renderer.test.ts",
+      "baseExecuted": 46,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/BubbleShooterRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/BubbleShooterRenderer.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/controller.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/controller.test.ts",
+      "baseExecuted": 28,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/drawing.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/drawing.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/initFramework.test.ts",
+      "baseExecuted": 49,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/chromatic-tide/ChromaticTideRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/chromatic-tide/ChromaticTideRenderer.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/chromatic-tide/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/chromatic-tide/initFramework.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/circuit-hacker/init.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/circuit-hacker/init.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/circuit-hacker/renderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/circuit-hacker/renderer.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/core/BaseRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/core/BaseRenderer.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/core/notificationForwarder.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/core/notificationForwarder.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/evader/EvaderRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/evader/EvaderRenderer.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/evader/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/evader/initFramework.test.ts",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/gravity-flip/GravityFlipRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/gravity-flip/GravityFlipRenderer.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/gravity-flip/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/gravity-flip/initFramework.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/daily-leaderboard.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/daily-leaderboard.test.ts",
+      "baseExecuted": 14,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/generator.validation.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/generator.validation.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/init.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/init.test.ts",
+      "baseExecuted": 57,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/renderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/renderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/memory-matrix/MemoryMatrixRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/memory-matrix/MemoryMatrixRenderer.test.ts",
+      "baseExecuted": 33,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/memory-matrix/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/memory-matrix/initFramework.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/mine-grid/MineGridRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/mine-grid/MineGridRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/mine-grid/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/mine-grid/initFramework.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/path-navigator/PathNavigatorRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/path-navigator/PathNavigatorRenderer.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/path-navigator/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/path-navigator/initFramework.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/pattern-pulse/PatternPulseRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/pattern-pulse/PatternPulseRenderer.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/pattern-pulse/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/pattern-pulse/initFramework.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/potion-sorter/PotionSorterRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/potion-sorter/PotionSorterRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/potion-sorter/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/potion-sorter/initFramework.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/quick-math/init.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/quick-math/init.test.ts",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/quick-math/renderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/quick-math/renderer.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/reflex/ReflexRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/reflex/ReflexRenderer.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/reflex/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/reflex/initFramework.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/renderers/DOMRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/renderers/DOMRenderer.test.ts",
+      "baseExecuted": 38,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/renderers/PixiJSRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/renderers/PixiJSRenderer.test.ts",
+      "baseExecuted": 43,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/renderers/RendererFactory.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/renderers/RendererFactory.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/rhythm-reactor/RhythmReactorRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/rhythm-reactor/RhythmReactorRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/rhythm-reactor/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/rhythm-reactor/initFramework.test.ts",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/satellite-sync/init.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/satellite-sync/init.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/satellite-sync/renderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/satellite-sync/renderer.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/signal-switch/SignalSwitchRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/signal-switch/SignalSwitchRenderer.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/signal-switch/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/signal-switch/initFramework.test.ts",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/snake/SnakeRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/snake/SnakeRenderer.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/snake/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/snake/initFramework.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/sudoku/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/sudoku/initFramework.test.ts",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/tetris/TetrisRenderer.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/tetris/TetrisRenderer.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/tetris/drawing.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/tetris/drawing.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/tetris/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/tetris/initFramework.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/word-scramble/initFramework.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/word-scramble/initFramework.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/keyboard.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/keyboard.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/preferences.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/preferences.test.ts",
+      "baseExecuted": 28,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/api-utils.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/api-utils.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.concurrent-migrator.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.concurrent-migrator.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.index-retry.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.index-retry.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.migrations.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.migrations.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.platform-retry.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.platform-retry.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.require-platform-join.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.require-platform-join.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.stale-incomplete-fallback.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.stale-incomplete-fallback.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-schema-files.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-schema-files.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.extended.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.extended.test.ts",
+      "baseExecuted": 77,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.extended2.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.extended2.test.ts",
+      "baseExecuted": 32,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.identity-createdAt.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.identity-createdAt.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.integration.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.integration.test.ts",
+      "baseExecuted": 39,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.leaderboard-identity.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.leaderboard-identity.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.legacy-schema.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.legacy-schema.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.migrations.retry.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.migrations.retry.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.migrations.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.migrations.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.platform-migration.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.platform-migration.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.score-context-read-failure.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.score-context-read-failure.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.strict-identity-schema.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.strict-identity-schema.test.ts",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.strict-reads.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.strict-reads.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.test.ts",
+      "baseExecuted": 29,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/scoped-leaderboard.fresh-schema.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/scoped-leaderboard.fresh-schema.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/scoped-leaderboard.integration.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/scoped-leaderboard.integration.test.ts",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/streaks.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/streaks.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/validations.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/validations.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/achievementService.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/achievementService.test.ts",
+      "baseExecuted": 25,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/achievementService.thresholds.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/achievementService.thresholds.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/challengeService.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/challengeService.test.ts",
+      "baseExecuted": 14,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/loginRewardService.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/loginRewardService.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/scoreService.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/scoreService.test.ts",
+      "baseExecuted": 41,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/utils.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/utils.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/middleware.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/middleware.test.ts",
+      "baseExecuted": 19,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/challenges/index.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/challenges/index.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/challenges/xp.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/challenges/xp.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/dev/add-test-scores.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/dev/add-test-scores.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/leaderboard.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/leaderboard.test.ts",
+      "baseExecuted": 28,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/login-rewards/claim.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/login-rewards/claim.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/login-rewards/index.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/login-rewards/index.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/scores.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/scores.test.ts",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/scores/best.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/scores/best.test.ts",
+      "baseExecuted": 14,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/scores/history.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/scores/history.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/settings/index.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/settings/index.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/user/avatar.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/user/avatar.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/user/profile.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/user/profile.test.ts",
+      "baseExecuted": 30,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/user/update-streaks.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/user/update-streaks.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/auth-pages.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/auth-pages.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/game-board-markup.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/game-board-markup.test.ts",
+      "baseExecuted": 31,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/index-markup.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/index-markup.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/settings.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/settings.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/styles/abyssal-shell.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/styles/abyssal-shell.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/styles/global.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/styles/global.test.ts",
+      "baseExecuted": 24,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/styles/tailwind-source.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/styles/tailwind-source.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/test/playwright-config.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/test/playwright-config.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_BELOW_MINIMUM",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/test/scoped-style-proof.test.ts executed 0; minimum is 1.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/test/scoped-style-proof.test.ts",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/games/wrappers.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/games/wrappers.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/AchievementsGameFilter.test.tsx executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/AchievementsGameFilter.test.tsx",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/AppNotifications.test.tsx executed 17 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/AppNotifications.test.tsx",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/LeaderboardBoards.test.tsx executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/LeaderboardBoards.test.tsx",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/LoginRewardModal.test.tsx executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/LoginRewardModal.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/SettingsPreferences.test.tsx executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/SettingsPreferences.test.tsx",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/UserDropdown.import-fail.test.tsx executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/UserDropdown.import-fail.test.tsx",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/UserDropdown.test.tsx executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/UserDropdown.test.tsx",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/AsteroidDriftScreen.test.tsx executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/AsteroidDriftScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/BejeweledScreen.test.tsx executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/BejeweledScreen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/BubbleShooterScreen.test.tsx executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/BubbleShooterScreen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/ChromaticTideScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/ChromaticTideScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/CircuitHackerScreen.test.tsx executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/CircuitHackerScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/EvaderScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/EvaderScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/Game2048Screen.test.tsx executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/Game2048Screen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/GravityFlipScreen.test.tsx executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/GravityFlipScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/IceSlideScreen.test.tsx executed 18 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/IceSlideScreen.test.tsx",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/MemoryMatrixScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/MemoryMatrixScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/MineGridScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/MineGridScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/PathNavigatorScreen.test.tsx executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/PathNavigatorScreen.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/PatternPulseScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/PatternPulseScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/PotionSorterScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/PotionSorterScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/QuickMathScreen.test.tsx executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/QuickMathScreen.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/ReflexScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/ReflexScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/RhythmReactorScreen.test.tsx executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/RhythmReactorScreen.test.tsx",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SatelliteSyncScreen.test.tsx executed 11 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SatelliteSyncScreen.test.tsx",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SignalSwitchScreen.test.tsx executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SignalSwitchScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SnakeScreen.test.tsx executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SnakeScreen.test.tsx",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/SudokuScreen.test.tsx executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/SudokuScreen.test.tsx",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/TetrisScreen.test.tsx executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/TetrisScreen.test.tsx",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/islands/games/WordScrambleScreen.test.tsx executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/islands/games/WordScrambleScreen.test.tsx",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/components/ui/shell-tokens.test.ts executed 12 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/components/ui/shell-tokens.test.ts",
+      "baseExecuted": 12,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/layouts/AppLayout.test.ts executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/layouts/AppLayout.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/auth-client.test.ts executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/auth-client.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/auth-config.test.ts executed 19 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/auth-config.test.ts",
+      "baseExecuted": 19,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/auth.test.ts executed 21 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/auth.test.ts",
+      "baseExecuted": 21,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games-routes.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games-routes.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/2048/Game2048Renderer.test.ts executed 17 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/2048/Game2048Renderer.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/2048/controller.test.ts executed 41 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/2048/controller.test.ts",
+      "baseExecuted": 41,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/2048/initFramework.test.ts executed 46 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/2048/initFramework.test.ts",
+      "baseExecuted": 46,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/asteroid-drift/AsteroidDriftRenderer.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/asteroid-drift/AsteroidDriftRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/asteroid-drift/initFramework.test.ts executed 26 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/asteroid-drift/initFramework.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bejeweled/controller.test.ts executed 39 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bejeweled/controller.test.ts",
+      "baseExecuted": 39,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bejeweled/init.test.ts executed 26 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bejeweled/init.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bejeweled/renderer.test.ts executed 46 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bejeweled/renderer.test.ts",
+      "baseExecuted": 46,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/BubbleShooterRenderer.test.ts executed 17 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/BubbleShooterRenderer.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/controller.test.ts executed 28 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/controller.test.ts",
+      "baseExecuted": 28,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/drawing.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/drawing.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/bubble-shooter/initFramework.test.ts executed 49 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/bubble-shooter/initFramework.test.ts",
+      "baseExecuted": 49,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/chromatic-tide/ChromaticTideRenderer.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/chromatic-tide/ChromaticTideRenderer.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/chromatic-tide/initFramework.test.ts executed 18 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/chromatic-tide/initFramework.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/circuit-hacker/init.test.ts executed 15 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/circuit-hacker/init.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/circuit-hacker/renderer.test.ts executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/circuit-hacker/renderer.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/core/BaseRenderer.test.ts executed 17 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/core/BaseRenderer.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/core/notificationForwarder.test.ts executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/core/notificationForwarder.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/evader/EvaderRenderer.test.ts executed 18 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/evader/EvaderRenderer.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/evader/initFramework.test.ts executed 22 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/evader/initFramework.test.ts",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/gravity-flip/GravityFlipRenderer.test.ts executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/gravity-flip/GravityFlipRenderer.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/gravity-flip/initFramework.test.ts executed 17 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/gravity-flip/initFramework.test.ts",
+      "baseExecuted": 17,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/daily-leaderboard.test.ts executed 14 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/daily-leaderboard.test.ts",
+      "baseExecuted": 14,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/generator.validation.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/generator.validation.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/init.test.ts executed 57 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/init.test.ts",
+      "baseExecuted": 57,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/ice-slide/renderer.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/ice-slide/renderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/memory-matrix/MemoryMatrixRenderer.test.ts executed 33 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/memory-matrix/MemoryMatrixRenderer.test.ts",
+      "baseExecuted": 33,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/memory-matrix/initFramework.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/memory-matrix/initFramework.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/mine-grid/MineGridRenderer.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/mine-grid/MineGridRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/mine-grid/initFramework.test.ts executed 15 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/mine-grid/initFramework.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/path-navigator/PathNavigatorRenderer.test.ts executed 10 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/path-navigator/PathNavigatorRenderer.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/path-navigator/initFramework.test.ts executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/path-navigator/initFramework.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/pattern-pulse/PatternPulseRenderer.test.ts executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/pattern-pulse/PatternPulseRenderer.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/pattern-pulse/initFramework.test.ts executed 18 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/pattern-pulse/initFramework.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/potion-sorter/PotionSorterRenderer.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/potion-sorter/PotionSorterRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/potion-sorter/initFramework.test.ts executed 18 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/potion-sorter/initFramework.test.ts",
+      "baseExecuted": 18,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/quick-math/init.test.ts executed 20 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/quick-math/init.test.ts",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/quick-math/renderer.test.ts executed 23 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/quick-math/renderer.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/reflex/ReflexRenderer.test.ts executed 11 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/reflex/ReflexRenderer.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/reflex/initFramework.test.ts executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/reflex/initFramework.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/renderers/DOMRenderer.test.ts executed 38 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/renderers/DOMRenderer.test.ts",
+      "baseExecuted": 38,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/renderers/PixiJSRenderer.test.ts executed 43 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/renderers/PixiJSRenderer.test.ts",
+      "baseExecuted": 43,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/renderers/RendererFactory.test.ts executed 10 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/renderers/RendererFactory.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/rhythm-reactor/RhythmReactorRenderer.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/rhythm-reactor/RhythmReactorRenderer.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/rhythm-reactor/initFramework.test.ts executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/rhythm-reactor/initFramework.test.ts",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/satellite-sync/init.test.ts executed 23 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/satellite-sync/init.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/satellite-sync/renderer.test.ts executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/satellite-sync/renderer.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/signal-switch/SignalSwitchRenderer.test.ts executed 11 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/signal-switch/SignalSwitchRenderer.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/signal-switch/initFramework.test.ts executed 20 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/signal-switch/initFramework.test.ts",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/snake/SnakeRenderer.test.ts executed 26 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/snake/SnakeRenderer.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/snake/initFramework.test.ts executed 26 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/snake/initFramework.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/sudoku/initFramework.test.ts executed 20 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/sudoku/initFramework.test.ts",
+      "baseExecuted": 20,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/tetris/TetrisRenderer.test.ts executed 15 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/tetris/TetrisRenderer.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/tetris/drawing.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/tetris/drawing.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/tetris/initFramework.test.ts executed 11 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/tetris/initFramework.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/games/word-scramble/initFramework.test.ts executed 23 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/games/word-scramble/initFramework.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/keyboard.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/keyboard.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/preferences.test.ts executed 28 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/preferences.test.ts",
+      "baseExecuted": 28,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/api-utils.test.ts executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/api-utils.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.concurrent-migrator.test.ts executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.concurrent-migrator.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.index-retry.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.index-retry.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.migrations.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.migrations.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.platform-retry.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.platform-retry.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.require-platform-join.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.require-platform-join.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-context.stale-incomplete-fallback.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-context.stale-incomplete-fallback.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/game-score-schema-files.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/game-score-schema-files.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.extended.test.ts executed 77 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.extended.test.ts",
+      "baseExecuted": 77,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.extended2.test.ts executed 32 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.extended2.test.ts",
+      "baseExecuted": 32,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.identity-createdAt.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.identity-createdAt.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.integration.test.ts executed 39 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.integration.test.ts",
+      "baseExecuted": 39,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.leaderboard-identity.test.ts executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.leaderboard-identity.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.legacy-schema.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.legacy-schema.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.migrations.retry.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.migrations.retry.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.migrations.test.ts executed 26 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.migrations.test.ts",
+      "baseExecuted": 26,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.platform-migration.test.ts executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.platform-migration.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.score-context-read-failure.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.score-context-read-failure.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.strict-identity-schema.test.ts executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.strict-identity-schema.test.ts",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.strict-reads.test.ts executed 10 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.strict-reads.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/queries.test.ts executed 29 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/queries.test.ts",
+      "baseExecuted": 29,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/scoped-leaderboard.fresh-schema.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/scoped-leaderboard.fresh-schema.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/scoped-leaderboard.integration.test.ts executed 13 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/scoped-leaderboard.integration.test.ts",
+      "baseExecuted": 13,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/db/streaks.test.ts executed 1 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/db/streaks.test.ts",
+      "baseExecuted": 1,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/server/validations.test.ts executed 7 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/server/validations.test.ts",
+      "baseExecuted": 7,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/achievementService.test.ts executed 25 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/achievementService.test.ts",
+      "baseExecuted": 25,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/achievementService.thresholds.test.ts executed 10 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/achievementService.thresholds.test.ts",
+      "baseExecuted": 10,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/challengeService.test.ts executed 14 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/challengeService.test.ts",
+      "baseExecuted": 14,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/loginRewardService.test.ts executed 23 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/loginRewardService.test.ts",
+      "baseExecuted": 23,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/services/scoreService.test.ts executed 41 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/services/scoreService.test.ts",
+      "baseExecuted": 41,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/lib/utils.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/lib/utils.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/middleware.test.ts executed 19 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/middleware.test.ts",
+      "baseExecuted": 19,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/challenges/index.test.ts executed 9 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/challenges/index.test.ts",
+      "baseExecuted": 9,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/challenges/xp.test.ts executed 5 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/challenges/xp.test.ts",
+      "baseExecuted": 5,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/dev/add-test-scores.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/dev/add-test-scores.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/leaderboard.test.ts executed 28 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/leaderboard.test.ts",
+      "baseExecuted": 28,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/login-rewards/claim.test.ts executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/login-rewards/claim.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/login-rewards/index.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/login-rewards/index.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/scores.test.ts executed 22 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/scores.test.ts",
+      "baseExecuted": 22,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/scores/best.test.ts executed 14 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/scores/best.test.ts",
+      "baseExecuted": 14,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/scores/history.test.ts executed 11 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/scores/history.test.ts",
+      "baseExecuted": 11,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/settings/index.test.ts executed 15 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/settings/index.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/user/avatar.test.ts executed 15 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/user/avatar.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/user/profile.test.ts executed 30 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/user/profile.test.ts",
+      "baseExecuted": 30,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/api/user/update-streaks.test.ts executed 8 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/api/user/update-streaks.test.ts",
+      "baseExecuted": 8,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/auth-pages.test.ts executed 4 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/auth-pages.test.ts",
+      "baseExecuted": 4,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/game-board-markup.test.ts executed 31 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/game-board-markup.test.ts",
+      "baseExecuted": 31,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/index-markup.test.ts executed 15 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/index-markup.test.ts",
+      "baseExecuted": 15,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/pages/settings.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/pages/settings.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/styles/abyssal-shell.test.ts executed 6 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/styles/abyssal-shell.test.ts",
+      "baseExecuted": 6,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/styles/global.test.ts executed 24 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/styles/global.test.ts",
+      "baseExecuted": 24,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/styles/tailwind-source.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/styles/tailwind-source.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/test/playwright-config.test.ts executed 2 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/test/playwright-config.test.ts",
+      "baseExecuted": 2,
+      "headExecuted": 0
+    },
+    {
+      "code": "SUITE_DROP_EXCEEDED",
+      "severity": "error",
+      "message": "Suite @cetus/web/src/test/scoped-style-proof.test.ts executed 3 -> 0, a 100% drop.",
+      "remediation": "Review the configured test execution policy and baseline.",
+      "suite": "@cetus/web/src/test/scoped-style-proof.test.ts",
+      "baseExecuted": 3,
+      "headExecuted": 0
+    }
+  ],
+  "notices": [
+    "Changed-file comparison is unavailable because no base ref was supplied."
+  ],
+  "suites": [
+    {
+      "name": "api-client/packages/api-client/src/api-client.test.ts",
+      "executed": 48,
+      "skipped": 0
+    },
+    {
+      "name": "app-core/packages/app-core/src/createBaseGameSession.test.ts",
+      "executed": 20,
+      "skipped": 0
+    },
+    {
+      "name": "app-core/packages/app-core/src/createHandleSession.test.ts",
+      "executed": 11,
+      "skipped": 0
+    },
+    {
+      "name": "app-core/packages/app-core/src/createStableProjector.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "app-core/packages/app-core/src/forwardBaseGameResults.test.ts",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "app-core/packages/app-core/src/useGameSession.test.tsx",
+      "executed": 9,
+      "skipped": 0
+    },
+    {
+      "name": "app-core/packages/app-core/src/useRemoteData.test.tsx",
+      "executed": 23,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/2048/Game2048.test.ts",
+      "executed": 34,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/2048/utils.test.ts",
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/asteroid-drift/AsteroidDriftGame.test.ts",
+      "executed": 39,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/asteroid-drift/scoring.test.ts",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/asteroid-drift/spawning.test.ts",
+      "executed": 20,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/bejeweled/game.test.ts",
+      "executed": 24,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/bejeweled/utils.test.ts",
+      "executed": 25,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/bubble-shooter/BubbleShooterGame.test.ts",
+      "executed": 59,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/bubble-shooter/utils.test.ts",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/chromatic-tide/ChromaticTideGame.test.ts",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/chromatic-tide/board.test.ts",
+      "executed": 12,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/chromatic-tide/scoring.test.ts",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/circuit-hacker/game.test.ts",
+      "executed": 16,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/circuit-hacker/generator.test.ts",
+      "executed": 21,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/circuit-hacker/utils.test.ts",
+      "executed": 11,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/core/core.test.ts",
+      "executed": 66,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/core/definedValues.test.ts",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/core/errors.test.ts",
+      "executed": 22,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/core/runGuard.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/evader/EvaderGame.test.ts",
+      "executed": 51,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/gravity-flip/GravityFlipGame.test.ts",
+      "executed": 24,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/gravity-flip/scoring.test.ts",
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/daily.error.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/daily.test.ts",
+      "executed": 11,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/expedition.seed.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/expedition.test.ts",
+      "executed": 9,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/game.crystal-farm.test.ts",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/game.crystal-hazard-farm.test.ts",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/game.hazard.test.ts",
+      "executed": 7,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/game.test.ts",
+      "executed": 46,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/game.win.test.ts",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/generator.test.ts",
+      "executed": 23,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/objectives.test.ts",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/physics.test.ts",
+      "executed": 25,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/quality.test.ts",
+      "executed": 28,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/run.error.test.ts",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/run.test.ts",
+      "executed": 101,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/scoreSubmission.test.ts",
+      "executed": 7,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/scoring.test.ts",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/solver.test.ts",
+      "executed": 18,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/templates.test.ts",
+      "executed": 39,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/ice-slide/transforms.test.ts",
+      "executed": 43,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/memory-matrix/MemoryMatrixGame.test.ts",
+      "executed": 30,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/memory-matrix/utils.test.ts",
+      "executed": 34,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/mine-grid/MineGridGame.test.ts",
+      "executed": 16,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/mine-grid/board.test.ts",
+      "executed": 7,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/mine-grid/scoring.test.ts",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/path-navigator/PathNavigatorGame.test.ts",
+      "executed": 46,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/pattern-pulse/PatternPulseGame.test.ts",
+      "executed": 16,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/pattern-pulse/scoring.test.ts",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/potion-sorter/PotionSorterGame.test.ts",
+      "executed": 18,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/potion-sorter/levels.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/potion-sorter/puzzle.test.ts",
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/potion-sorter/scoring.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/quick-math/game.test.ts",
+      "executed": 22,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/reflex/ReflexGame.test.ts",
+      "executed": 27,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/rhythm-reactor/RhythmReactorGame.test.ts",
+      "executed": 28,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/rhythm-reactor/chart.test.ts",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/rhythm-reactor/scoring.test.ts",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/satellite-sync/game.test.ts",
+      "executed": 32,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/satellite-sync/geometry.test.ts",
+      "executed": 15,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/satellite-sync/levels.test.ts",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/satellite-sync/scoring.test.ts",
+      "executed": 6,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/direction.test.ts",
+      "executed": 14,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/geometry.test.ts",
+      "executed": 35,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/grid.test.ts",
+      "executed": 23,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/match3.test.ts",
+      "executed": 26,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/seeded-rng.test.ts",
+      "executed": 23,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/spawner.test.ts",
+      "executed": 5,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/shared/utils.test.ts",
+      "executed": 36,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/signal-switch/SignalSwitchGame.test.ts",
+      "executed": 20,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/signal-switch/scoring.test.ts",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/snake/SnakeGame.test.ts",
+      "executed": 41,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/snake/utils.test.ts",
+      "executed": 25,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/sudoku/SudokuGame.test.ts",
+      "executed": 41,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/sudoku/utils.test.ts",
+      "executed": 25,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/tetris/TetrisGame.test.ts",
+      "executed": 61,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/tetris/utils.test.ts",
+      "executed": 28,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/word-scramble/WordScrambleGame.test.ts",
+      "executed": 31,
+      "skipped": 0
+    },
+    {
+      "name": "games/packages/games/src/word-scramble/words.test.ts",
+      "executed": 27,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/achievements.test.ts",
+      "executed": 109,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/activity.test.ts",
+      "executed": 2,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/challenges.test.ts",
+      "executed": 22,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/games.test.ts",
+      "executed": 48,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/loginRewards.test.ts",
+      "executed": 29,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/organisms.test.ts",
+      "executed": 7,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/preferences.test.ts",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "shared/packages/shared/src/validations.test.ts",
+      "executed": 45,
+      "skipped": 0
+    },
+    {
+      "name": "tokens/packages/tokens/theme.test.ts",
+      "executed": 1,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/achievement-award.test.tsx",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/daily-missions-panel.test.tsx",
+      "executed": 8,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/game-controls.test.tsx",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/game-overlay.test.tsx",
+      "executed": 4,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/game-stats.test.tsx",
+      "executed": 3,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/login-reward-modal.test.tsx",
+      "executed": 9,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/organism.test.tsx",
+      "executed": 12,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/specimen-card.test.tsx",
+      "executed": 12,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/ui/components.test.tsx",
+      "executed": 21,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/ui/select.test.tsx",
+      "executed": 12,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/ui/slider.test.tsx",
+      "executed": 10,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/components/ui/toggle.test.tsx",
+      "executed": 10,
+      "skipped": 0
+    },
+    {
+      "name": "ui/packages/ui/src/lib/utils.test.tsx",
+      "executed": 2,
+      "skipped": 0
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+version: 1
+baseline: .exevra/baseline.json
+command: cp input.xml report.xml
+reports:
+  - report.xml
+policy:
+  default:
+    min_executed: 1
+    max_drop_percent: 0
+    identity: warn
+    identity_details: counts

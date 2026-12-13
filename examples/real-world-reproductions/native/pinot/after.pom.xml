@@ -1,0 +1,10 @@
+<project>
+<modelVersion>4.0.0</modelVersion><groupId>local</groupId><artifactId>probe</artifactId><version>1</version>
+<properties><maven.compiler.release>21</maven.compiler.release></properties>
+<dependencies><dependency><groupId>com.google.guava</groupId><artifactId>guava</artifactId><version>33.4.8-jre</version></dependency><dependency><groupId>org.testng</groupId><artifactId>testng</artifactId><version>7.12.0</version></dependency><dependency><groupId>org.slf4j</groupId><artifactId>slf4j-api</artifactId><version>2.0.17</version></dependency><dependency><groupId>com.google.code.findbugs</groupId><artifactId>jsr305</artifactId><version>3.0.2</version></dependency><dependency><groupId>commons-codec</groupId><artifactId>commons-codec</artifactId><version>1.18.0</version></dependency><dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-commons</artifactId><version>1.14.4</version></dependency><dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-engine</artifactId><version>1.14.4</version></dependency><dependency><groupId>org.junit.support</groupId><artifactId>testng-engine</artifactId><version>1.1.0</version></dependency><dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-launcher</artifactId><version>1.14.4</version></dependency></dependencies>
+<build><plugins><plugin>
+<artifactId>maven-surefire-plugin</artifactId><version>3.6.0</version>
+
+<configuration><includes><include>**/org/apache/pinot/spi/utils/ByteArrayTest.java</include></includes></configuration>
+</plugin></plugins></build>
+</project>

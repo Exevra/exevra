@@ -1,0 +1,114 @@
+{
+  "org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest": [
+    4,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest": [
+    4,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.components.registry.ActivitiStateHandlerRegistrationTest": [
+    2,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.components.scope.ProcessScopeTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.components.scope.ScopingTest": [
+    2,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.configuration.SpringProcessEngineInitializationTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.container.ManagedProcessEngineFactoryBeanTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.dmn.DmnJuelTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.junit4.SpringJunit4Test": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.plugin.SpringProcessEnginePluginTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskGraalJsTest": [
+    2,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest": [
+    4,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest": [
+    4,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest": [
+    8,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.transaction.inner.rollback.SpringInnerTransactionRollbackTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.spring.test.transaction.modification.ProcessInstanceModificationInTransactionTest": [
+    1,
+    0
+  ],
+  "org.cibseven.bpm.engine.test.archunit.ArchRulesTest": [
+    1,
+    0
+  ],
+  "org.cibseven.spin.plugin.impl.SpinProcessEnginePluginConfigurationTest": [
+    1,
+    0
+  ],
+  "org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest": [
+    11,
+    0
+  ],
+  "org.cibseven.spin.plugin.script.SpinJRubyScriptTaskTest": [
+    1,
+    1
+  ],
+  "org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest": [
+    8,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.FallbackSerializationTest": [
+    1,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest": [
+    3,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest": [
+    3,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.JavaSerializationTest": [
+    5,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.JsonSerializationTest": [
+    20,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.JsonSerializationWithValidationOnMultipleEnginesTest": [
+    2,
+    0
+  ],
+  "org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest": [
+    20,
+    0
+  ]
+}

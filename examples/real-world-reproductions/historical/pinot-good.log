@@ -1,0 +1,59 @@
+2026-09-23T17:45:08.6985714Z [lane-a] [INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+2026-09-23T17:45:08.7126783Z [lane-a] [INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+2026-09-23T17:45:08.7284664Z [lane-a] [INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+2026-09-23T17:45:09.2945078Z [lane-b] [INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+2026-09-23T17:45:09.3055530Z [lane-b] [INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+2026-09-23T17:45:09.3285141Z [lane-b] [INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+2026-09-23T17:45:32.0184182Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.86 s -- in org.apache.pinot.integration.tests.WindowResourceAccountingTest
+2026-09-23T17:46:17.6779835Z [lane-b] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.67 s -- in org.apache.pinot.integration.tests.SimpleMinionClusterIntegrationTest
+2026-09-23T17:46:40.0491064Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 21.35 s -- in org.apache.pinot.integration.tests.StarTreeFunctionParametersIntegrationTest
+2026-09-23T17:47:04.0808394Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 23.05 s -- in org.apache.pinot.integration.tests.SegmentWriterUploaderIntegrationTest
+2026-09-23T17:47:41.7052502Z [lane-b] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 36.74 s -- in org.apache.pinot.integration.tests.SegmentGenerationMinionClusterIntegrationTest
+2026-09-23T17:48:13.4295875Z [lane-b] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 30.71 s -- in org.apache.pinot.integration.tests.StaleSegmentCheckIntegrationTest
+2026-09-23T17:48:30.0824433Z [lane-a] [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 199.0 s -- in org.apache.pinot.integration.tests.PurgeMinionClusterIntegrationTest
+2026-09-23T17:51:46.5728717Z [lane-a] [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 195.6 s -- in org.apache.pinot.integration.tests.QueryWorkloadIntegrationTest
+2026-09-23T17:51:58.0557572Z [lane-b] [INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 223.7 s -- in org.apache.pinot.integration.tests.TlsIntegrationTest
+2026-09-23T17:52:11.0266767Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.14 s -- in org.apache.pinot.integration.tests.SegmentCompletionIntegrationTest
+2026-09-23T17:53:47.8668856Z [lane-b] [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 96.04 s -- in org.apache.pinot.integration.tests.SparkSegmentMetadataPushIntegrationTest
+2026-09-23T17:54:38.6207353Z [lane-b] [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.51 s -- in org.apache.pinot.integration.tests.UpsertTableIntegrationTest
+2026-09-23T17:54:39.3135976Z [lane-a] [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 171.8 s -- in org.apache.pinot.integration.tests.RowLevelSecurityIntegrationTest
+2026-09-23T17:55:30.2909466Z [lane-b] [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.72 s -- in org.apache.pinot.integration.tests.StreamStatsReportingIntegrationTest
+2026-09-23T17:56:55.6073266Z [lane-a] [INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 135.2 s -- in org.apache.pinot.integration.tests.QueryKillingIntegrationTest
+2026-09-23T17:58:00.3399390Z [lane-a] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 63.60 s -- in org.apache.pinot.integration.tests.PauselessDedupRealtimeIngestionSegmentCommitFailureTest
+2026-09-23T17:58:55.1296827Z [lane-b] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 203.5 s -- in org.apache.pinot.integration.tests.TableRebalancePauselessIntegrationTest
+2026-09-23T17:59:48.6528351Z [lane-b] [INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 52.60 s -- in org.apache.pinot.integration.tests.TimeSeriesIntegrationTest
+2026-09-23T18:00:24.0068675Z [lane-b] [INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 34.20 s -- in org.apache.pinot.integration.tests.Set2QueryProfileIntegrationTest
+2026-09-23T18:00:54.7872004Z [lane-b] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 29.19 s -- in org.apache.pinot.integration.tests.UpsertCompactMergeTaskIntegrationTest
+2026-09-23T18:00:56.2892708Z [lane-a] [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 174.9 s -- in org.apache.pinot.integration.tests.PauselessRealtimeIngestionIntegrationTest
+2026-09-23T18:01:46.5191030Z [lane-b] [INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.91 s -- in org.apache.pinot.integration.tests.tpch.TPCHQueryIntegrationTest
+2026-09-23T18:01:48.3688228Z [lane-b] [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.849 s -- in org.apache.pinot.integration.tests.tpch.TPCHGeneratedQueryIntegrationTest
+2026-09-23T18:02:10.9933551Z [lane-a] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 73.68 s -- in org.apache.pinot.integration.tests.PartialUpsertTableRebalanceIntegrationTest
+2026-09-23T18:02:59.8605596Z [lane-b] [INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 70.94 s -- in org.apache.pinot.integration.tests.SegmentPartitionLLCRealtimeClusterIntegrationTest
+2026-09-23T18:03:28.0821111Z [lane-a] [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 76.24 s -- in org.apache.pinot.integration.tests.OfflineGRPCServerIntegrationTest
+2026-09-23T18:03:54.6550862Z [lane-a] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.54 s -- in org.apache.pinot.integration.tests.PauselessRealtimeIngestionWithDedupIntegrationTest
+2026-09-23T18:04:14.5297863Z [lane-a] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 18.75 s -- in org.apache.pinot.integration.tests.PageCacheWarmupIntegrationTest
+2026-09-23T18:05:05.1258572Z [lane-a] [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 49.64 s -- in org.apache.pinot.integration.tests.QueryQuotaClusterIntegrationTest
+2026-09-23T18:05:35.3891084Z [lane-b] [INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 154.6 s -- in org.apache.pinot.integration.tests.TableRebalanceIntegrationTest
+2026-09-23T18:06:16.2744630Z [lane-b] [INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 40.02 s -- in org.apache.pinot.integration.tests.SegmentUploadIntegrationTest
+2026-09-23T18:07:27.5676747Z [lane-b] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 70.33 s -- in org.apache.pinot.integration.tests.SegmentGenerationMinionRealtimeIngestionTest
+2026-09-23T18:08:53.3881698Z [lane-a] [WARNING] Tests run: 14, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 227.4 s -- in org.apache.pinot.integration.tests.PeerDownloadLLCRealtimeClusterIntegrationTest
+2026-09-23T18:09:56.6917150Z [lane-a] [INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.25 s -- in org.apache.pinot.integration.tests.OfflineTimestampIndexIntegrationTest
+2026-09-23T18:09:57.6866196Z [lane-b] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 149.1 s -- in org.apache.pinot.integration.tests.UrlAuthRealtimeIntegrationTest
+2026-09-23T18:11:00.1667549Z [lane-a] [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 62.54 s -- in org.apache.pinot.integration.tests.OfflineGRPCServerMultiStageIntegrationTest
+2026-09-23T18:11:42.0785463Z [lane-b] [INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 103.3 s -- in org.apache.pinot.integration.tests.ServerStarterIntegrationTest
+2026-09-23T18:12:33.3567886Z [lane-b] [INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 50.20 s -- in org.apache.pinot.integration.tests.TimeSeriesAuthIntegrationTest
+2026-09-23T18:12:44.4734771Z [lane-a] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 103.3 s -- in org.apache.pinot.integration.tests.PauselessRealtimeIngestionSegmentCommitFailureTest
+2026-09-23T18:13:40.4157892Z [lane-a] [INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 54.86 s -- in org.apache.pinot.integration.tests.OfflineSecureGRPCServerIntegrationTest
+2026-09-23T18:15:42.8441163Z [lane-a] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 121.3 s -- in org.apache.pinot.integration.tests.RetentionManagerIntegrationTest
+2026-09-23T18:16:41.8020479Z [lane-b] [INFO] Tests run: 136, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 247.3 s -- in org.apache.pinot.integration.tests.OfflineClusterIntegrationTest
+2026-09-23T18:18:29.0777007Z [lane-a] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 165.3 s -- in org.apache.pinot.integration.tests.RealtimeToOfflineSegmentsMinionClusterIntegrationTest
+2026-09-23T18:18:29.4624903Z [lane-a] [INFO] Tests run: 114, Failures: 0, Errors: 0, Skipped: 1
+2026-09-23T18:18:29.9784968Z [lane-a] [INFO] BUILD SUCCESS
+2026-09-23T18:19:26.8307180Z [lane-b] [INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 163.9 s -- in org.apache.pinot.integration.tests.RealtimeConsumptionRateLimiterClusterIntegrationTest
+2026-09-23T18:20:07.9963088Z [lane-b] [INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 40.31 s -- in org.apache.pinot.integration.tests.TableAccessControlIntegrationTest
+2026-09-23T18:20:57.5930743Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 48.79 s -- in org.apache.pinot.integration.tests.UpsertTableSegmentPreloadIntegrationTest
+2026-09-23T18:21:15.2231151Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.82 s -- in org.apache.pinot.integration.tests.UpsertTableSegmentUploadIntegrationTest
+2026-09-23T18:21:24.6995802Z [lane-b] [INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.690 s -- in org.apache.pinot.server.realtime.ControllerLeaderLocatorIntegrationTest
+2026-09-23T18:21:25.9676317Z [lane-b] [INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.489 s -- in org.apache.pinot.server.realtime.ControllerLeaderLocatorIntegrationTest$FakeControllerLeaderLocator
+2026-09-23T18:21:25.9843794Z [lane-b] [INFO] Tests run: 317, Failures: 0, Errors: 0, Skipped: 0
+2026-09-23T18:21:26.3394284Z [lane-b] [INFO] BUILD SUCCESS

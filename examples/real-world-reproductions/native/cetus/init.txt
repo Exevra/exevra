@@ -1,0 +1,3 @@
+Created config: .exevra.yml
+Created baseline: .exevra/baseline.json
+Next: exevra check --config .exevra.yml

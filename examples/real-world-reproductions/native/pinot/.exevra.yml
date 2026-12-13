@@ -1,0 +1,15 @@
+version: 1
+baseline: .exevra/baseline.json
+command: mvn verify
+reports:
+  - target/surefire-reports/TEST-*.xml
+  - target/failsafe-reports/TEST-*.xml
+maven:
+  modules: auto
+  filter_policy: warn
+policy:
+  default:
+    min_executed: 1
+    max_drop_percent: 0
+    identity: warn
+    identity_details: counts

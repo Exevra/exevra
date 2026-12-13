@@ -1,0 +1,4 @@
+[INFO] Using configured provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.227 s -- in org.apache.pinot.spi.utils.ByteArrayTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

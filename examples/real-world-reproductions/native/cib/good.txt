@@ -1,0 +1,58 @@
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.598 s - in org.cibseven.bpm.engine.test.archunit.ArchRulesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.81 s - in org.cibseven.bpm.engine.test.archunit.ArchRulesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.788 s - in org.cibseven.bpm.engine.spring.test.transaction.modification.ProcessInstanceModificationInTransactionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s - in org.cibseven.bpm.engine.spring.test.transaction.inner.rollback.SpringInnerTransactionRollbackTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.557 s - in org.cibseven.bpm.engine.spring.test.transaction.SpringTransactionIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.338 s - in org.cibseven.bpm.engine.spring.test.transaction.SpringTransactionIntegrationDeploymentFailTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.331 s - in org.cibseven.bpm.engine.spring.test.transaction.SpringTransactionIntegrationDeleteDeploymentFailTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.963 s - in org.cibseven.bpm.engine.spring.test.taskassignment.CustomTaskAssignmentTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.331 s - in org.cibseven.bpm.engine.spring.test.taskListener.TaskListenerSpringTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.615 s - in org.cibseven.bpm.engine.spring.test.servicetask.ServiceTaskSpringDelegationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.324 s - in org.cibseven.bpm.engine.spring.test.servicetask.BoundaryErrorEventSpringTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.701 s - in org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.389 s - in org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskNoBeansTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.407 s - in org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskLimitedBeansTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s - in org.cibseven.bpm.engine.spring.test.scripttask.ScriptTaskGraalJsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s - in org.cibseven.bpm.engine.spring.test.plugin.SpringProcessEnginePluginTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.343 s - in org.cibseven.bpm.engine.spring.test.junit4.SpringJunit4Test
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.345 s - in org.cibseven.bpm.engine.spring.test.expression.callactivity.CallActivityBasedOnSpringBeansExpressionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.35 s - in org.cibseven.bpm.engine.spring.test.expression.SpringLimitedExpressionsTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.442 s - in org.cibseven.bpm.engine.spring.test.dmn.DmnJuelTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.378 s - in org.cibseven.bpm.engine.spring.test.container.ManagedProcessEngineFactoryBeanTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.669 s - in org.cibseven.bpm.engine.spring.test.configuration.SpringProcessEngineInitializationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.045 s - in org.cibseven.bpm.engine.spring.test.configuration.JavaBasedProcessEngineConfigTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.49 s - in org.cibseven.bpm.engine.spring.test.components.scope.ScopingTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in org.cibseven.bpm.engine.spring.test.components.scope.ProcessScopeTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s - in org.cibseven.bpm.engine.spring.test.components.registry.ActivitiStateHandlerRegistrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.802 s - in org.cibseven.bpm.engine.spring.test.components.jobexecutor.SpringJobExecutorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.377 s - in org.cibseven.bpm.engine.spring.test.components.ProcessStartingBeanPostProcessorTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.284 s - in org.cibseven.bpm.engine.spring.test.autodeployment.SpringAutoDeployTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.977 s - in org.cibseven.bpm.engine.spring.test.application.SpringProcessApplicationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.325 s - in org.cibseven.bpm.engine.spring.test.SpringProcessEngineTestCaseTest
+[INFO] Tests run: 75, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.768 s - in org.cibseven.spin.plugin.variables.XmlValueTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.396 s - in org.cibseven.spin.plugin.variables.XmlSerializationTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.175 s - in org.cibseven.spin.plugin.variables.JsonValueTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.383 s - in org.cibseven.spin.plugin.variables.JsonSerializationWithValidationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.987 s - in org.cibseven.spin.plugin.variables.JsonSerializationWithValidationOnMultipleEnginesTest
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.229 s - in org.cibseven.spin.plugin.variables.JsonSerializationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s - in org.cibseven.spin.plugin.variables.JavaSerializationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.031 s - in org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationWithValidationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s - in org.cibseven.spin.plugin.variables.HistoricVariableJsonSerializationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s - in org.cibseven.spin.plugin.variables.HistoricDecisionInstanceSerializationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s - in org.cibseven.spin.plugin.variables.FallbackSerializationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.536 s - in org.cibseven.spin.plugin.variables.DmnBusinessRuleTaskResultMappingTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.547 s - in org.cibseven.spin.plugin.script.SpinScriptTaskSupportWithAutoStoreScriptVariablesTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.409 s - in org.cibseven.spin.plugin.script.SpinScriptTaskSupportTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s - in org.cibseven.spin.plugin.script.SpinJRubyScriptTaskTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s - in org.cibseven.spin.plugin.impl.feel.integration.SpinValueMapperTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.362 s - in org.cibseven.spin.plugin.impl.SpinProcessEnginePluginTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.719 s - in org.cibseven.spin.plugin.impl.SpinProcessEnginePluginConfigurationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.04 s - in org.cibseven.spin.plugin.el.SpinFunctionsTest
+[WARNING] Tests run: 134, Failures: 0, Errors: 0, Skipped: 1
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.962 s - in org.cibseven.connect.plugin.ConnectProcessEnginePluginTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.825 s - in org.cibseven.bpm.example.invoice.InvoiceTestCase
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

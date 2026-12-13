@@ -1,0 +1,3 @@
+ Test Files  258 passed (258)
+      Tests  4198 passed (4198)
+JUNIT report written to WORKDIR/cetus-1b68ba7b48b234deb635c0e181ce40bd365d45c6/results.xml
