@@ -123,7 +123,7 @@ jobs:
         with:
           name: exevra-unit-beta
           path: artifacts/shards/unit-beta/target/surefire-reports
-      - run: npx --yes --package @exevra-dev/cli@0.7.0 exevra aggregate --config .exevra.yml --format github-actions
+      - run: npx --yes --package @exevra-dev/cli@0.7.1 exevra aggregate --config .exevra.yml --format github-actions
 ```
 
 GitHub skips the collector if a required test job fails because `collect` depends on `tests`. The failed test job still fails the workflow. The example uploads reports only for successful jobs, so Exevra does not diagnose missing artifacts in this failure path. To collect results after failures, arrange conditional uploads and downloads explicitly and preserve test-job failures.

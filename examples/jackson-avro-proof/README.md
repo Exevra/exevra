@@ -1,17 +1,17 @@
 # Jackson Avro: find a missing parameter combination
 
-This experiment runs a real Jackson Avro test through Exevra 0.7.0. It records eight passing combinations, deliberately removes one, and checks that Maven still succeeds while Exevra identifies the missing combination. It then restores the test and checks that Exevra passes again.
+This experiment runs a real Jackson Avro test through Exevra. It records eight passing combinations, deliberately removes one, and checks that Maven still succeeds while Exevra identifies the missing combination. It then restores the test and checks that Exevra passes again.
 
 The experiment uses Jackson's [`AvroIgnoreTest`](https://github.com/FasterXML/jackson-dataformats-binary/blob/153a4334c5092d692ac6f9af2ab7b3e043833ef4/avro/src/test/java/com/fasterxml/jackson/dataformat/avro/interop/annotations/AvroIgnoreTest.java) at revision [`153a4334`](https://github.com/FasterXML/jackson-dataformats-binary/commit/153a4334c5092d692ac6f9af2ab7b3e043833ef4), which contains the [JUnit 5 interop fix](https://github.com/FasterXML/jackson-dataformats-binary/pull/811). The removed combination is a deliberate modification for this proof; it is **not** a reproduction of that historical discovery failure.
 
 ## Run it
 
-You need Git, Bash, Python 3, Java 21, Maven and [Exevra 0.7.0](https://github.com/Exevra/exevra/releases/tag/v0.7.0) or later on your `PATH`. The source experiments were tested with Maven 3.9.8 and Java 21. Maven and Git need network access to download Jackson and its dependencies. A first run may take several minutes.
+You need Git, Bash, Python 3, Java 21, Maven and [Exevra 0.7.1](https://github.com/Exevra/exevra/releases/tag/v0.7.1) or later on your `PATH`. The source experiments were tested with Maven 3.9.8 and Java 21. Maven and Git need network access to download Jackson and its dependencies. A first run may take several minutes.
 
-This proof is currently on the `feat/jackson-avro-proof` branch. Clone that branch and run the script from its repository root:
+Clone Exevra and run the script from its repository root:
 
 ```sh
-git clone --branch feat/jackson-avro-proof https://github.com/Exevra/exevra.git exevra-jackson-proof
+git clone https://github.com/Exevra/exevra.git exevra-jackson-proof
 cd exevra-jackson-proof
 bash examples/jackson-avro-proof/reproduce.sh
 ```
@@ -29,15 +29,17 @@ Expected result, shortened to show the relevant information:
 ```text
 Healthy: 8 executed, 0 skipped; Exevra passed.
 Changed: Maven ran 7 combinations and passed; Exevra blocked:
-[TEST_IDENTITIES_CHANGED] ... missing: ... Apache to Jackson with Apache schema ... testFieldIgnored() ...
+[TEST_IDENTITIES_CHANGED] com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest
+  Missing (1):
+    - ["Apache to Jackson with Apache schema", "testFieldIgnored()"]
 Restored: Exevra passed.
 ```
 
-Exevra 0.7.0 prints the class name and a JSON-escaped identity. In the changed run, `SUITE_DROP_EXCEEDED` is also reported. Check `healthy.log`, `missing.log`, and `restored.log` in the printed temporary directory for the full Maven and Exevra output.
+In the changed run, `SUITE_DROP_EXCEEDED` is also reported. Check `healthy.log`, `missing.log`, and `restored.log` in the printed temporary directory for the full Maven and Exevra output.
 
-### Try the readable output on this branch
+### Test a development build
 
-The branch also contains a presentation improvement that is not included in the published 0.7.0 release. To try it, install Node.js 22 or later, then build the local CLI and pass its wrapper to the proof script:
+To test an unreleased change instead of an installed executable, install Node.js 22 or later, then build the local CLI and pass its wrapper to the proof script:
 
 ```sh
 npm ci
@@ -46,15 +48,7 @@ EXEVRA_BIN="$(pwd)/examples/jackson-avro-proof/development-exevra.sh" \
   bash examples/jackson-avro-proof/reproduce.sh
 ```
 
-The changed run groups the missing identity under the suite without exposing the internal separator or double-escaping the hierarchy:
-
-```text
-[TEST_IDENTITIES_CHANGED] com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest
-  Missing (1):
-    - ["Apache to Jackson with Apache schema", "testFieldIgnored()"]
-```
-
-The formatting improvement does not change baseline identities, comparison rules, or the default privacy policy. Node.js is only needed to run this branch's development build; the released standalone executable does not require it.
+Node.js is only needed for the development build; the released standalone executable does not require it.
 
 ### Run the full Avro module
 

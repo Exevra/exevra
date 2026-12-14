@@ -20,7 +20,7 @@ Initialization runs `mvn verify` and records what it sees. Review the command, r
 [Install a pinned standalone release](../../getting-started/#standalone-executable) on each agent that can run the job. Put the executable on the agent's `PATH`, or use its absolute path in the pipeline. For example, after downloading and reviewing the installer:
 
 ```sh
-EXEVRA_VERSION=0.7.0 sh install-exevra.sh
+EXEVRA_VERSION=0.7.1 sh install-exevra.sh
 ```
 
 The installer defaults to `~/.local/bin` for the user that runs it. A Jenkins service account may have a different home directory and PATH from an interactive user. Install it for the account that runs the job, and make sure the executable is available on every eligible agent. Keep the version pinned and update it deliberately.

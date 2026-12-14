@@ -31,7 +31,7 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - uses: Exevra/exevra@v0.7.0
+      - uses: Exevra/exevra@v0.7.1
         with:
           config: .exevra.yml
           mode: enforce
@@ -48,7 +48,7 @@ For a project whose configured command uses npm, install its locked dependencies
   with:
     node-version: 22
 - run: npm ci
-- uses: Exevra/exevra@v0.7.0
+- uses: Exevra/exevra@v0.7.1
   with:
     config: .exevra.yml
     mode: enforce
@@ -56,7 +56,7 @@ For a project whose configured command uses npm, install its locked dependencies
 
 Include a checkout step before these steps. Install any other tools required by your configured command.
 
-Use a versioned release such as `Exevra/exevra@v0.7.0`. Use `uses: ./` only when testing a checked-out copy of Exevra itself.
+Use a versioned release such as `Exevra/exevra@v0.7.1`. Use `uses: ./` only when testing a checked-out copy of Exevra itself.
 
 In `enforce` mode, error findings fail the Action. Warning findings produce annotations without failing it. `advisory` keeps all findings nonblocking. The Action adds a report to the GitHub job summary with execution totals, findings, and suite counts compared with the baseline. Suite names appear in the report; individual test names remain private unless `identity_details: names` is enabled. The report uses the public Exevra logo and does not require a write token or call the GitHub API.
 

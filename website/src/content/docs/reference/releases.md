@@ -3,6 +3,12 @@ title: Releases
 description: Track the implemented behavior in Exevra v0 releases.
 ---
 
+## v0.7.1
+
+Makes missing and added test identities easier to read in CLI text output and GitHub Action job summaries. Parameterized test hierarchies are displayed without internal separators or extra JSON escaping. Readable names still require `identity_details: names`.
+
+Existing configurations and baselines remain compatible; identity comparisons, JSON output, and exit codes are unchanged. Scripts that parse human-readable CLI output may need updating. Includes a [reproducible Jackson Avro experiment](https://github.com/Exevra/exevra/tree/main/examples/jackson-avro-proof) demonstrating a missing parameter combination.
+
 ## v0.7.0
 
 Adds standalone Linux and macOS executables for x64 and ARM64 with SHA-256 checksums. The CLI bundles its runtime so Java and Python projects can run Exevra without installing Node.js.
