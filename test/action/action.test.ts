@@ -299,11 +299,11 @@ test("escapes explicitly opted-in identity names in the Action summary", async (
   });
   assert.match(
     log.summaries[0] ?? "",
-    /&quot;unit\\u001fremoved&lt;name&gt;&quot;/,
+    /&quot;removed&lt;name&gt;&quot;/,
   );
   assert.match(
     log.summaries[0] ?? "",
-    /&quot;unit\\u001fadded&lt;name&gt;&quot;/,
+    /&quot;added&lt;name&gt;&quot;/,
   );
 });
 
@@ -375,11 +375,11 @@ test("renders opted-in identity names only in the escaped Action summary", async
   assert.doesNotMatch(logs, /removed<name>|added<name>|\\u001f/);
   assert.match(
     log.summaries[0] ?? "",
-    /&quot;unit\\u001fremoved&lt;name&gt;&quot;/,
+    /&quot;removed&lt;name&gt;&quot;/,
   );
   assert.match(
     log.summaries[0] ?? "",
-    /&quot;unit\\u001fadded&lt;name&gt;&quot;/,
+    /&quot;added&lt;name&gt;&quot;/,
   );
 
   const { toolkit: countCore, log: countLog } = toolkit();

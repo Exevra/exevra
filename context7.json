@@ -1,4 +1,18 @@
 {
+  "$schema": "https://context7.com/schema/context7.json",
   "url": "https://context7.com/exevra/exevra",
-  "public_key": "pk_BBh2bmrpukTtpNRgmDDDu"
+  "public_key": "pk_BBh2bmrpukTtpNRgmDDDu",
+  "projectTitle": "Exevra",
+  "description": "A test execution integrity tool that compares fresh test reports with a reviewed baseline to detect unexpected changes in CI.",
+  "folders": [
+    "website/src/content/docs",
+    "examples/jackson-avro-proof",
+    "examples/pytest-async",
+    "examples/real-world-reproductions"
+  ],
+  "rules": [
+    "Review the initial baseline to confirm it represents the tests expected to run.",
+    "Exevra cannot detect tests that were already missing when the baseline was recorded.",
+    "Readable test identities require opting in with identity_details: names and reviewing the privacy implications."
+  ]
 }

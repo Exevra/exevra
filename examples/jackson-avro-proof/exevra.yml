@@ -1,0 +1,13 @@
+version: 1
+baseline: exevra-baseline.json
+command: >-
+  mvn -B -ntp -pl avro -am test
+  -Dtest=AvroIgnoreTest -Dsurefire.failIfNoSpecifiedTests=false
+reports:
+  - avro/target/open-test-report/open-test-report.xml
+policy:
+  default:
+    min_executed: 1
+    max_drop_percent: 0
+    identity: enforce
+    identity_details: names

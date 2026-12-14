@@ -1477,7 +1477,7 @@ test("compiled CLI catches swapped skips with identical names and counts", async
   const result = await run(root, "check");
   assert.equal(result.code, 1, result.stdout);
   assert.match(result.stdout, /TESTS_NEWLY_SKIPPED/);
-  assert.match(result.stdout, /"Auth\\u001flogin"/);
+  assert.match(result.stdout, /"Auth" :: "login"/);
   assert.doesNotMatch(result.stdout, /logout|TEST_IDENTITIES_CHANGED/);
   const json = await run(root, "diff", "--format", "json");
   assert.equal(json.code, 1);
@@ -1511,8 +1511,8 @@ test("compiled CLI renders opted-in identity names only in text format", async (
 
   const text = await run(root, "check", "--config", namesConfig);
   assert.equal(text.code, 0);
-  assert.match(text.stdout, /"unit\\u001ftest-10"/);
-  assert.match(text.stdout, /"unit\\u001frenamed-test"/);
+  assert.match(text.stdout, /"test-10"/);
+  assert.match(text.stdout, /"renamed-test"/);
 
   const json = await run(
     root,

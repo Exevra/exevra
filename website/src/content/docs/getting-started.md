@@ -28,7 +28,7 @@ less install-exevra.sh
 sh install-exevra.sh
 ~~~
 
-To install a specific release, use `EXEVRA_VERSION=0.7.0 sh install-exevra.sh`. Set `EXEVRA_INSTALL_DIR` to choose a different executable directory. The selected release must contain the standalone archives.
+To install a specific release, use `EXEVRA_VERSION=0.7.1 sh install-exevra.sh`. Set `EXEVRA_INSTALL_DIR` to choose a different executable directory. The selected release must contain the standalone archives.
 
 <details>
 <summary>Install manually from a release archive</summary>

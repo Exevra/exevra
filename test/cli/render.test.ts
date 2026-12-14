@@ -296,12 +296,12 @@ test("identity names render as bounded, sorted, JSON-escaped text details only",
   const text = renderText(input, { identityDiffs });
 
   assert.match(text, /22 missing, 22 added/);
-  assert.match(text, /"missing-00\\u001f"/);
-  assert.match(text, /"missing-19\\u001f"/);
-  assert.match(text, /missing.*and 2 more/s);
+  assert.match(text, /"missing-00" :: ""/);
+  assert.match(text, /"missing-19" :: ""/);
+  assert.match(text, /Missing.*and 2 more/s);
   assert.match(text, /"added-00\\u0007"/);
   assert.match(text, /"added-19\\u0007"/);
-  assert.match(text, /added.*and 2 more/s);
+  assert.match(text, /Added.*and 2 more/s);
   assert.doesNotMatch(text, /missing-20|missing-21|added-20|added-21/);
 
   const json = renderJson(input);
@@ -311,6 +311,24 @@ test("identity names render as bounded, sorted, JSON-escaped text details only",
   const githubActions = renderGitHubActions(input);
   assert.match(githubActions, /22 missing, 22 added/);
   assert.doesNotMatch(githubActions, /missing-|added-|\\u001f|\\u0007/);
+});
+
+test("identity details show hierarchical names without allowing log injection", () => {
+  const suite = "example.AvroTest";
+  const hierarchy = `${suite}\u001f${JSON.stringify(["Apache to Jackson", "testFieldIgnored()"] )}`;
+  const hostile = `other\u001f${JSON.stringify(["bad\n::warning::injected", "<script>"])}`;
+  const text = renderText({ findings: [] }, { identityDiffs: [{ suite, missingTestIds: [hierarchy, hostile], addedTestIds: [] }] });
+  assert.match(text, /Missing \(2\):/);
+  assert.match(text, /\["Apache to Jackson", "testFieldIgnored\(\)"\]/);
+  assert.match(text, /"other" ::/);
+  assert.match(text, /bad\\n::warning::injected/);
+  assert.doesNotMatch(text, /\n::warning::/);
+  assert.doesNotMatch(text, /\u001f/);
+  const summary = renderGitHubSummary({ findings: [] }, { identityDiffs: [{ suite, missingTestIds: [hierarchy, hostile], addedTestIds: [] }] });
+  assert.match(summary, /Apache to Jackson/);
+  assert.match(summary, /&lt;script&gt;/);
+  assert.doesNotMatch(summary, /<script>/i);
+  assert.doesNotMatch(summary, /\\u001f/);
 });
 
 test("renderers order output deterministically and escape workflow commands", () => {
@@ -510,6 +528,7 @@ test("Action summaries escape and limit opted-in newly skipped names", () => {
   }] });
   assert.match(summary, /21 newly skipped/);
   assert.match(summary, /Newly skipped: &quot;&lt;login&gt;&quot;/);
+  assert.match(summary, /and 1 more/);
   assert.doesNotMatch(summary, /<login>|zzz|Missing:|Added:/);
 });
 

@@ -18,7 +18,7 @@ npm install --save-dev @exevra-dev/cli@latest
 If a workflow uses the GitHub Action, update its versioned reference:
 
 ```yaml
-- uses: Exevra/exevra@v0.7.0
+- uses: Exevra/exevra@v0.7.1
 ```
 
 Keep `uses: ./` only for testing a checked-out copy of Exevra.
