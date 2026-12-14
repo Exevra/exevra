@@ -8,9 +8,11 @@ The experiment uses Jackson's [`AvroIgnoreTest`](https://github.com/FasterXML/ja
 
 You need Git, Bash, Python 3, Java 21, Maven and [Exevra 0.7.0](https://github.com/Exevra/exevra/releases/tag/v0.7.0) or later on your `PATH`. The source experiments were tested with Maven 3.9.8 and Java 21. Maven and Git need network access to download Jackson and its dependencies. A first run may take several minutes.
 
-From the Exevra repository root:
+This proof is currently on the `feat/jackson-avro-proof` branch. Clone that branch and run the script from its repository root:
 
 ```sh
+git clone --branch feat/jackson-avro-proof https://github.com/Exevra/exevra.git exevra-jackson-proof
+cd exevra-jackson-proof
 bash examples/jackson-avro-proof/reproduce.sh
 ```
 
