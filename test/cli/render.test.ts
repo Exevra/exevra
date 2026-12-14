@@ -327,7 +327,7 @@ test("identity details show hierarchical names without allowing log injection", 
   const summary = renderGitHubSummary({ findings: [] }, { identityDiffs: [{ suite, missingTestIds: [hierarchy, hostile], addedTestIds: [] }] });
   assert.match(summary, /Apache to Jackson/);
   assert.match(summary, /&lt;script&gt;/);
-  assert.doesNotMatch(summary, /<script>/);
+  assert.doesNotMatch(summary, /<script>/i);
   assert.doesNotMatch(summary, /\\u001f/);
 });
 
