@@ -56,7 +56,7 @@ done
 if [[ $scope == class ]]; then
   grep -Fq 'testFieldIgnored()' "$work/missing.log"
   printf 'Changed: Maven ran 7 combinations and passed; Exevra blocked:\n'
-  grep -F 'TEST_IDENTITIES_CHANGED' "$work/missing.log" | tail -n 1
+  grep -F 'Apache to Jackson with Apache schema' "$work/missing.log" | tail -n 1
 else
   printf 'Changed: Maven ran 1,335 tests (43 skipped) and passed; Exevra blocked.\n'
   printf 'Suite drops: %s; identity findings: %s\n' \

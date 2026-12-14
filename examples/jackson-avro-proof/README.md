@@ -33,7 +33,28 @@ Changed: Maven ran 7 combinations and passed; Exevra blocked:
 Restored: Exevra passed.
 ```
 
-The actual output includes the class name and JSON-escaped identity. In the changed run, `SUITE_DROP_EXCEEDED` is also reported. Check `healthy.log`, `missing.log`, and `restored.log` in the printed temporary directory for the full Maven and Exevra output.
+Exevra 0.7.0 prints the class name and a JSON-escaped identity. In the changed run, `SUITE_DROP_EXCEEDED` is also reported. Check `healthy.log`, `missing.log`, and `restored.log` in the printed temporary directory for the full Maven and Exevra output.
+
+### Try the readable output on this branch
+
+The branch also contains a presentation improvement that is not included in the published 0.7.0 release. To try it, install Node.js 22 or later, then build the local CLI and pass its wrapper to the proof script:
+
+```sh
+npm ci
+npm run build
+EXEVRA_BIN="$(pwd)/examples/jackson-avro-proof/development-exevra.sh" \
+  bash examples/jackson-avro-proof/reproduce.sh
+```
+
+The changed run groups the missing identity under the suite without exposing the internal separator or double-escaping the hierarchy:
+
+```text
+[TEST_IDENTITIES_CHANGED] com.fasterxml.jackson.dataformat.avro.interop.annotations.AvroIgnoreTest
+  Missing (1):
+    - ["Apache to Jackson with Apache schema", "testFieldIgnored()"]
+```
+
+The formatting improvement does not change baseline identities, comparison rules, or the default privacy policy. Node.js is only needed to run this branch's development build; the released standalone executable does not require it.
 
 ### Run the full Avro module
 
