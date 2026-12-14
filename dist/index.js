@@ -39558,7 +39558,10 @@ __nccwpck_require__.d(__webpack_exports__, {
 
 // EXTERNAL MODULE: ./build/src/core/index.js + 8 modules
 var core = __nccwpck_require__(141);
+// EXTERNAL MODULE: ./build/src/core/identity-display.js
+var identity_display = __nccwpck_require__(96);
 ;// CONCATENATED MODULE: ./build/src/cli/summary.js
+
 const escapeHtml = (value) => value
     .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -39609,10 +39612,15 @@ const renderGitHubSummary = (input, options = {}) => {
     if (input.changes)
         lines.push(`Baseline comparison: ${input.changes.suites.length} suite changes.`, "");
     for (const diff of options.identityDiffs ?? []) {
-        const show = (ids) => ids.slice().sort().slice(0, 20).map((id) => escapeHtml(JSON.stringify(id))).join(", ");
+        const show = (ids) => {
+            const selected = ids.slice().sort().slice(0, 20).map((id) => escapeHtml((0,identity_display/* formatIdentityName */.p)(id, diff.suite)));
+            return `${selected.join(", ")}${ids.length > 20 ? ` and ${ids.length - 20} more` : ""}`;
+        };
         const details = [];
-        if (diff.missingTestIds.length || diff.addedTestIds.length)
-            details.push(`Missing: ${show(diff.missingTestIds)}`, `Added: ${show(diff.addedTestIds)}`);
+        if (diff.missingTestIds.length)
+            details.push(`Missing: ${show(diff.missingTestIds)}`);
+        if (diff.addedTestIds.length)
+            details.push(`Added: ${show(diff.addedTestIds)}`);
         if (diff.newlySkippedTestIds?.length)
             details.push(`Newly skipped: ${show(diff.newlySkippedTestIds)}`);
         lines.push(`<p><strong>Test identities: ${escapeHtml(diff.suite)}</strong><br>${details.join("<br>")}</p>`);
@@ -39723,6 +39731,36 @@ __webpack_async_result__();
 const compileGlob = (pattern) => re2js__WEBPACK_IMPORTED_MODULE_0__/* .RE2JS */ .L3.compile("^" + pattern.split("*")
     .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     .join("(?s:.*)") + "$");
+
+
+/***/ }),
+
+/***/ 96:
+/***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __nccwpck_require__) => {
+
+/* harmony export */ __nccwpck_require__.d(__webpack_exports__, {
+/* harmony export */   p: () => (/* binding */ formatIdentityName)
+/* harmony export */ });
+/** Format an identity for humans without changing its stored or compared value. */
+const formatIdentityName = (identity, suite) => {
+    const separator = identity.indexOf("\u001f");
+    if (separator < 0)
+        return JSON.stringify(identity);
+    const className = identity.slice(0, separator);
+    const name = identity.slice(separator + 1);
+    let displayedName = JSON.stringify(name);
+    // Open Test Reporting stores its hierarchy as a JSON array. Only unpack an
+    // exact canonical string array; otherwise retain the original test name.
+    try {
+        const parsed = JSON.parse(name);
+        if (Array.isArray(parsed) && parsed.every((item) => typeof item === "string") && JSON.stringify(parsed) === name)
+            displayedName = `[${parsed.map((item) => JSON.stringify(item)).join(", ")}]`;
+    }
+    catch {
+        // Most JUnit test names are not JSON.
+    }
+    return className === suite ? displayedName : `${JSON.stringify(className)} :: ${displayedName}`;
+};
 
 
 /***/ }),
@@ -40542,7 +40580,10 @@ const evaluate = ({ config, baseline, currentSuites, changedPaths = [], }) => {
     return { findings, identityDiffs };
 };
 
+// EXTERNAL MODULE: ./build/src/core/identity-display.js
+var identity_display = __nccwpck_require__(96);
 ;// CONCATENATED MODULE: ./build/src/core/render.js
+
 const compare = (left, right) => left < right ? -1 : left > right ? 1 : 0;
 const orderedFindings = (findings) => [...findings].sort((left, right) => compare(left.code, right.code) ||
     compare(left.suite ?? "", right.suite ?? "") ||
@@ -40573,20 +40614,25 @@ const findingLine = (finding) => {
         : ` ${finding.missingTestCount} missing, ${finding.addedTestCount} added`;
     return `[${finding.code}]${delta}${identityCounts} ${finding.message} Remediation: ${finding.remediation}`;
 };
-const identityList = (identifiers) => {
+const identityList = (label, identifiers, suite) => {
+    if (!identifiers.length)
+        return [];
     const sorted = [...identifiers].sort(compare);
-    const displayed = sorted.slice(0, 20).map((identifier) => JSON.stringify(identifier));
+    const displayed = sorted.slice(0, 20).map((identifier) => `    - ${(0,identity_display/* formatIdentityName */.p)(identifier, suite)}`);
     const more = sorted.length - displayed.length;
-    return `${displayed.join(", ")}${more === 0 ? "" : ` and ${more} more`}`;
+    return [`  ${label} (${sorted.length}):`, ...displayed, ...(more ? [`    ... and ${more} more`] : [])];
 };
 const identityDetailLines = (identityDiffs) => [...identityDiffs]
     .sort((left, right) => compare(left.suite, right.suite))
     .flatMap((diff) => {
     const lines = [];
-    if (diff.missingTestIds.length || diff.addedTestIds.length)
-        lines.push(`[TEST_IDENTITIES_CHANGED] ${diff.suite} missing: ${identityList(diff.missingTestIds)}; added: ${identityList(diff.addedTestIds)}`);
+    if (diff.missingTestIds.length || diff.addedTestIds.length) {
+        lines.push(`[TEST_IDENTITIES_CHANGED] ${diff.suite}`);
+        lines.push(...identityList("Missing", diff.missingTestIds, diff.suite));
+        lines.push(...identityList("Added", diff.addedTestIds, diff.suite));
+    }
     if (diff.newlySkippedTestIds?.length)
-        lines.push(`[TESTS_NEWLY_SKIPPED] ${diff.suite} newly skipped: ${identityList(diff.newlySkippedTestIds)}`);
+        lines.push(`[TESTS_NEWLY_SKIPPED] ${diff.suite}`, ...identityList("Newly skipped", diff.newlySkippedTestIds, diff.suite));
     return lines;
 });
 const suiteChangeLine = (change) => {

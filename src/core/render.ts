@@ -6,6 +6,7 @@ import type {
   SuiteChange,
 } from "./model.js";
 import type { IdentityDiff } from "./identity.js";
+import { formatIdentityName } from "./identity-display.js";
 
 export interface RenderInput {
   findings: readonly Finding[];
@@ -73,11 +74,12 @@ const findingLine = (finding: Finding): string => {
   return `[${finding.code}]${delta}${identityCounts} ${finding.message} Remediation: ${finding.remediation}`;
 };
 
-const identityList = (identifiers: readonly string[]): string => {
+const identityList = (label: string, identifiers: readonly string[], suite: string): string[] => {
+  if (!identifiers.length) return [];
   const sorted = [...identifiers].sort(compare);
-  const displayed = sorted.slice(0, 20).map((identifier) => JSON.stringify(identifier));
+  const displayed = sorted.slice(0, 20).map((identifier) => `    - ${formatIdentityName(identifier, suite)}`);
   const more = sorted.length - displayed.length;
-  return `${displayed.join(", ")}${more === 0 ? "" : ` and ${more} more`}`;
+  return [`  ${label} (${sorted.length}):`, ...displayed, ...(more ? [`    ... and ${more} more`] : [])];
 };
 
 const identityDetailLines = (
@@ -87,10 +89,13 @@ const identityDetailLines = (
     .sort((left, right) => compare(left.suite, right.suite))
     .flatMap((diff) => {
       const lines: string[] = [];
-      if (diff.missingTestIds.length || diff.addedTestIds.length)
-        lines.push(`[TEST_IDENTITIES_CHANGED] ${diff.suite} missing: ${identityList(diff.missingTestIds)}; added: ${identityList(diff.addedTestIds)}`);
+      if (diff.missingTestIds.length || diff.addedTestIds.length) {
+        lines.push(`[TEST_IDENTITIES_CHANGED] ${diff.suite}`);
+        lines.push(...identityList("Missing", diff.missingTestIds, diff.suite));
+        lines.push(...identityList("Added", diff.addedTestIds, diff.suite));
+      }
       if (diff.newlySkippedTestIds?.length)
-        lines.push(`[TESTS_NEWLY_SKIPPED] ${diff.suite} newly skipped: ${identityList(diff.newlySkippedTestIds)}`);
+        lines.push(`[TESTS_NEWLY_SKIPPED] ${diff.suite}`, ...identityList("Newly skipped", diff.newlySkippedTestIds, diff.suite));
       return lines;
     });
 

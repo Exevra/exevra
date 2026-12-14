@@ -1,5 +1,6 @@
 import type { RenderInput } from "../core/index.js";
 import type { IdentityDiff } from "../core/identity.js";
+import { formatIdentityName } from "../core/identity-display.js";
 
 const escapeHtml = (value: string): string => value
   .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
@@ -54,10 +55,13 @@ export const renderGitHubSummary = (input: RenderInput, options: GitHubSummaryOp
   }
   if (input.changes) lines.push(`Baseline comparison: ${input.changes.suites.length} suite changes.`, "");
   for (const diff of options.identityDiffs ?? []) {
-    const show = (ids: readonly string[]) => ids.slice().sort().slice(0, 20).map((id) => escapeHtml(JSON.stringify(id))).join(", ");
+    const show = (ids: readonly string[]) => {
+      const selected = ids.slice().sort().slice(0, 20).map((id) => escapeHtml(formatIdentityName(id, diff.suite)));
+      return `${selected.join(", ")}${ids.length > 20 ? ` and ${ids.length - 20} more` : ""}`;
+    };
     const details = [];
-    if (diff.missingTestIds.length || diff.addedTestIds.length)
-      details.push(`Missing: ${show(diff.missingTestIds)}`, `Added: ${show(diff.addedTestIds)}`);
+    if (diff.missingTestIds.length) details.push(`Missing: ${show(diff.missingTestIds)}`);
+    if (diff.addedTestIds.length) details.push(`Added: ${show(diff.addedTestIds)}`);
     if (diff.newlySkippedTestIds?.length)
       details.push(`Newly skipped: ${show(diff.newlySkippedTestIds)}`);
     lines.push(`<p><strong>Test identities: ${escapeHtml(diff.suite)}</strong><br>${details.join("<br>")}</p>`);
