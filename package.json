@@ -45,7 +45,7 @@
   },
   "dependencies": {
     "@actions/core": "^3.0.1",
-    "re2js": "^2.12.0",
+    "re2js": "^2.13.1",
     "saxes": "^6.0.0",
     "yaml": "^2.9.1"
   },
