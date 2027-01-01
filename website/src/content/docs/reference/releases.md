@@ -3,6 +3,10 @@ title: Releases
 description: Track the implemented behavior in Exevra v0 releases.
 ---
 
+## v0.7.2
+
+Updates runtime, build, and documentation dependencies and GitHub Actions, and refreshes the bundled Action. Existing configurations and baselines remain compatible.
+
 ## v0.7.1
 
 Makes missing and added test identities easier to read in CLI text output and GitHub Action job summaries. Parameterized test hierarchies are displayed without internal separators or extra JSON escaping. Readable names still require `identity_details: names`.
